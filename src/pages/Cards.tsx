@@ -67,7 +67,7 @@ export default function Cards() {
               return (
                 <ListItem key={c.id} to={`/cards/pokemon/${c.id}`} vtName={`card-${c.id}`}
                   art={<ArtGroup arts={[pokemonArt(c.id)].filter((a) => a != null)} single={44} pair={44} />}
-                  stripe={`var(--type-${c.type})`} ja={c.nameJa} zh={c.nameZh}
+                  ja={c.nameJa} zh={c.nameZh}
                   badge={<TypeBadge type={c.type} />}
                   meta={`Lv${c.level}`}
                   dealIndex={deal && i < DEAL_MAX ? i : undefined} />

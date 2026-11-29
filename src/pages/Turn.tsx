@@ -95,7 +95,7 @@ const st = stylex.create({
 
 export default function Turn() {
   const { expert } = usePrefs();
-  const [phase, setPhase] = useState(0) // 一律從第 1 階段（準備）開始;
+  const [phase, setPhase] = useState(0); // 一律從第 1 階段（準備）開始
   const [flips, setFlips] = useState(0);
   const p = PHASES[phase];
   const last = phase === PHASES.length - 1;

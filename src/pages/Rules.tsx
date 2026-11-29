@@ -35,13 +35,12 @@ const st = stylex.create({
 });
 
 function StatusRow({ s, name, children, first }: { s: StatusId; name: string; children: ReactNode; first?: boolean }) {
+  // 文字由頁面外層的 <Rich> 處理（children 是字串），這裡不用再包一次，否則圖示會重複
   return (
-    <Rich>
     <div {...stylex.props(st.srow, first && st.first)}>
       <span {...stylex.props(st.badgeCell)}><StatusBadge s={s}>{name}</StatusBadge></span>
       <p>{children}</p>
     </div>
-    </Rich>
   );
 }
 

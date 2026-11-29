@@ -574,7 +574,7 @@ const l = stylex.create({
 });
 
 export function ListItem({ to, ja, zh, badge, meta, vtName, dealIndex, art }: {
-  art?: ReactNode; to?: string; /** 舊版的屬性色條，設計已拿掉，保留參數相容 */ stripe?: string; ja: string; zh: string; badge?: ReactNode; meta?: ReactNode; vtName?: string; dealIndex?: number;
+  art?: ReactNode; to?: string; ja: string; zh: string; badge?: ReactNode; meta?: ReactNode; vtName?: string; dealIndex?: number;
 }) {
   const style: CSSProperties | undefined = vtName ? { viewTransitionName: vtName } : undefined;
   const body = (

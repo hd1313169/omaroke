@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState, type AnimationEvent, type CSSProperties } from 'react';
 import { useParams } from 'react-router';
 import { MATCHUP_NOTE, ROLE_ORDER, ROLE_ZH, STRATEGY, getPokemon, getSeries } from '../lib/data';
 import { prefersReducedMotion, usePrefs } from '../lib/prefs';
@@ -73,7 +73,8 @@ export default function CardDetail() {
     // 往高等級向左翻，往低等級向右翻
     setFlip({ phase: 'out', dir: to > level ? -1 : 1, target: to });
   };
-  const onAnimEnd = () => {
+  const onAnimEnd = (e: AnimationEvent<HTMLElement>) => {
+    if (e.target !== e.currentTarget) return; // 子元素的動畫（例如切換規則的亮黃底）也會冒泡上來
     if (flip.phase === 'out') { setLevel(flip.target); setFlip({ ...flip, phase: 'in' }); }
     else if (flip.phase === 'in') setFlip({ phase: 'idle' });
   };

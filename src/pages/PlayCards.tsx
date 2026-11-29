@@ -56,7 +56,7 @@ export default function PlayCards() {
             {cards.map((c) => {
               const i = idx++;
               return (
-                <ListItem key={c.id} to={`/cards/play/${c.id}`} vtName={`card-${c.id}`} stripe="var(--text-main)"
+                <ListItem key={c.id} to={`/cards/play/${c.id}`} vtName={`card-${c.id}`}
                   art={<ArtGroup arts={playArt(c.id)} single={40} pair={28} />}
                   ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} meta={`×${c.count}`}
                   dealIndex={deal && i < DEAL_MAX ? i : undefined} />

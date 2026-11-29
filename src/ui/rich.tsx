@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { PLAY, POKEMON, type Weather } from '../lib/data';
+import { isPixel } from '../lib/images';
 import { WeatherBadge } from './kit';
 
 /*
@@ -37,12 +38,10 @@ const ICONS: Record<string, string> = (() => {
   for (const c of POKEMON) if (c.image && !m[c.nameZh]) m[c.nameZh] = c.image;
   for (const c of PLAY) {
     if (c.type !== 'tool' && c.type !== 'held-item') continue;
-    const names = c.parts.length ? c.parts.map((p) => p.nameZh) : c.nameZh;
-    names.forEach((n, i) => { if (c.images[i] && !n.endsWith('強化') && !m[n]) m[n] = c.images[i]; });
+    c.nameZh.forEach((n, i) => { if (c.images[i] && !n.endsWith('強化') && !m[n]) m[n] = c.images[i]; });
   }
   return m;
 })();
-const isPixel = (p: string) => /items\/(?!nugget)|misc\/|rival|berry/.test(p);
 
 const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const RX = new RegExp(

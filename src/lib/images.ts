@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL;
 
 // 小尺寸的遊戲圖示／像素圖要用 pixelated 放大；插圖（寶可夢、金珠、事件插圖）用一般縮放
 const SMOOTH = new Set(['img/items/nugget.png']);
-const isPixel = (p: string) =>
+export const isPixel = (p: string) =>
   !SMOOTH.has(p) && (p.startsWith('img/items/') || p.startsWith('img/misc/') ||
     p === 'img/events/rival-challenge.png' || p === 'img/events/berry-harvest.png');
 

@@ -40,7 +40,9 @@ export default function PlayDetail() {
   // 二合一卡：只在玄人規則用的那一半（速度強化）在基本規則隱藏
   const parts = card.parts.filter((p) => expert || !p.effect.includes(EXPERT_ONLY));
   const hidden = card.parts.filter((p) => !parts.includes(p));
-  const choose = parts.length > 1;
+  // 二選一只限二合一卡（卡上有兩個名稱）；先制之爪這種一張卡分兩段效果的，兩段都生效
+  const choose = card.nameZh.length > 1 && parts.length > 1;
+  const expertPart = (p: { nameZh: string; effect: string }) => p.effect.includes(EXPERT_ONLY) || p.nameZh.includes('玄人');
   // 補充裡只跟隱藏那一半有關的句子也一起收起來
   // 兩種效果的補充各自一段
   const notes = card.notes
@@ -59,7 +61,7 @@ export default function PlayDetail() {
           {parts.length > 0
             ? parts.map((p) => (
               <Changed key={p.nameZh} block appear={p.effect.includes(EXPERT_ONLY)}>
-                <Block title={<>{choose ? `二選一：${p.nameZh}` : p.nameZh}{p.effect.includes(EXPERT_ONLY) && <Tag>玄人</Tag>}</>}>
+                <Block title={<>{choose ? `二選一：${p.nameZh}` : p.nameZh}{expertPart(p) && <Tag>玄人</Tag>}</>}>
                   {effectParas(p.effect).map((t) => <p key={t}>{t}</p>)}
                 </Block>
               </Changed>
