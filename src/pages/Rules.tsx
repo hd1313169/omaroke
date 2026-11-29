@@ -4,6 +4,7 @@ import { normalize } from '../lib/data';
 import { usePrefs } from '../lib/prefs';
 import { Heart, IconSearch, type StatusId } from '../ui/icons';
 import { Acc, Block, Button, Callout, Changed, H3, HiddenTag, Note, SearchField, SectionTitle, StatusBadge, Tag } from '../ui/kit';
+import { Rich } from '../ui/rich';
 import { RuleSeg } from './Cards';
 
 const st = stylex.create({
@@ -35,16 +36,19 @@ const st = stylex.create({
 
 function StatusRow({ s, name, children, first }: { s: StatusId; name: string; children: ReactNode; first?: boolean }) {
   return (
+    <Rich>
     <div {...stylex.props(st.srow, first && st.first)}>
       <span {...stylex.props(st.badgeCell)}><StatusBadge s={s}>{name}</StatusBadge></span>
       <p>{children}</p>
     </div>
+    </Rich>
   );
 }
 
 function Cmp({ title, basic, expert: ex, first }: { title: string; basic: string; expert: string; first?: boolean }) {
   const { expert } = usePrefs();
   return (
+    <Rich>
     <div {...stylex.props(st.cmp, first && st.first)}>
       <H3>{title}</H3>
       <p {...stylex.props(st.cmpLine)}>
@@ -56,6 +60,7 @@ function Cmp({ title, basic, expert: ex, first }: { title: string; basic: string
         </Changed>
       </p>
     </div>
+    </Rich>
   );
 }
 
@@ -150,6 +155,7 @@ export default function Rules() {
   }, [q, expert]);
 
   return (
+    <Rich>
     <>
       <SectionTitle>規則說明</SectionTitle>
       <RuleSeg />
@@ -161,5 +167,6 @@ export default function Rules() {
       ))}
       {hits?.length === 0 && <Note sx={st.empty}>找不到「{q}」。換個關鍵字試試，例如「麻痺」「傷藥」。</Note>}
     </>
+    </Rich>
   );
 }

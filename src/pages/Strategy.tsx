@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import type { RoleId } from '../lib/data';
 import { ROLE_GUIDE, ROLE_ORDER, ROLE_ZH, SERIES, STRATEGY, seriesTop } from '../lib/data';
 import { Block, HiddenTag, Note, SecretAcc, SectionTitle, Tag, Typewriter } from '../ui/kit';
+import { Rich } from '../ui/rich';
 
 const ROLE_INFO: Record<RoleId, { diff: number; diffZh: string; win: string; how: string; pub: boolean }> = {
   leader: { pub: true, diff: 2, diffZh: '中', win: '讓所有挑戰者與火箭隊員退場。', how: '先觀察誰是訓練家。「くらえ！」別拿去攻擊，留著應付火焰鳥的試煉、勁敵的挑戰。確認同伴後聯手清場。' },
@@ -71,10 +72,12 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
 
 function Difficulty({ n, zh }: { n: number; zh: string }) {
   return (
+    <Rich>
     <div {...stylex.props(st.diff)} aria-label={`難度：${zh}`}>
       難度：{zh}
       {[1, 2, 3].map((i) => <i key={i} aria-hidden="true" {...stylex.props(st.sq, i <= n && st.sqOn)} />)}
     </div>
+    </Rich>
   );
 }
 
@@ -82,6 +85,7 @@ function RoleFile({ role }: { role: RoleId }) {
   const info = ROLE_INFO[role];
   const picks = SERIES.filter((s) => STRATEGY[s.id]?.fit[role].stars === 3);
   return (
+    <Rich>
     <SecretAcc title={<>{ROLE_ZH[role]} {info.pub ? <Tag>公開</Tag> : <HiddenTag />}</>}>
       <div {...stylex.props(st.body)}>
         <Difficulty n={info.diff} zh={info.diffZh} />
@@ -105,6 +109,7 @@ function RoleFile({ role }: { role: RoleId }) {
         </Block>
       </div>
     </SecretAcc>
+    </Rich>
   );
 }
 
@@ -114,6 +119,7 @@ export default function Strategy() {
   const sorted = sortBy ? [...rows].sort((a, b) => STRATEGY[b.id].fit[sortBy].stars - STRATEGY[a.id].fit[sortBy].stars) : rows;
 
   return (
+    <Rich>
     <>
       <div {...stylex.props(st.hero)}>
         <SectionTitle size="display"><Typewriter text="建議玩法" /></SectionTitle>
@@ -157,5 +163,6 @@ export default function Strategy() {
         </div>
       </SecretAcc>
     </>
+    </Rich>
   );
 }

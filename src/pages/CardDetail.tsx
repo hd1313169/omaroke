@@ -5,6 +5,7 @@ import { MATCHUP_NOTE, ROLE_ORDER, ROLE_ZH, STRATEGY, getPokemon, getSeries } fr
 import { prefersReducedMotion, usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
 import { Block, Bullets, Button, Callout, Changed, Note, Oak, Part, SecretAcc, Seg, Stars } from '../ui/kit';
+import { Rich } from '../ui/rich';
 import { PokemonBody } from '../ui/pokemon';
 import { RuleSeg } from './Cards';
 import NotFound from './NotFound';
@@ -77,6 +78,7 @@ export default function CardDetail() {
   };
 
   return (
+    <Rich>
     <>
       <Button variant="ghost" to="/cards" sx={st.back} viewTransition><IconBack />卡片查詢</Button>
       <RuleSeg />
@@ -121,6 +123,7 @@ export default function CardDetail() {
         </SecretAcc>
       )}
     </>
+    </Rich>
   );
 }
 

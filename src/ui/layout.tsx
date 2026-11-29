@@ -22,7 +22,7 @@ const ly = stylex.create({
     gap: 20,
     minHeight: '100dvh',
   },
-  main: { display: 'flex', flexDirection: 'column', gap: 20, flex: 1 },
+  main: { display: 'flex', flexDirection: 'column', gap: 20, flex: 1, minWidth: 0 },
   header: {
     display: 'flex',
     alignItems: 'center',
@@ -97,7 +97,8 @@ const ly = stylex.create({
     flex: 'none',
     viewTransitionName: 'site-nav',
   },
-  sticky: { position: 'sticky', bottom: 'calc(12px + env(safe-area-inset-bottom))' },
+  // 導覽列下方的空隙用頁面底色蓋住，捲動時卡片不會從導覽列下面露出來
+  sticky: { position: 'sticky', bottom: 'calc(12px + env(safe-area-inset-bottom))', boxShadow: '0 calc(14px + env(safe-area-inset-bottom)) 0 6px var(--bg-page)' },
   navLink: {
     display: 'grid',
     placeItems: 'center',

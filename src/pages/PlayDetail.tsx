@@ -4,6 +4,7 @@ import { WEATHER_ORDER, WEATHER_ZH, getPlay } from '../lib/data';
 import { usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
 import { ArtGroup, Block, Button, Callout, Changed, Chips, KindBadge, Oak, Tag, WeatherBadge } from '../ui/kit';
+import { Rich } from '../ui/rich';
 import { playArt } from '../lib/images';
 import { CardHead } from '../ui/pokemon';
 import { RuleSeg } from './Cards';
@@ -43,6 +44,7 @@ export default function PlayDetail() {
     : '';
 
   return (
+    <Rich>
     <>
       <Button variant="ghost" to="/cards/play" sx={st.back} viewTransition><IconBack />玩家卡</Button>
       <RuleSeg />
@@ -76,5 +78,6 @@ export default function PlayDetail() {
         </div>
       </article>
     </>
+    </Rich>
   );
 }

@@ -37,7 +37,8 @@
   --bg-subtle: var(--c-gray-50);        /* 官方 FAQ 補充、輸入框底 */
   --bg-inverse: var(--c-black);         /* 標題條、主要按鈕 */
   --text-main: var(--c-black);
-  --text-sub: var(--c-gray-700);        /* 白 8.86 / 黃 7.53 */
+  --text-sub: var(--c-gray-700);
+  --stars-color: #a86b00;              /* 角色契合度星號 */        /* 白 8.86 / 黃 7.53 */
   --text-inverse: var(--c-white);
   --text-accent: var(--c-red-dark);     /* 白卡上的紅色文字 */
   --border-strong: var(--c-black);
@@ -103,6 +104,7 @@
   --font-display: "Dela Gothic One", "Noto Sans TC", sans-serif; /* 只用於數字、英文、日文 */
   --font-body: "Noto Sans TC", "Noto Sans JP", sans-serif;
   --font-ja: "Noto Sans JP", sans-serif;
+  --font-ja-serif: "Noto Serif JP", "Noto Serif TC", serif; /* 「くらえ！」「よけて！」 */
   --fw-regular: 400;
   --fw-bold: 700;
   --fw-heading: 900;
@@ -216,6 +218,7 @@
     --bg-inverse: var(--c-yellow);       /* 標題條、主要按鈕改黃底黑字 */
     --text-main: var(--c-white);
     --text-sub: var(--c-gray-300);
+    --stars-color: var(--c-yellow);
     --text-inverse: var(--c-black);
     --text-accent: var(--c-red-light);
     --border-strong: var(--c-gray-700);
@@ -249,6 +252,7 @@
   --bg-inverse: var(--c-yellow);
   --text-main: var(--c-white);
   --text-sub: var(--c-gray-300);
+  --stars-color: var(--c-yellow);
   --text-inverse: var(--c-black);
   --text-accent: var(--c-red-light);
   --border-strong: var(--c-gray-700);

@@ -4,6 +4,7 @@ import type { Move, PokemonCard } from '../lib/data';
 import { hpFor } from '../lib/data';
 import { Heart } from './icons';
 import { pokemonArt } from '../lib/images';
+import { rich } from './rich';
 import { AnyTurnBadge, CardArt, Changed, KuraeBadge, LabeledBlock, TypeBadge, WeatherBadge } from './kit';
 
 const p = stylex.create({
@@ -49,7 +50,7 @@ export function MoveBlock({ m }: { m: Move }) {
       {m.cost === 'kurae' ? <KuraeBadge /> : (m.costWeather ?? []).map((w) => <WeatherBadge key={w} w={w} />)}
       {m.damage != null && <span {...stylex.props(p.dmg)} aria-label={`傷害 ${m.damage}`}>{m.damage}</span>}
     </>}>
-      <p>{m.effect}</p>
+      <p>{rich(m.effect)}</p>
     </LabeledBlock>
   );
 }
@@ -64,7 +65,7 @@ export function PokemonBody({ card, expert, headingAs = 'h1', headingId }: {
       <CardHead as={headingAs} id={headingId} art={art && <CardArt art={art} size={72} />} ja={card.nameJa} zh={`${card.nameZh}・Lv${card.level}`} badge={<TypeBadge type={card.type} icon />} />
       <div><Hp card={card} expert={expert} /></div>
       <LabeledBlock kind="ability" title={<>{card.ability.nameZh}{card.ability.anyTurn && <AnyTurnBadge />}</>}>
-        <p>{card.ability.effect}</p>
+        <p>{rich(card.ability.effect)}</p>
       </LabeledBlock>
       {card.moves.map((m) => <MoveBlock key={m.nameZh} m={m} />)}
     </>

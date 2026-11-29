@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { usePrefs } from '../lib/prefs';
 import { Acc, Button, Changed, Chip, Chips, H3, Note, SectionTitle, Tag } from '../ui/kit';
+import { Rich } from '../ui/rich';
 import { RuleSeg } from './Cards';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
@@ -101,6 +102,7 @@ export default function Turn() {
   const go = (to: number) => { setPhase(to); setFlips((f) => f + 1); };
 
   return (
+    <Rich>
     <>
       <SectionTitle>回合流程</SectionTitle>
       <RuleSeg />
@@ -144,5 +146,6 @@ export default function Turn() {
         <p>翻開牌庫頂 1 張，天氣符合條件就發動效果；翻開的牌丟進棄牌區。</p>
       </Acc>
     </>
+    </Rich>
   );
 }

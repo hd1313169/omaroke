@@ -6,6 +6,7 @@ import type { PlayKind, PokemonType, Weather } from '../lib/data';
 import { KIND_ZH, TYPES, WEATHER_ZH } from '../lib/data';
 import { StatusIcon, TypeIcon, WeatherIcon, type StatusId } from './icons';
 import { OAK, type Art } from '../lib/images';
+import { rich } from './rich';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
 const kfDeal = stylex.keyframes({ from: { opacity: 0, transform: 'translateY(var(--deal-offset-y)) rotate(var(--deal-rotate))' }, to: { opacity: 1, transform: 'none' } });
@@ -111,7 +112,8 @@ const c = stylex.create({
     borderRadius: 'var(--radius-card)',
     padding: 16,
   },
-  stack: { display: 'grid' },
+  // minmax(0,1fr)：橫向捲動的 Chips 不會把整欄撐寬（iOS Safari 會）
+  stack: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)' },
   gap: (g: number) => ({ gap: g }),
 });
 export function Card({ children, as: Tag = 'section', sx, ...rest }: {
@@ -465,8 +467,8 @@ const g = stylex.create({
   kurae: {
     backgroundColor: 'var(--cost-kurae-bg)',
     color: 'var(--on-cost-kurae)',
-    fontFamily: 'var(--font-display)',
-    fontWeight: 'var(--fw-regular)',
+    fontFamily: 'var(--font-ja-serif)',
+    fontWeight: 700,
     outlineWidth: 1,
     outlineStyle: 'solid',
     outlineColor: 'var(--border-strong)',
@@ -564,7 +566,8 @@ const l = stylex.create({
   names: { display: 'grid', flex: 1, minWidth: 0, lineHeight: 1.3, paddingBlock: 8 },
   ja: { fontFamily: 'var(--font-ja)', fontWeight: 'var(--fw-bold)' },
   zh: { color: 'var(--text-sub)', fontSize: 'var(--fs-small)' },
-  meta: { fontFamily: 'var(--font-display)', fontSize: 'var(--fs-small)', whiteSpace: 'nowrap' },
+  // 固定寬度、靠右：Lv1／Lv2 字寬不同時，左邊的類型標籤才會對齊
+  meta: { fontFamily: 'var(--font-display)', fontSize: 'var(--fs-small)', whiteSpace: 'nowrap', minWidth: '2.75em', textAlign: 'end', fontVariantNumeric: 'tabular-nums' },
 });
 
 export function ListItem({ to, ja, zh, badge, meta, vtName, dealIndex, art }: {
@@ -575,7 +578,7 @@ export function ListItem({ to, ja, zh, badge, meta, vtName, dealIndex, art }: {
     <>
       {art}
       <span {...stylex.props(l.names)}>
-        <b lang="ja" {...stylex.props(l.ja)}>{ja}</b>
+        <b lang="ja" {...stylex.props(l.ja)}>{rich(ja)}</b>
         <small {...stylex.props(l.zh)}>{zh}</small>
       </span>
       {badge}
@@ -617,7 +620,7 @@ const ok = stylex.create({
     position: 'relative',
     flex: 1,
     minWidth: 0,
-    backgroundColor: 'var(--bg-card)',
+    backgroundColor: 'var(--bg-subtle)',
     borderWidth: 'var(--border-w)',
     borderStyle: 'solid',
     borderColor: 'var(--border-strong)',
@@ -627,6 +630,7 @@ const ok = stylex.create({
     fontSize: '0.9375rem',
     lineHeight: 1.6,
     color: 'var(--text-main)',
+    boxShadow: '0 3px 0 var(--border-strong)',
     '::before': {
       content: '""',
       position: 'absolute',
@@ -634,7 +638,7 @@ const ok = stylex.create({
       top: 16,
       width: 8,
       height: 8,
-      backgroundColor: 'var(--bg-card)',
+      backgroundColor: 'var(--bg-subtle)',
       borderLeftWidth: 'var(--border-w)',
       borderLeftStyle: 'solid',
       borderLeftColor: 'var(--border-strong)',
@@ -768,7 +772,7 @@ export function Callout({ kind = 'official', label, children }: { kind?: 'offici
   );
 }
 export function Bullets({ items }: { items: ReactNode[] }) {
-  return <ul {...stylex.props(x.list)}>{items.map((it, i) => <li key={i}>{it}</li>)}</ul>;
+  return <ul {...stylex.props(x.list)}>{items.map((it, i) => <li key={i}>{typeof it === 'string' ? rich(it) : it}</li>)}</ul>;
 }
 
 /* ───────── 折疊區 ───────── */
@@ -978,7 +982,7 @@ const st = stylex.create({
     letterSpacing: '0.08em',
     fontWeight: 'var(--fw-heading)',
     whiteSpace: 'nowrap',
-    color: 'var(--text-main)',
+    color: 'var(--stars-color)',
   },
 });
 export function Stars({ n }: { n: number }) {

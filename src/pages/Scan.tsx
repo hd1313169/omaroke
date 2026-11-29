@@ -4,12 +4,14 @@ import { useSearchParams } from 'react-router';
 import type { Worker } from 'tesseract.js';
 import type { OcrEntry } from '../lib/data';
 import { OCR_INDEX, getPlay, getPokemon } from '../lib/data';
-import { captureFrame, createOcr, recognize } from '../lib/ocr';
+import { createOcr, scanFrame } from '../lib/ocr';
+import type { ScanTarget } from '../lib/scanTargets';
 import { buzz, usePrefs } from '../lib/prefs';
 import { IconBack, IconTorch } from '../ui/icons';
 import { Block, Button, Card, IconButton, KindBadge, Seg } from '../ui/kit';
 import { BottomNav, Unofficial } from '../ui/layout';
 import { PokemonBody, CardHead } from '../ui/pokemon';
+import { rich } from '../ui/rich';
 import { Viewfinder } from '../ui/scan';
 
 /*
@@ -96,6 +98,7 @@ const st = stylex.create({
   pickNote: { color: 'var(--text-sub)', fontSize: 'var(--fs-small)', marginBottom: 4 },
   tip: { display: 'grid', gap: 12 },
   row: { display: 'flex', gap: 8 },
+  guesses: { display: 'flex', flexWrap: 'wrap', gap: 8 },
   grow: { flex: 1, paddingInline: 12 },
 });
 
@@ -155,6 +158,7 @@ function useRecognizer(
 ) {
   const [ocr, setOcr] = useState<Ocr>('loading');
   const [stuck, setStuck] = useState(false);
+  const [guesses, setGuesses] = useState<ScanTarget[]>([]);
   const worker = useRef<Worker | null>(null);
   const found = useRef(onFound);
   found.current = onFound;
@@ -172,20 +176,23 @@ function useRecognizer(
   useEffect(() => {
     if (!enabled || !active || ocr !== 'ready') return;
     setStuck(false);
+    setGuesses([]);
     let stop = false;
     let timer = 0;
     let last: string | null = null;
     const since = Date.now();
-    const canvas = document.createElement('canvas');
+    const canvases: [HTMLCanvasElement, HTMLCanvasElement] = [document.createElement('canvas'), document.createElement('canvas')];
     const tick = async () => {
       const w = worker.current, v = video.current, f = frame.current;
       if (stop || !w || !v || !f) return;
-      if (captureFrame(v, f, canvas)) {
-        const hit = await recognize(w, canvas).catch(() => null);
-        if (stop) return;
+      const res = await scanFrame(w, v, f, canvases).catch(() => null);
+      if (stop) return;
+      if (res) {
+        const hit = res.best;
         const key = hit ? hit.entry.cardIds.join(',') : null;
         if (hit && key === last) { found.current(hit.entry); return; } // 連續 2 次同一張才算
         last = key;
+        if (res.candidates.length) setGuesses(res.candidates); // 不確定時留著，讀不到時讓使用者點
         if (Date.now() - since > STUCK_MS) setStuck(true);
       }
       timer = window.setTimeout(tick, INTERVAL);
@@ -194,7 +201,7 @@ function useRecognizer(
     return () => { stop = true; clearTimeout(timer); };
   }, [enabled, active, ocr, video, frame]);
 
-  return { ocr, stuck };
+  return { ocr, stuck, guesses };
 }
 
 function ResultSheet({ entry, onClose }: { entry: OcrEntry; onClose: () => void }) {
@@ -209,7 +216,7 @@ function ResultSheet({ entry, onClose }: { entry: OcrEntry; onClose: () => void 
       <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
         <span aria-hidden="true" {...stylex.props(st.grip)} />
         <CardHead as="h2" ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} badge={<KindBadge kind={c.type} />} />
-        <Block><p>{c.effect}</p></Block>
+        <Block><p>{rich(c.effect)}</p></Block>
         <div {...stylex.props(st.row)}>
           <Button variant="secondary" onClick={onClose} sx={st.grow}>繼續掃描</Button>
           <Button to={`/cards/play/${c.id}`} sx={st.grow}>看完整說明</Button>
@@ -248,7 +255,7 @@ export default function Scan() {
   const demo = params.get('demo');
   const demoText = params.get('text') ?? 'ギャラドス';
   const [found, setFound] = useState<OcrEntry | null>(null);
-  const { ocr, stuck } = useRecognizer(video, frame, !demo, visible && cam === 'live' && !found, setFound);
+  const { ocr, stuck, guesses } = useRecognizer(video, frame, !demo, visible && cam === 'live' && !found, setFound);
 
   useEffect(() => {
     if (demo === 'result') setFound(OCR_INDEX.find((e) => e.text === demoText) ?? null);
@@ -292,8 +299,24 @@ export default function Scan() {
           onClose={() => { setFound(null); if (demo) setParams({}, { replace: true }); }} />
       ) : failed ? (
         <Card as="div" sx={st.tip}>
-          <p><b>讀不到卡名。</b>換個角度、補點光，或把卡片靠近一點。</p>
-          <Button to="/cards" block>改用手動查卡</Button>
+          {guesses.length > 0 ? (
+            <>
+              <p><b>是這張嗎？</b>點一下就能看效果；都不是的話，把卡名放在框正中間再試一次。</p>
+              <div {...stylex.props(st.guesses)}>
+                {guesses.map((g) => (
+                  <Button key={g.entry.text} variant="secondary" onClick={() => setFound(g.entry)}>
+                    <span lang="ja">{g.names.join('｜')}</span>
+                  </Button>
+                ))}
+              </div>
+              <Button to="/cards" variant="ghost" block>改用手動查卡</Button>
+            </>
+          ) : (
+            <>
+              <p><b>讀不到卡名。</b>換個角度、補點光，或把卡片靠近一點。</p>
+              <Button to="/cards" block>改用手動查卡</Button>
+            </>
+          )}
         </Card>
       ) : ocrFailed ? (
         <Card as="div" sx={st.tip}>

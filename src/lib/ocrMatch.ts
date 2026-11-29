@@ -73,7 +73,20 @@ export const MIN_MARGIN = 0.15;
 
 /** 只有第一名夠高、而且明顯贏過第二名時才回傳；否則 null（繼續掃描）。 */
 export function bestMatch<T extends MatchTarget>(raw: string, targets: readonly T[]): Scored<T> | null {
-  const [a, b] = rankMatches(raw, targets);
+  return pickBest(rankMatches(raw, targets));
+}
+
+/** 同一張畫面用不同前處理讀了好幾次時：每個目標取最高分，再重新排序 */
+export function mergeRanks<T extends MatchTarget>(ranks: Scored<T>[][]): Scored<T>[] {
+  const best = new Map<T, number>();
+  for (const r of ranks) for (const { target, score } of r) best.set(target, Math.max(best.get(target) ?? 0, score));
+  return [...best].map(([target, score]) => ({ target, score }))
+    .sort((a, b) => b.score - a.score || longest(b.target) - longest(a.target));
+}
+
+/** 已排序的候選 → 確定的第一名或 null */
+export function pickBest<T extends MatchTarget>(ranked: Scored<T>[]): Scored<T> | null {
+  const [a, b] = ranked;
   if (!a || a.score < MIN_SCORE) return null;
   if (b && a.score - b.score < MIN_MARGIN) {
     // 例外：兩者都完全相符、但第一名較長（OCR 讀到「サンドパン」時，「サンド」也會完全相符）

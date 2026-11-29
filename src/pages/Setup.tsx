@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { buzz, usePrefs } from '../lib/prefs';
 import { Button, Card, Changed, Chip, H3, HiddenTag, Note, SectionTitle, Seg, Stack, Tag } from '../ui/kit';
+import { Rich } from '../ui/rich';
 import { RuleSeg } from './Cards';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
@@ -104,6 +105,7 @@ export default function Setup() {
   const count = steps.filter((_, i) => done[i]).length;
 
   return (
+    <Rich>
     <>
       <SectionTitle>遊戲設置</SectionTitle>
 
@@ -158,5 +160,6 @@ export default function Setup() {
 
       <Button to="/turn" block viewTransition>設置完成，看回合流程</Button>
     </>
+    </Rich>
   );
 }
