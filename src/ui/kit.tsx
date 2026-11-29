@@ -464,6 +464,7 @@ const g = stylex.create({
     whiteSpace: 'nowrap',
   },
   solid: (bg: string, fg: string) => ({ backgroundColor: bg, color: fg }),
+  inline: { gap: 2, paddingBlock: 0, paddingInline: 5, marginInline: 2, fontSize: '0.875em', lineHeight: 1.45, verticalAlign: 'baseline' },
   kurae: {
     backgroundColor: 'var(--cost-kurae-bg)',
     color: 'var(--on-cost-kurae)',
@@ -497,9 +498,10 @@ export function TypeBadge({ type, icon = false }: { type: PokemonType; icon?: bo
     </span>
   );
 }
-export function WeatherBadge({ w, children }: { w: Weather; children?: ReactNode }) {
+/** inline：放在內文裡的天氣標籤（2026-11-29 Ryan：內文提到天氣直接顯示成標籤） */
+export function WeatherBadge({ w, children, inline }: { w: Weather; children?: ReactNode; inline?: boolean }) {
   return (
-    <span {...stylex.props(g.badge, g.solid(`var(--wx-${w})`, `var(--on-wx-${w})`))}>
+    <span {...stylex.props(g.badge, inline && g.inline, g.solid(`var(--wx-${w})`, `var(--on-wx-${w})`))}>
       <WeatherIcon w={w} />{children ?? WEATHER_ZH[w]}
     </span>
   );

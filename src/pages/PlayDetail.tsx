@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { useParams } from 'react-router';
-import { WEATHER_ORDER, WEATHER_ZH, getPlay } from '../lib/data';
+import { WEATHER_ORDER, getPlay } from '../lib/data';
 import { usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
 import { ArtGroup, Block, Button, Callout, Changed, Chips, KindBadge, Oak, Tag, WeatherBadge } from '../ui/kit';
@@ -13,6 +13,7 @@ import NotFound from './NotFound';
 
 const st = stylex.create({
   paras: { display: 'grid', gap: 6 },
+  wxCount: { display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 'var(--fw-bold)', fontVariantNumeric: 'tabular-nums' },
   back: { alignSelf: 'flex-start' },
   pcard: {
     backgroundColor: 'var(--bg-card)',
@@ -70,7 +71,7 @@ export default function PlayDetail() {
             <div {...stylex.props(st.chips)}>
               <Chips>
                 {WEATHER_ORDER.filter((w) => card.weather[w]).map((w) => (
-                  <WeatherBadge key={w} w={w}>{`${WEATHER_ZH[w]} ×${card.weather[w]}`}</WeatherBadge>
+                  <span key={w} {...stylex.props(st.wxCount)}><WeatherBadge w={w} />×{card.weather[w]}</span>
                 ))}
               </Chips>
             </div>

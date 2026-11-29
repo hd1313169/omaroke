@@ -1,14 +1,14 @@
 import * as stylex from '@stylexjs/stylex';
 import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { PLAY, POKEMON, type Weather } from '../lib/data';
-import { WeatherIcon } from './icons';
+import { WeatherBadge } from './kit';
 
 /*
  * 內文排版（設計稿 2026-11-29 第 6 版）：
  * - 「くらえ！」「よけて！」用明朝體（Noto Serif JP 700）
  * - 傷害與 HP 數字加粗（2 點傷害、傷害 +1、3 HP…）
  * - 提到寶可夢或道具的中文名時，前面加一個小圖示（圖檔來自資料的 image／images 欄位）
- * - 提到天氣（晴、多雲、雨、雷雨）時，前面加對應的天氣小色塊圖示（2026-11-29 Ryan 要求）
+ * - 提到天氣（晴、多雲、雨、雷雨）時，直接顯示成天氣標籤（2026-11-29 Ryan 要求）
  * rich(text) 處理一段文字；<Rich> 會把子元素裡所有文字都處理一次（頁面內容外層用）。
  */
 
@@ -24,16 +24,6 @@ const s = stylex.create({
     marginRight: '0.15em',
   },
   px: { imageRendering: 'pixelated' },
-  wx: {
-    display: 'inline-grid',
-    placeItems: 'center',
-    width: '1.2em',
-    height: '1.2em',
-    borderRadius: 4,
-    verticalAlign: '-0.25em',
-    marginRight: '0.15em',
-  },
-  wxColor: (w: string) => ({ backgroundColor: `var(--wx-${w})`, color: `var(--on-wx-${w})` }),
 });
 
 const WEATHER: Record<string, Weather> = { 雷雨: 'thunderstorm', 多雲: 'partly-cloudy', 晴: 'sunny', 雨: 'rain' };
@@ -75,7 +65,7 @@ export function rich(text: string): ReactNode {
     else if (m[2]) out.push(<b key={k} {...stylex.props(s.num)}>{m[0]}</b>);
     else if (m[3]) {
       const w = WEATHER[m[0]];
-      out.push(<Fragment key={k}><span aria-hidden="true" {...stylex.props(s.wx, s.wxColor(w))}><WeatherIcon w={w} /></span>{m[0]}</Fragment>);
+      out.push(<WeatherBadge key={k} w={w} inline>{m[0]}</WeatherBadge>);
     } else {
       const src = ICONS[m[0]];
       out.push(<Fragment key={k}><img src={base + src} alt="" loading="lazy" {...stylex.props(s.mi, isPixel(src) && s.px)} />{m[0]}</Fragment>);
