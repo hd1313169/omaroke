@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Button, Card, Note, SectionTitle, Stack, Tag, Typewriter } from '../ui/kit';
+import { Button, Card, Note, SectionTitle, Stack, Typewriter } from '../ui/kit';
 import { IconCards, IconChevron, IconFlow, IconRules, IconScan, IconSetup, IconTarget } from '../ui/icons';
 import { Viewfinder } from '../ui/scan';
 
@@ -16,7 +16,6 @@ const st = stylex.create({
     justifyItems: 'start',
   },
   title: { display: 'grid', gap: 4, justifyItems: 'start', margin: 0 },
-  bar2: { marginLeft: 20 },
   preview: {
     backgroundImage: 'repeating-linear-gradient(135deg, #222 0 12px, #1b1b1b 12px 24px)',
     borderRadius: 'var(--radius-input)',
@@ -82,10 +81,8 @@ export default function Home() {
   return (
     <>
       <section {...stylex.props(st.hero)} aria-labelledby="hero-title">
-        <Tag>4～6 人・身分隱藏推理</Tag>
         <h1 id="hero-title" {...stylex.props(st.title)}>
           <SectionTitle as="span" size="display"><Typewriter text="遊戲指引" /></SectionTitle>
-          <SectionTitle as="span" size="display" sx={st.bar2}><Typewriter text="掃卡・查規則" delay={320} /></SectionTitle>
         </h1>
       </section>
 
@@ -96,10 +93,7 @@ export default function Home() {
             <Viewfinder text="ギャラドス" still compact />
           </div>
           <h2 id="scan-title" {...stylex.props(st.h2)}>把卡名對準鏡頭，馬上看中文</h2>
-          <Stack gap={8}>
-            <Button to="/scan" block viewTransition><IconScan />開始掃描</Button>
-            <Button to="/cards" variant="secondary" block viewTransition>手動查詢</Button>
-          </Stack>
+          <Button to="/scan" block viewTransition><IconScan />開始掃描</Button>
           <Note>鏡頭畫面只在你的手機上處理，不會上傳。</Note>
         </Stack>
       </Card>

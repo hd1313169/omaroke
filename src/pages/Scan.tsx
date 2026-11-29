@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import type { Worker } from 'tesseract.js';
 import type { OcrEntry } from '../lib/data';
@@ -81,20 +81,22 @@ const st = stylex.create({
     borderTopLeftRadius: 'var(--radius-sheet)',
     borderTopRightRadius: 'var(--radius-sheet)',
     boxShadow: 'var(--shadow-sheet)',
-    paddingTop: 8,
+    paddingTop: 16,
     paddingInline: 16,
     paddingBottom: 16,
-    display: 'grid',
-    gap: 12,
-    maxHeight: '62dvh',
-    overflowY: 'auto',
+    flex: '1 1 0',
+    minHeight: 0,
+    display: 'flex',
+    flexDirection: 'column',
     zIndex: 'var(--z-sheet)',
     // B：抽屜像抽牌一樣滑上來
     animationName: draw,
     animationDuration: 'var(--dur-draw)',
     animationTimingFunction: 'var(--ease-bounce)',
   },
-  grip: { width: 40, height: 4, borderRadius: 2, backgroundColor: 'var(--border-strong)', justifySelf: 'center' },
+  sheetBody: { flex: '1 1 0', minHeight: 0, overflowY: 'auto', display: 'grid', gap: 12, alignContent: 'start' },
+  sheetActions: { flex: 'none', display: 'grid', gap: 8, paddingTop: 12 },
+  hidden: { display: 'none' },
   pickNote: { color: 'var(--text-sub)', fontSize: 'var(--fs-small)', marginBottom: 4 },
   tip: { display: 'grid', gap: 12 },
   row: { display: 'flex', gap: 8 },
@@ -215,56 +217,49 @@ function ResultSheet({ entry, level, onClose }: { entry: OcrEntry; level: number
   });
   useEffect(() => { buzz(15); }, []);
 
+  // 設計稿第 7 版：結果出來時鏡頭區收起，結果佔滿中間；內容可捲動，按鈕固定在下方
+  const sheet = (body: ReactNode, detail?: string) => (
+    <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
+      <div {...stylex.props(st.sheetBody)}>{body}</div>
+      <div {...stylex.props(st.sheetActions)}>
+        {detail && <Button to={detail} block>看完整說明</Button>}
+        <Button variant={detail ? 'secondary' : 'primary'} onClick={onClose} block>重新掃描</Button>
+      </div>
+    </section>
+  );
+
   if (entry.kind === 'play') {
     const c = getPlay(entry.cardIds[0]);
     if (!c) return null;
-    return (
-      <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
-        <span aria-hidden="true" {...stylex.props(st.grip)} />
-        <CardHead as="h2" ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} badge={<KindBadge kind={c.type} />} />
-        <Block><p>{rich(c.effect)}</p></Block>
-        <div {...stylex.props(st.row)}>
-          <Button variant="secondary" onClick={onClose} sx={st.grow}>繼續掃描</Button>
-          <Button to={`/cards/play/${c.id}`} sx={st.grow}>看完整說明</Button>
-        </div>
-      </section>
-    );
+    return sheet(<>
+      <CardHead as="h2" ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} badge={<KindBadge kind={c.type} />} />
+      <Block><p>{rich(c.effect)}</p></Block>
+    </>, `/cards/play/${c.id}`);
   }
 
   const card = pick ? getPokemon(pick) : undefined;
   if (!card) {
     const first = getPokemon(entry.cardIds[0]);
-    return (
-      <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
-        <span aria-hidden="true" {...stylex.props(st.grip)} />
-        {first && <CardHead as="h2" ja={first.nameJa} zh={first.nameZh} />}
-        <p {...stylex.props(st.pickNote)}>讀不到卡上的等級，請選你手上的這張是 Lv 幾</p>
-        <div {...stylex.props(st.row)}>
-          {entry.cardIds.map((id) => (
-            <Button key={id} variant="secondary" onClick={() => setPick(id)} sx={st.grow}>Lv{getPokemon(id)?.level}</Button>
-          ))}
-        </div>
-        <Button variant="ghost" onClick={onClose} block>繼續掃描</Button>
-      </section>
-    );
-  }
-  return (
-    <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
-      <span aria-hidden="true" {...stylex.props(st.grip)} />
-      {entry.needsLevelPick && (
-        <div>
-          <p {...stylex.props(st.pickNote)}>同名卡有 {entry.cardIds.length} 個等級，請選你手上的</p>
-          <Seg label="等級" value={card.id} onChange={setPick}
-            options={entry.cardIds.map((id) => ({ value: id, label: `Lv${getPokemon(id)?.level}` }))} />
-        </div>
-      )}
-      <PokemonBody card={card} expert={expert} headingAs="h2" />
+    return sheet(<>
+      {first && <CardHead as="h2" ja={first.nameJa} zh={first.nameZh} />}
+      <p {...stylex.props(st.pickNote)}>讀不到卡上的等級，請選你手上的這張是 Lv 幾</p>
       <div {...stylex.props(st.row)}>
-        <Button variant="secondary" onClick={onClose} sx={st.grow}>繼續掃描</Button>
-        <Button to={`/cards/pokemon/${card.id}`} sx={st.grow}>看完整說明</Button>
+        {entry.cardIds.map((id) => (
+          <Button key={id} variant="secondary" onClick={() => setPick(id)} sx={st.grow}>Lv{getPokemon(id)?.level}</Button>
+        ))}
       </div>
-    </section>
-  );
+    </>);
+  }
+  return sheet(<>
+    {entry.needsLevelPick && (
+      <div>
+        <p {...stylex.props(st.pickNote)}>同名卡有 {entry.cardIds.length} 個等級，請選你手上的</p>
+        <Seg label="等級" value={card.id} onChange={setPick}
+          options={entry.cardIds.map((id) => ({ value: id, label: `Lv${getPokemon(id)?.level}` }))} />
+      </div>
+    )}
+    <PokemonBody card={card} expert={expert} headingAs="h2" />
+  </>, `/cards/pokemon/${card.id}`);
 }
 
 export default function Scan() {
@@ -279,6 +274,8 @@ export default function Scan() {
   const [foundLevel, setFoundLevel] = useState<number | null>(null);
   const onFound = (e: OcrEntry | null, level: number | null = null) => { setFound(e); setFoundLevel(level); };
   const { ocr, stuck, guesses } = useRecognizer(video, frame, !demo, visible && cam === 'live' && !found, onFound);
+  // 結果畫面會把鏡頭區收起；回到掃描時確保影像繼續播放（iOS 隱藏時可能暫停）
+  useEffect(() => { if (!found) void video.current?.play().catch(() => {}); }, [found]);
 
   useEffect(() => {
     if (demo === 'result') onFound(OCR_INDEX.find((e) => e.text === demoText) ?? null, Number(params.get('level')) || null);
@@ -305,7 +302,7 @@ export default function Scan() {
         )}
       </div>
 
-      <div {...stylex.props(st.cam)}>
+      <div {...stylex.props(st.cam, !!found && st.hidden)}>
         <video ref={video} muted playsInline aria-hidden="true" {...stylex.props(st.video)} />
         <p {...stylex.props(st.hint)} aria-live="polite">{hint}</p>
         <Viewfinder card ref={frame} still={!!found || noCam || ocrFailed || demo === 'fail'} />
