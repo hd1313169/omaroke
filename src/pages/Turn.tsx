@@ -131,7 +131,7 @@ export default function Turn() {
         <Chip>每個招式每回合 1 次</Chip>
       </Chips>
 
-      <Acc title="攻擊怎麼打" defaultOpen>
+      <Acc title="攻擊怎麼打">
         <div>
           <H3 sx={st.mb4}>有「くらえ！」圖示的招式</H3>
           <p>打出「くらえ！」，宣告招式並選目標（<Changed on={expert}>{expert ? '玄人規則只能選左右兩位' : '基本規則可選任何寶可夢'}</Changed>）。目標的訓練家可以打 1 張「よけて！」閃避，傷害與效果都不發生；沒閃避就放傷害標記並處理效果。</p>
