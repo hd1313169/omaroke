@@ -1,0 +1,772 @@
+{
+  "_comment": "OCR 讀到的文字與 text 做模糊比對；needsLevelPick=true 代表同名卡有多個等級，要讓使用者選等級。",
+  "entries": [
+    {
+      "text": "フシギダネ",
+      "kind": "pokemon",
+      "cardIds": [
+        "bulbasaur-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "フシギソウ",
+      "kind": "pokemon",
+      "cardIds": [
+        "bulbasaur-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "フシギバナ",
+      "kind": "pokemon",
+      "cardIds": [
+        "bulbasaur-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ヒトカゲ",
+      "kind": "pokemon",
+      "cardIds": [
+        "charmander-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "リザード",
+      "kind": "pokemon",
+      "cardIds": [
+        "charmander-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "リザードン",
+      "kind": "pokemon",
+      "cardIds": [
+        "charmander-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ゼニガメ",
+      "kind": "pokemon",
+      "cardIds": [
+        "squirtle-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "カメール",
+      "kind": "pokemon",
+      "cardIds": [
+        "squirtle-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "カメックス",
+      "kind": "pokemon",
+      "cardIds": [
+        "squirtle-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ポッポ",
+      "kind": "pokemon",
+      "cardIds": [
+        "pidgey-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ピジョン",
+      "kind": "pokemon",
+      "cardIds": [
+        "pidgey-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ピジョット",
+      "kind": "pokemon",
+      "cardIds": [
+        "pidgey-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ピカチュウ",
+      "kind": "pokemon",
+      "cardIds": [
+        "pikachu-lv1",
+        "pikachu-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ライチュウ",
+      "kind": "pokemon",
+      "cardIds": [
+        "pikachu-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ニドラン♂",
+      "kind": "pokemon",
+      "cardIds": [
+        "nidoran-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ニドリーノ",
+      "kind": "pokemon",
+      "cardIds": [
+        "nidoran-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ニドキング",
+      "kind": "pokemon",
+      "cardIds": [
+        "nidoran-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ニャース",
+      "kind": "pokemon",
+      "cardIds": [
+        "meowth-lv1",
+        "meowth-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ペルシアン",
+      "kind": "pokemon",
+      "cardIds": [
+        "meowth-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "マンキー",
+      "kind": "pokemon",
+      "cardIds": [
+        "mankey-lv1",
+        "mankey-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "オコリザル",
+      "kind": "pokemon",
+      "cardIds": [
+        "mankey-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "コダック",
+      "kind": "pokemon",
+      "cardIds": [
+        "psyduck-lv1",
+        "psyduck-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ゴルダック",
+      "kind": "pokemon",
+      "cardIds": [
+        "psyduck-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ガーディ",
+      "kind": "pokemon",
+      "cardIds": [
+        "growlithe-lv1",
+        "growlithe-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ウインディ",
+      "kind": "pokemon",
+      "cardIds": [
+        "growlithe-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "サンド",
+      "kind": "pokemon",
+      "cardIds": [
+        "sandshrew-lv1",
+        "sandshrew-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "サンドパン",
+      "kind": "pokemon",
+      "cardIds": [
+        "sandshrew-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ワンリキー",
+      "kind": "pokemon",
+      "cardIds": [
+        "machop-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ゴーリキー",
+      "kind": "pokemon",
+      "cardIds": [
+        "machop-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "カイリキー",
+      "kind": "pokemon",
+      "cardIds": [
+        "machop-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ヤドン",
+      "kind": "pokemon",
+      "cardIds": [
+        "slowpoke-lv1",
+        "slowpoke-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ヤドラン",
+      "kind": "pokemon",
+      "cardIds": [
+        "slowpoke-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "コイル",
+      "kind": "pokemon",
+      "cardIds": [
+        "magnemite-lv1",
+        "magnemite-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "レアコイル",
+      "kind": "pokemon",
+      "cardIds": [
+        "magnemite-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "シェルダー",
+      "kind": "pokemon",
+      "cardIds": [
+        "shellder-lv1",
+        "shellder-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "パルシェン",
+      "kind": "pokemon",
+      "cardIds": [
+        "shellder-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ゴース",
+      "kind": "pokemon",
+      "cardIds": [
+        "gastly-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ゴースト",
+      "kind": "pokemon",
+      "cardIds": [
+        "gastly-lv2"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ゲンガー",
+      "kind": "pokemon",
+      "cardIds": [
+        "gastly-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "タマタマ",
+      "kind": "pokemon",
+      "cardIds": [
+        "exeggcute-lv1",
+        "exeggcute-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ナッシー",
+      "kind": "pokemon",
+      "cardIds": [
+        "exeggcute-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "カラカラ",
+      "kind": "pokemon",
+      "cardIds": [
+        "cubone-lv1",
+        "cubone-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ガラガラ",
+      "kind": "pokemon",
+      "cardIds": [
+        "cubone-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ドガース",
+      "kind": "pokemon",
+      "cardIds": [
+        "koffing-lv1",
+        "koffing-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "マタドガス",
+      "kind": "pokemon",
+      "cardIds": [
+        "koffing-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "サイホーン",
+      "kind": "pokemon",
+      "cardIds": [
+        "rhyhorn-lv1",
+        "rhyhorn-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "サイドン",
+      "kind": "pokemon",
+      "cardIds": [
+        "rhyhorn-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ラッキー",
+      "kind": "pokemon",
+      "cardIds": [
+        "chansey-lv1",
+        "chansey-lv2",
+        "chansey-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ガルーラ",
+      "kind": "pokemon",
+      "cardIds": [
+        "kangaskhan-lv1",
+        "kangaskhan-lv2",
+        "kangaskhan-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ヒトデマン",
+      "kind": "pokemon",
+      "cardIds": [
+        "staryu-lv1",
+        "staryu-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "スターミー",
+      "kind": "pokemon",
+      "cardIds": [
+        "staryu-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "エレブー",
+      "kind": "pokemon",
+      "cardIds": [
+        "electabuzz-lv1",
+        "electabuzz-lv2",
+        "electabuzz-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ロコン",
+      "kind": "pokemon",
+      "cardIds": [
+        "vulpix-lv1",
+        "vulpix-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "キュウコン",
+      "kind": "pokemon",
+      "cardIds": [
+        "vulpix-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "コイキング",
+      "kind": "pokemon",
+      "cardIds": [
+        "magikarp-lv1"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ギャラドス",
+      "kind": "pokemon",
+      "cardIds": [
+        "magikarp-lv2",
+        "magikarp-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ベトベター",
+      "kind": "pokemon",
+      "cardIds": [
+        "grimer-lv1",
+        "grimer-lv2"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ベトベトン",
+      "kind": "pokemon",
+      "cardIds": [
+        "grimer-lv3"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ポリゴン",
+      "kind": "pokemon",
+      "cardIds": [
+        "porygon-lv1",
+        "porygon-lv2",
+        "porygon-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "カビゴン",
+      "kind": "pokemon",
+      "cardIds": [
+        "snorlax-lv1",
+        "snorlax-lv2",
+        "snorlax-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "プテラ",
+      "kind": "pokemon",
+      "cardIds": [
+        "aerodactyl-lv1",
+        "aerodactyl-lv2",
+        "aerodactyl-lv3"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "くらえ！",
+      "kind": "play",
+      "cardIds": [
+        "kurae"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "よけて！",
+      "kind": "play",
+      "cardIds": [
+        "yokete"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "プラスパワー",
+      "kind": "play",
+      "cardIds": [
+        "x-attack-x-speed"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "スピーダー",
+      "kind": "play",
+      "cardIds": [
+        "x-attack-x-speed",
+        "x-defense-x-speed"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "ディフェンダー",
+      "kind": "play",
+      "cardIds": [
+        "x-defense-x-speed"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "キズぐすり",
+      "kind": "play",
+      "cardIds": [
+        "potion-full-heal",
+        "potion-revive"
+      ],
+      "needsLevelPick": true
+    },
+    {
+      "text": "なんでもなおし",
+      "kind": "play",
+      "cardIds": [
+        "potion-full-heal"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "げんきのかけら",
+      "kind": "play",
+      "cardIds": [
+        "potion-revive"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ふしぎなアメ",
+      "kind": "play",
+      "cardIds": [
+        "rare-candy-nugget"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "きんのたま",
+      "kind": "play",
+      "cardIds": [
+        "rare-candy-nugget"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "おんみつマント",
+      "kind": "play",
+      "cardIds": [
+        "covert-cloak"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "かえんだま",
+      "kind": "play",
+      "cardIds": [
+        "flame-orb"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "たべのこし",
+      "kind": "play",
+      "cardIds": [
+        "leftovers"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "でんきだま",
+      "kind": "play",
+      "cardIds": [
+        "light-ball"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "どくバリ",
+      "kind": "play",
+      "cardIds": [
+        "poison-barb"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "からぶりほけん",
+      "kind": "play",
+      "cardIds": [
+        "blunder-policy"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "せんせいのツメ",
+      "kind": "play",
+      "cardIds": [
+        "quick-claw"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ちからのハチマキ",
+      "kind": "play",
+      "cardIds": [
+        "muscle-band"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "おうじゃのしるし",
+      "kind": "play",
+      "cardIds": [
+        "kings-rock"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ゴツゴツメット",
+      "kind": "play",
+      "cardIds": [
+        "rocky-helmet"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "いのちのたま",
+      "kind": "play",
+      "cardIds": [
+        "life-orb"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ファイヤーからの試練",
+      "kind": "play",
+      "cardIds": [
+        "moltres-trial"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ミュウツーのプレッシャー",
+      "kind": "play",
+      "cardIds": [
+        "mewtwo-pressure"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "サンダーのペナルティ",
+      "kind": "play",
+      "cardIds": [
+        "zapdos-penalty"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "フリーザーの守り",
+      "kind": "play",
+      "cardIds": [
+        "articuno-protection"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ミュウの祝福",
+      "kind": "play",
+      "cardIds": [
+        "mew-blessing"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "カモネギのいたずら",
+      "kind": "play",
+      "cardIds": [
+        "farfetchd-prank"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "バリヤードのトリック",
+      "kind": "play",
+      "cardIds": [
+        "mr-mime-trick"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "プリンのライブ",
+      "kind": "play",
+      "cardIds": [
+        "jigglypuff-concert"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "ライバルからの挑戦",
+      "kind": "play",
+      "cardIds": [
+        "rival-challenge"
+      ],
+      "needsLevelPick": false
+    },
+    {
+      "text": "きのみ大豊作",
+      "kind": "play",
+      "cardIds": [
+        "berry-harvest"
+      ],
+      "needsLevelPick": false
+    }
+  ]
+}

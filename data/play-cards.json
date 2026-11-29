@@ -1,0 +1,644 @@
+{
+  "cards": [
+    {
+      "id": "kurae",
+      "type": "basic",
+      "nameZh": [
+        "吃我這招！"
+      ],
+      "nameJa": [
+        "くらえ！"
+      ],
+      "count": 30,
+      "weather": {
+        "sunny": 6,
+        "partly-cloudy": 3,
+        "rain": 14,
+        "thunderstorm": 7
+      },
+      "effect": "使用有「くらえ！」圖示的招式時打出。自己回合限 1 張。",
+      "parts": [],
+      "notes": "麻痺時只能用晴、多雲的「くらえ！」。也用來應付火焰鳥的試煉、勁敵的挑戰。",
+      "images": []
+    },
+    {
+      "id": "yokete",
+      "type": "basic",
+      "nameZh": [
+        "快閃開！"
+      ],
+      "nameJa": [
+        "よけて！"
+      ],
+      "count": 15,
+      "weather": {
+        "sunny": 12,
+        "partly-cloudy": 3
+      },
+      "effect": "自己的寶可夢被招式指定為目標時打出，閃避該招式，傷害與效果都不發生。",
+      "parts": [],
+      "notes": "同一次攻擊限打 1 張。也用來應付超夢的壓迫感。",
+      "images": []
+    },
+    {
+      "id": "x-attack-x-speed",
+      "type": "tool",
+      "nameZh": [
+        "力量強化",
+        "速度強化"
+      ],
+      "nameJa": [
+        "プラスパワー",
+        "スピーダー"
+      ],
+      "count": 6,
+      "weather": {
+        "partly-cloudy": 2,
+        "rain": 1,
+        "thunderstorm": 3
+      },
+      "effect": "二選一： 【力量強化】選擇 1 隻沒有力量強化標記的寶可夢，放置 1 個力量強化標記（每隻最多 1 個）。 【速度強化】選擇 1 隻沒有速度強化標記的寶可夢，放置 1 個速度強化標記（每隻最多 1 個；只在玄人規則使用）。",
+      "parts": [
+        {
+          "nameZh": "力量強化",
+          "effect": "選擇 1 隻沒有力量強化標記的寶可夢，放置 1 個力量強化標記（每隻最多 1 個）。"
+        },
+        {
+          "nameZh": "速度強化",
+          "effect": "選擇 1 隻沒有速度強化標記的寶可夢，放置 1 個速度強化標記（每隻最多 1 個；只在玄人規則使用）。"
+        }
+      ],
+      "notes": "力量強化：使用有傷害的招式時移除，傷害 +1。速度強化：可選不在自己左右的訓練家或寶可夢為目標，用完不移除。",
+      "images": [
+        "img/items/x-attack.png",
+        "img/items/x-speed.png"
+      ]
+    },
+    {
+      "id": "x-defense-x-speed",
+      "type": "tool",
+      "nameZh": [
+        "防禦強化",
+        "速度強化"
+      ],
+      "nameJa": [
+        "ディフェンダー",
+        "スピーダー"
+      ],
+      "count": 2,
+      "weather": {
+        "rain": 2
+      },
+      "effect": "二選一： 【防禦強化】選擇 1 隻沒有防禦強化標記的寶可夢，放置 1 個防禦強化標記（每隻最多 1 個）。 【速度強化】選擇 1 隻沒有速度強化標記的寶可夢，放置 1 個速度強化標記（每隻最多 1 個；只在玄人規則使用）。",
+      "parts": [
+        {
+          "nameZh": "防禦強化",
+          "effect": "選擇 1 隻沒有防禦強化標記的寶可夢，放置 1 個防禦強化標記（每隻最多 1 個）。"
+        },
+        {
+          "nameZh": "速度強化",
+          "effect": "選擇 1 隻沒有速度強化標記的寶可夢，放置 1 個速度強化標記（每隻最多 1 個；只在玄人規則使用）。"
+        }
+      ],
+      "notes": "防禦強化：受到傷害時移除，這次傷害變成 1（混亂、中毒的傷害不會觸發）。",
+      "images": [
+        "img/items/x-defense.png",
+        "img/items/x-speed.png"
+      ]
+    },
+    {
+      "id": "potion-full-heal",
+      "type": "tool",
+      "nameZh": [
+        "傷藥",
+        "萬靈藥"
+      ],
+      "nameJa": [
+        "キズぐすり",
+        "なんでもなおし"
+      ],
+      "count": 8,
+      "weather": {
+        "sunny": 2,
+        "partly-cloudy": 6
+      },
+      "effect": "二選一： 【傷藥】兩種用法擇一： ① 任選 1 隻寶可夢回復 2 HP。 ② 任何人的回合都能用：有寶可夢受到會瀕死的傷害時打出，回復 2 HP。但超過 HP 的傷害照算，不一定救得回來（見備註）。 【萬靈藥】任選 1 隻寶可夢，解除牠的異常狀態。",
+      "parts": [
+        {
+          "nameZh": "傷藥",
+          "effect": "兩種用法擇一： ① 任選 1 隻寶可夢回復 2 HP。 ② 任何人的回合都能用：有寶可夢受到會瀕死的傷害時打出，回復 2 HP。但超過 HP 的傷害照算，不一定救得回來（見備註）。"
+        },
+        {
+          "nameZh": "萬靈藥",
+          "effect": "任選 1 隻寶可夢，解除牠的異常狀態。"
+        }
+      ],
+      "notes": "傷藥 2) 的算法：HP 1 受到 2 點 → 1−2+2 = 1，救回；HP 1 受到 3 點 → 1−3+2 = 0，仍然瀕死。萬靈藥只能在自己的行動階段使用。",
+      "images": [
+        "img/items/potion.png",
+        "img/items/full-heal.png"
+      ]
+    },
+    {
+      "id": "potion-revive",
+      "type": "tool",
+      "nameZh": [
+        "傷藥",
+        "活力碎片"
+      ],
+      "nameJa": [
+        "キズぐすり",
+        "げんきのかけら"
+      ],
+      "count": 2,
+      "weather": {
+        "partly-cloudy": 2
+      },
+      "effect": "二選一： 【傷藥】兩種用法擇一： ① 任選 1 隻寶可夢回復 2 HP。 ② 任何人的回合都能用：有寶可夢受到會瀕死的傷害時打出，回復 2 HP。但超過 HP 的傷害照算，不一定救得回來（例：HP 1 受到 3 點，1−3+2 = 0，仍然瀕死）。 【活力碎片】讓 1 隻在備戰區、已經瀕死的寶可夢 HP 回到 2（牠的訓練家必須還沒退場；只在玄人規則使用）。",
+      "parts": [
+        {
+          "nameZh": "傷藥",
+          "effect": "兩種用法擇一： ① 任選 1 隻寶可夢回復 2 HP。 ② 任何人的回合都能用：有寶可夢受到會瀕死的傷害時打出，回復 2 HP。但超過 HP 的傷害照算，不一定救得回來（例：HP 1 受到 3 點，1−3+2 = 0，仍然瀕死）。"
+        },
+        {
+          "nameZh": "活力碎片",
+          "effect": "讓 1 隻在備戰區、已經瀕死的寶可夢 HP 回到 2（牠的訓練家必須還沒退場；只在玄人規則使用）。"
+        }
+      ],
+      "notes": "活力碎片只能對 1 隻寶可夢使用。",
+      "images": [
+        "img/items/potion.png",
+        "img/items/revive.png"
+      ]
+    },
+    {
+      "id": "rare-candy-nugget",
+      "type": "tool",
+      "nameZh": [
+        "神奇糖果",
+        "金珠"
+      ],
+      "nameJa": [
+        "ふしぎなアメ",
+        "きんのたま"
+      ],
+      "count": 4,
+      "weather": {
+        "partly-cloudy": 4
+      },
+      "effect": "二選一： 【神奇糖果】選擇 1 隻不是 Lv3 的戰鬥區寶可夢，等級 +1（只在玄人規則使用）。 【金珠】任選 1 位訓練家（包括自己），該訓練家從牌庫抽 2 張。",
+      "parts": [
+        {
+          "nameZh": "神奇糖果",
+          "effect": "選擇 1 隻不是 Lv3 的戰鬥區寶可夢，等級 +1（只在玄人規則使用）。"
+        },
+        {
+          "nameZh": "金珠",
+          "effect": "任選 1 位訓練家（包括自己），該訓練家從牌庫抽 2 張。"
+        }
+      ],
+      "notes": "對喵喵系列的訓練家使用金珠時，會觸發撿拾多抽 1 張。",
+      "images": [
+        "img/items/rare-candy.png",
+        "img/items/nugget.png"
+      ]
+    },
+    {
+      "id": "covert-cloak",
+      "type": "held-item",
+      "nameZh": [
+        "密探斗篷"
+      ],
+      "nameJa": [
+        "おんみつマント"
+      ],
+      "count": 2,
+      "weather": {
+        "rain": 1,
+        "thunderstorm": 1
+      },
+      "effect": "帶著的寶可夢不會因為其他寶可夢的招式陷入異常狀態。",
+      "parts": [],
+      "notes": "攜帶物每隻寶可夢限 1 個；在備戰區時無效。",
+      "images": [
+        "img/items/covert-cloak.png"
+      ]
+    },
+    {
+      "id": "flame-orb",
+      "type": "held-item",
+      "nameZh": [
+        "火焰寶珠"
+      ],
+      "nameJa": [
+        "かえんだま"
+      ],
+      "count": 1,
+      "weather": {
+        "sunny": 1
+      },
+      "effect": "帶著的寶可夢造成傷害時進行天氣判定，若為晴或多雲，受到傷害的寶可夢陷入灼傷。",
+      "parts": [],
+      "notes": "",
+      "images": [
+        "img/items/flame-orb.png"
+      ]
+    },
+    {
+      "id": "leftovers",
+      "type": "held-item",
+      "nameZh": [
+        "吃剩的東西"
+      ],
+      "nameJa": [
+        "たべのこし"
+      ],
+      "count": 1,
+      "weather": {
+        "partly-cloudy": 1
+      },
+      "effect": "自己回合結束時，帶著的寶可夢回復 1 HP。",
+      "parts": [],
+      "notes": "在備戰區時無效。",
+      "images": [
+        "img/items/leftovers.png"
+      ]
+    },
+    {
+      "id": "light-ball",
+      "type": "held-item",
+      "nameZh": [
+        "電氣球"
+      ],
+      "nameJa": [
+        "でんきだま"
+      ],
+      "count": 1,
+      "weather": {
+        "sunny": 1
+      },
+      "effect": "把帶著的電氣球丟進棄牌區發動：任選 1 隻寶可夢陷入麻痺。",
+      "parts": [],
+      "notes": "要先讓戰鬥區的寶可夢帶上，之後才能丟掉發動，不能從手牌直接用。已有攜帶物時要先丟掉舊的。",
+      "images": [
+        "img/items/light-ball.png"
+      ]
+    },
+    {
+      "id": "poison-barb",
+      "type": "held-item",
+      "nameZh": [
+        "毒針"
+      ],
+      "nameJa": [
+        "どくバリ"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "帶著的寶可夢受到傷害時，造成傷害的寶可夢陷入中毒。",
+      "parts": [],
+      "notes": "只在受到其他訓練家寶可夢的傷害時發動（事件卡不算）；帶著的寶可夢瀕死後不能發動。",
+      "images": [
+        "img/items/poison-barb.png"
+      ]
+    },
+    {
+      "id": "blunder-policy",
+      "type": "held-item",
+      "nameZh": [
+        "打空保險"
+      ],
+      "nameJa": [
+        "からぶりほけん"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "帶著的寶可夢的招式被「よけて！」閃避時，可丟棄 2 張手牌，讓招式照樣命中。",
+      "parts": [],
+      "notes": "",
+      "images": [
+        "img/items/blunder-policy.png"
+      ]
+    },
+    {
+      "id": "quick-claw",
+      "type": "held-item",
+      "nameZh": [
+        "先制之爪"
+      ],
+      "nameJa": [
+        "せんせいのツメ"
+      ],
+      "count": 2,
+      "weather": {
+        "rain": 1,
+        "thunderstorm": 1
+      },
+      "effect": "【對手回合搶先攻擊】其他訓練家的回合開始前（準備階段之前），帶著這個攜帶物的寶可夢可以打出 1 張晴或多雲的「くらえ！」，對該訓練家的寶可夢使用 1 次招式。 【玄人規則額外效果】帶著這個攜帶物時，特性、招式、玩家卡選目標都不受「只能選左右兩邊」的限制，場上任何訓練家或寶可夢都可以選。",
+      "parts": [
+        {
+          "nameZh": "對手回合搶先攻擊",
+          "effect": "其他訓練家的回合開始前（準備階段之前），帶著這個攜帶物的寶可夢可以打出 1 張晴或多雲的「くらえ！」，對該訓練家的寶可夢使用 1 次招式。"
+        },
+        {
+          "nameZh": "玄人規則額外效果",
+          "effect": "帶著這個攜帶物時，特性、招式、玩家卡選目標都不受「只能選左右兩邊」的限制，場上任何訓練家或寶可夢都可以選。"
+        }
+      ],
+      "notes": "在對方回合攻擊時，若招式可選 2 個目標，其中 1 個必須是該回合訓練家的寶可夢。",
+      "images": [
+        "img/items/quick-claw.png"
+      ]
+    },
+    {
+      "id": "muscle-band",
+      "type": "held-item",
+      "nameZh": [
+        "力量頭帶"
+      ],
+      "nameJa": [
+        "ちからのハチマキ"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "出招時，可以用任意 2 張手牌代替 1 張「くらえ！」。",
+      "parts": [],
+      "notes": "只能在出招時這樣代替。代替用的牌視為沒有天氣圖示，所以麻痺時不能這樣用。",
+      "images": [
+        "img/items/muscle-band.png"
+      ]
+    },
+    {
+      "id": "kings-rock",
+      "type": "held-item",
+      "nameZh": [
+        "王者之證"
+      ],
+      "nameJa": [
+        "おうじゃのしるし"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "帶著的寶可夢造成傷害時，受到傷害的寶可夢陷入畏縮。",
+      "parts": [],
+      "notes": "",
+      "images": [
+        "img/items/kings-rock.png"
+      ]
+    },
+    {
+      "id": "rocky-helmet",
+      "type": "held-item",
+      "nameZh": [
+        "凸凸頭盔"
+      ],
+      "nameJa": [
+        "ゴツゴツメット"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "帶著的寶可夢受到傷害時，對造成傷害的寶可夢造成 1 點傷害。",
+      "parts": [],
+      "notes": "只有被其他訓練家的寶可夢打到才會發動（事件卡的傷害不算）；帶著的寶可夢瀕死後不能發動。",
+      "images": [
+        "img/items/rocky-helmet.png"
+      ]
+    },
+    {
+      "id": "life-orb",
+      "type": "held-item",
+      "nameZh": [
+        "生命寶珠"
+      ],
+      "nameJa": [
+        "いのちのたま"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "帶著的寶可夢造成傷害時可以使用：傷害 +1，之後這隻寶可夢 HP -1。",
+      "parts": [],
+      "notes": "HP 只剩 1 也能用，用完寶可夢瀕死。",
+      "images": [
+        "img/items/life-orb.png"
+      ]
+    },
+    {
+      "id": "moltres-trial",
+      "type": "event",
+      "nameZh": [
+        "火焰鳥的試煉"
+      ],
+      "nameJa": [
+        "ファイヤーからの試練"
+      ],
+      "count": 3,
+      "weather": {
+        "sunny": 3
+      },
+      "effect": "其他每位訓練家（從你的下一位開始輪流）都要打出 1 張「くらえ！」，打不出來的人，寶可夢受到火焰鳥的 2 點傷害。你自己不受影響。",
+      "parts": [],
+      "notes": "這個傷害造成瀕死時不能抽獎勵牌；不會觸發凸凸頭盔、毒針等「受到寶可夢傷害時」的效果。",
+      "images": [
+        "img/events/moltres-trial.png"
+      ]
+    },
+    {
+      "id": "mewtwo-pressure",
+      "type": "event",
+      "nameZh": [
+        "超夢的壓迫感"
+      ],
+      "nameJa": [
+        "ミュウツーのプレッシャー"
+      ],
+      "count": 1,
+      "weather": {
+        "partly-cloudy": 1
+      },
+      "effect": "其他每位訓練家（從你的下一位開始輪流）都要打出 1 張「よけて！」，打不出來的人，寶可夢受到超夢的 2 點傷害。你自己不受影響。",
+      "parts": [],
+      "notes": "這個傷害造成瀕死時不能抽獎勵牌；不會觸發凸凸頭盔、毒針等「受到寶可夢傷害時」的效果。穿山鼠的沙隱不能用來應付。",
+      "images": [
+        "img/events/mewtwo-pressure.png"
+      ]
+    },
+    {
+      "id": "zapdos-penalty",
+      "type": "event",
+      "nameZh": [
+        "閃電鳥的懲罰"
+      ],
+      "nameJa": [
+        "サンダーのペナルティ"
+      ],
+      "count": 1,
+      "weather": {
+        "thunderstorm": 1
+      },
+      "effect": "包括你自己，每位訓練家（從你的下一位開始輪流）各做 1 次天氣判定。判定出雷雨的人，寶可夢受到閃電鳥的傷害，傷害等於自己寶可夢的等級（基本規則一律 Lv3，所以是 3 點）。",
+      "parts": [],
+      "notes": "這個傷害造成瀕死時不能抽獎勵牌。",
+      "images": [
+        "img/events/zapdos-penalty.png"
+      ]
+    },
+    {
+      "id": "articuno-protection",
+      "type": "event",
+      "nameZh": [
+        "急凍鳥的守護"
+      ],
+      "nameJa": [
+        "フリーザーの守り"
+      ],
+      "count": 6,
+      "weather": {
+        "rain": 3,
+        "thunderstorm": 3
+      },
+      "effect": "（別人的回合也能用）兩種用法擇一： 1) 有事件卡要對某位訓練家或某隻寶可夢生效時，搶先讓它無效。 2) 戰鬥區有寶可夢陷入異常狀態的當下，立刻解除。",
+      "parts": [],
+      "notes": "可以抵銷另一張急凍鳥的守護。2) 只能在陷入異常狀態的當下使用，不能解除早就存在的狀態。火焰鳥的試煉、超夢的壓迫感這類輪流處理的事件卡，輪到某位訓練家時，可以對他使用，讓他跳過自己那一份；對象可以是自己，也可以是別人（例：樹果大豐收時對某人使用，他就不拿牌，由下一位選）。",
+      "images": [
+        "img/events/articuno-protection.png"
+      ]
+    },
+    {
+      "id": "mew-blessing",
+      "type": "event",
+      "nameZh": [
+        "夢幻的祝福"
+      ],
+      "nameJa": [
+        "ミュウの祝福"
+      ],
+      "count": 1,
+      "weather": {
+        "partly-cloudy": 1
+      },
+      "effect": "從自己開始依順序，每位訓練家為自己的寶可夢選 1 種效果： 1) 回復 2 HP。 2) 等級 +1（只在玄人規則使用）。",
+      "parts": [],
+      "notes": "只影響戰鬥區。Lv3 且 HP 滿：無效果；Lv2 且 HP 滿：必須升級；Lv3 且 HP 未滿：必須回復。",
+      "images": [
+        "img/events/mew-blessing.png"
+      ]
+    },
+    {
+      "id": "farfetchd-prank",
+      "type": "event",
+      "nameZh": [
+        "大蔥鴨的惡作劇"
+      ],
+      "nameJa": [
+        "カモネギのいたずら"
+      ],
+      "count": 6,
+      "weather": {
+        "partly-cloudy": 1,
+        "rain": 2,
+        "thunderstorm": 3
+      },
+      "effect": "兩種用法擇一： 1) 選 1 位訓練家，從他的手牌隨機抽 1 張（不看牌面），丟進棄牌區。 2) 選 1 位訓練家，拆掉他戰鬥區寶可夢身上的 1 樣東西：攜帶物、力量強化或防禦強化（玄人規則也可以拆速度強化）。",
+      "parts": [],
+      "notes": "",
+      "images": [
+        "img/events/farfetchd-prank.png"
+      ]
+    },
+    {
+      "id": "mr-mime-trick",
+      "type": "event",
+      "nameZh": [
+        "魔牆人偶的戲法"
+      ],
+      "nameJa": [
+        "バリヤードのトリック"
+      ],
+      "count": 3,
+      "weather": {
+        "sunny": 2,
+        "thunderstorm": 1
+      },
+      "effect": "選 1 位訓練家，從他的手牌隨機抽 1 張（不看牌面），收進自己的手牌。",
+      "parts": [],
+      "notes": "戰鬥區有袋獸的訓練家（特性「早起」）不能被選為對象。",
+      "images": [
+        "img/events/mr-mime-trick.png"
+      ]
+    },
+    {
+      "id": "jigglypuff-concert",
+      "type": "event",
+      "nameZh": [
+        "胖丁的演唱會"
+      ],
+      "nameJa": [
+        "プリンのライブ"
+      ],
+      "count": 2,
+      "weather": {
+        "partly-cloudy": 1,
+        "rain": 1
+      },
+      "effect": "任選 1 隻寶可夢，由牠的訓練家做天氣判定，只要不是雷雨，那隻寶可夢就陷入睡眠。",
+      "parts": [],
+      "notes": "可以對已有異常狀態的寶可夢使用，但不會蓋掉原本的狀態。戰鬥區有袋獸的訓練家（特性「早起」）不能被選為對象。",
+      "images": [
+        "img/events/jigglypuff-concert.png"
+      ]
+    },
+    {
+      "id": "rival-challenge",
+      "type": "event",
+      "nameZh": [
+        "勁敵的挑戰"
+      ],
+      "nameJa": [
+        "ライバルからの挑戦"
+      ],
+      "count": 3,
+      "weather": {
+        "rain": 2,
+        "thunderstorm": 1
+      },
+      "effect": "指定 1 位訓練家跟你比拚：從對方先開始，兩人輪流打出「くらえ！」，先打不出來的人輸，輸家的寶可夢受到對方寶可夢的 2 點傷害。",
+      "parts": [],
+      "notes": "不受招式追加效果影響；凸凸頭盔等「受到寶可夢傷害時」的效果可以發動。",
+      "images": [
+        "img/events/rival-challenge.png"
+      ]
+    },
+    {
+      "id": "berry-harvest",
+      "type": "event",
+      "nameZh": [
+        "樹果大豐收"
+      ],
+      "nameJa": [
+        "きのみ大豊作"
+      ],
+      "count": 2,
+      "weather": {
+        "partly-cloudy": 2
+      },
+      "effect": "從牌庫頂翻開與未退場訓練家人數相同張數的牌，從自己開始依順序，每人選 1 張加入手牌。",
+      "parts": [],
+      "notes": "可對某位訓練家使用急凍鳥的守護，該訓練家就不拿牌，由下一位選；沒被選走的牌丟進棄牌區。",
+      "images": [
+        "img/events/berry-harvest.png"
+      ]
+    }
+  ]
+}

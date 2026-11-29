@@ -1,0 +1,3539 @@
+{
+  "types": {
+    "attack": {
+      "zh": "攻擊型",
+      "ja": "アタック型"
+    },
+    "defense": {
+      "zh": "防禦型",
+      "ja": "ディフェンス型"
+    },
+    "balance": {
+      "zh": "平衡型",
+      "ja": "バランス型"
+    },
+    "disrupt": {
+      "zh": "妨害型",
+      "ja": "ぼうがい型"
+    },
+    "support": {
+      "zh": "輔助型",
+      "ja": "サポート型"
+    }
+  },
+  "cards": [
+    {
+      "id": "bulbasaur-lv1",
+      "seriesId": "bulbasaur",
+      "level": 1,
+      "type": "defense",
+      "nameZh": "妙蛙種子",
+      "nameJa": "フシギダネ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "葉綠素",
+        "anyTurn": false,
+        "effect": "不想打「くらえ！」時，可以改做 1 次天氣判定：晴或多雲就直接出招。每回合限 1 次。"
+      },
+      "moves": [
+        {
+          "nameZh": "寄生種子",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，自己的寶可夢回復 1 HP。"
+        }
+      ],
+      "notes": [
+        "同一回合「くらえ！」和葉綠素只能二選一。打過「くらえ！」就不能再用葉綠素；用葉綠素出過的招式，也不能再打「くらえ！」重複使用（每個招式每回合限 1 次）。"
+      ],
+      "image": "img/pokemon/001-bulbasaur.png"
+    },
+    {
+      "id": "bulbasaur-lv2",
+      "seriesId": "bulbasaur",
+      "level": 2,
+      "type": "defense",
+      "nameZh": "妙蛙草",
+      "nameJa": "フシギソウ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "葉綠素",
+        "anyTurn": false,
+        "effect": "不想打「くらえ！」時，可以改做 1 次天氣判定：晴或多雲就直接出招。每回合限 1 次。"
+      },
+      "moves": [
+        {
+          "nameZh": "超級吸取",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，自己的寶可夢回復 1 HP。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/002-ivysaur.png"
+    },
+    {
+      "id": "bulbasaur-lv3",
+      "seriesId": "bulbasaur",
+      "level": 3,
+      "type": "defense",
+      "nameZh": "妙蛙花",
+      "nameJa": "フシギバナ",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "葉綠素",
+        "anyTurn": false,
+        "effect": "不想打「くらえ！」時，可以改做 1 次天氣判定：晴或多雲就直接出招。每回合限 1 次。"
+      },
+      "moves": [
+        {
+          "nameZh": "終極吸取",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，自己的寶可夢回復 1 HP，並從牌庫抽 1 張。"
+        }
+      ],
+      "notes": [
+        "HP 已滿仍可抽 1 張；擊倒目標寶可夢時仍可回復並抽牌。"
+      ],
+      "image": "img/pokemon/003-venusaur.png"
+    },
+    {
+      "id": "charmander-lv1",
+      "seriesId": "charmander",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "小火龍",
+      "nameJa": "ヒトカゲ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "猛火",
+        "anyTurn": false,
+        "effect": "自己的寶可夢 HP 剩一半以下（小數捨去）時，招式傷害 +2。"
+      },
+      "moves": [
+        {
+          "nameZh": "火花",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [
+        "小火龍 HP 3（玄人），剩 1 時生效。"
+      ],
+      "image": "img/pokemon/004-charmander.png"
+    },
+    {
+      "id": "charmander-lv2",
+      "seriesId": "charmander",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "火恐龍",
+      "nameJa": "リザード",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "猛火",
+        "anyTurn": false,
+        "effect": "自己的寶可夢 HP 剩一半以下（小數捨去）時，招式傷害 +2。"
+      },
+      "moves": [
+        {
+          "nameZh": "噴射火焰",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [
+        "火恐龍 HP 4（玄人），剩 2、1 時生效。"
+      ],
+      "image": "img/pokemon/005-charmeleon.png"
+    },
+    {
+      "id": "charmander-lv3",
+      "seriesId": "charmander",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "噴火龍",
+      "nameJa": "リザードン",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "猛火",
+        "anyTurn": false,
+        "effect": "自己的寶可夢 HP 剩一半以下（小數捨去）時，招式傷害 +2。"
+      },
+      "moves": [
+        {
+          "nameZh": "大字爆炎",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [
+        "基本規則 HP 8，剩 4 以下生效；玄人 HP 4，剩 2、1 時生效。"
+      ],
+      "image": "img/pokemon/006-charizard.png"
+    },
+    {
+      "id": "squirtle-lv1",
+      "seriesId": "squirtle",
+      "level": 1,
+      "type": "balance",
+      "nameZh": "傑尼龜",
+      "nameJa": "ゼニガメ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "雨盤",
+        "anyTurn": false,
+        "effect": "自己回合的結束階段進行天氣判定，若為雨或雷雨，自己的寶可夢回復 1 HP，並解除異常狀態。"
+      },
+      "moves": [
+        {
+          "nameZh": "水槍",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/007-squirtle.png"
+    },
+    {
+      "id": "squirtle-lv2",
+      "seriesId": "squirtle",
+      "level": 2,
+      "type": "balance",
+      "nameZh": "卡咪龜",
+      "nameJa": "カメール",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "雨盤",
+        "anyTurn": false,
+        "effect": "自己回合的結束階段進行天氣判定，若為雨或雷雨，自己的寶可夢回復 1 HP，並解除異常狀態。"
+      },
+      "moves": [
+        {
+          "nameZh": "水流尾",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "這個招式不受目標寶可夢攜帶物的影響。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/008-wartortle.png"
+    },
+    {
+      "id": "squirtle-lv3",
+      "seriesId": "squirtle",
+      "level": 3,
+      "type": "balance",
+      "nameZh": "水箭龜",
+      "nameJa": "カメックス",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "雨盤",
+        "anyTurn": false,
+        "effect": "自己回合的結束階段進行天氣判定，若為雨或雷雨，自己的寶可夢回復 1 HP，並解除異常狀態。"
+      },
+      "moves": [
+        {
+          "nameZh": "衝浪",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "最多可選 2 隻寶可夢為目標，各目標的訓練家分別決定是否打「よけて！」。這個招式不受目標寶可夢攜帶物的影響。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/009-blastoise.png"
+    },
+    {
+      "id": "pidgey-lv1",
+      "seriesId": "pidgey",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "波波",
+      "nameJa": "ポッポ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "銳利目光",
+        "anyTurn": false,
+        "effect": "自己的招式被「よけて！」閃避時，不會完全被閃掉，只是傷害 -1。"
+      },
+      "moves": [
+        {
+          "nameZh": "撞擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "撞擊（1 點）被閃避時為 0 點；有力量強化時為 2 點，被閃避時為 1 點。"
+      ],
+      "image": "img/pokemon/016-pidgey.png"
+    },
+    {
+      "id": "pidgey-lv2",
+      "seriesId": "pidgey",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "比比鳥",
+      "nameJa": "ピジョン",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "銳利目光",
+        "anyTurn": false,
+        "effect": "自己的招式被「よけて！」閃避時，不會完全被閃掉，只是傷害 -1。"
+      },
+      "moves": [
+        {
+          "nameZh": "翅膀攻擊",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/017-pidgeotto.png"
+    },
+    {
+      "id": "pidgey-lv3",
+      "seriesId": "pidgey",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "大比鳥",
+      "nameJa": "ピジョット",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "銳利目光",
+        "anyTurn": false,
+        "effect": "自己的招式被「よけて！」閃避時，不會完全被閃掉，只是傷害 -1。"
+      },
+      "moves": [
+        {
+          "nameZh": "空氣斬",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [
+        "同一次「くらえ！」只能打 1 張「よけて！」。"
+      ],
+      "image": "img/pokemon/018-pidgeot.png"
+    },
+    {
+      "id": "pikachu-lv1",
+      "seriesId": "pikachu",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "皮卡丘",
+      "nameJa": "ピカチュウ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "靜電",
+        "anyTurn": true,
+        "effect": "自己的寶可夢受到傷害時進行天氣判定，若為晴以外，攻擊方的寶可夢陷入麻痺。"
+      },
+      "moves": [
+        {
+          "nameZh": "電擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [
+        "靜電只有被其他訓練家的寶可夢打到才會發動（火焰鳥的試煉等事件卡的傷害不算）。被打到瀕死、又沒人用傷藥救回來的話，不能發動。"
+      ],
+      "image": "img/pokemon/025-pikachu.png"
+    },
+    {
+      "id": "pikachu-lv2",
+      "seriesId": "pikachu",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "皮卡丘",
+      "nameJa": "ピカチュウ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "靜電",
+        "anyTurn": true,
+        "effect": "自己的寶可夢受到傷害時進行天氣判定，若為晴以外，攻擊方的寶可夢陷入麻痺。"
+      },
+      "moves": [
+        {
+          "nameZh": "十萬伏特",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [
+        "靜電只有被其他訓練家的寶可夢打到才會發動（火焰鳥的試煉等事件卡的傷害不算）。被打到瀕死、又沒人用傷藥救回來的話，不能發動。"
+      ],
+      "image": "img/pokemon/025-pikachu.png"
+    },
+    {
+      "id": "pikachu-lv3",
+      "seriesId": "pikachu",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "雷丘",
+      "nameJa": "ライチュウ",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "靜電",
+        "anyTurn": true,
+        "effect": "自己的寶可夢受到傷害時進行天氣判定，若為晴以外，攻擊方的寶可夢陷入麻痺。"
+      },
+      "moves": [
+        {
+          "nameZh": "打雷",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [
+        "靜電只有被其他訓練家的寶可夢打到才會發動（火焰鳥的試煉等事件卡的傷害不算）。被打到瀕死、又沒人用傷藥救回來的話，不能發動。"
+      ],
+      "image": "img/pokemon/026-raichu.png"
+    },
+    {
+      "id": "nidoran-lv1",
+      "seriesId": "nidoran",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "尼多朗",
+      "nameJa": "ニドラン♂",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "毒刺",
+        "anyTurn": true,
+        "effect": "自己的寶可夢受到傷害時進行天氣判定，若為晴以外，攻擊方的寶可夢陷入中毒。"
+      },
+      "moves": [
+        {
+          "nameZh": "二重踢",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "打 1 張「くらえ！」攻擊 2 次，每次 1 點。對手要每次各打 1 張「よけて！」，才能兩次都閃掉。"
+        }
+      ],
+      "notes": [
+        "毒刺只有被其他訓練家的寶可夢打到才會發動（火焰鳥的試煉等事件卡的傷害不算）。被打到瀕死、又沒人用傷藥救回來的話，不能發動。有力量強化時，二重踢兩次攻擊各 +1（共 4 點）。"
+      ],
+      "image": "img/pokemon/032-nidoran-m.png"
+    },
+    {
+      "id": "nidoran-lv2",
+      "seriesId": "nidoran",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "尼多力諾",
+      "nameJa": "ニドリーノ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "毒刺",
+        "anyTurn": true,
+        "effect": "自己的寶可夢受到傷害時進行天氣判定，若為晴以外，攻擊方的寶可夢陷入中毒。"
+      },
+      "moves": [
+        {
+          "nameZh": "角擊",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "自己的寶可夢 HP 全滿時，傷害 +1。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/033-nidorino.png"
+    },
+    {
+      "id": "nidoran-lv3",
+      "seriesId": "nidoran",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "尼多王",
+      "nameJa": "ニドキング",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "毒刺",
+        "anyTurn": true,
+        "effect": "自己的寶可夢受到傷害時進行天氣判定，若為晴以外，攻擊方的寶可夢陷入中毒。"
+      },
+      "moves": [
+        {
+          "nameZh": "超級角擊",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "自己的寶可夢 HP 全滿時，傷害 +1。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/034-nidoking.png"
+    },
+    {
+      "id": "meowth-lv1",
+      "seriesId": "meowth",
+      "level": 1,
+      "type": "support",
+      "nameZh": "喵喵",
+      "nameJa": "ニャース",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "撿拾",
+        "anyTurn": true,
+        "effect": "在抽牌階段以外抽牌時，多抽 1 張。每個回合限 1 次（自己和別人的回合都能發動）。"
+      },
+      "moves": [
+        {
+          "nameZh": "守住",
+          "damage": null,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "自己的寶可夢沒有防禦強化標記時，放置 1 個防禦強化標記。"
+        }
+      ],
+      "notes": [
+        "其他訓練家對你使用金珠時，除了 2 張之外可再多抽 1 張。防禦強化：受到傷害時移除，這次傷害變成 1（混亂、中毒的傷害不會觸發）。"
+      ],
+      "image": "img/pokemon/052-meowth.png"
+    },
+    {
+      "id": "meowth-lv2",
+      "seriesId": "meowth",
+      "level": 2,
+      "type": "support",
+      "nameZh": "喵喵",
+      "nameJa": "ニャース",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "撿拾",
+        "anyTurn": true,
+        "effect": "在抽牌階段以外抽牌時，多抽 1 張。每個回合限 1 次（自己和別人的回合都能發動）。"
+      },
+      "moves": [
+        {
+          "nameZh": "聚寶功",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，從牌庫抽 2 張，看過後可分給其他訓練家（2 人各 1 張，或 1 人 2 張）。"
+        }
+      ],
+      "notes": [
+        "這次抽牌會觸發撿拾（多抽 1 張）。"
+      ],
+      "image": "img/pokemon/052-meowth.png"
+    },
+    {
+      "id": "meowth-lv3",
+      "seriesId": "meowth",
+      "level": 3,
+      "type": "support",
+      "nameZh": "貓老大",
+      "nameJa": "ペルシアン",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "柔軟",
+        "anyTurn": false,
+        "effect": "自己的寶可夢不會陷入麻痺。"
+      },
+      "moves": [
+        {
+          "nameZh": "聚寶功",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，從牌庫抽 2 張，看過後可分給其他訓練家（2 人各 1 張，或 1 人 2 張）。"
+        },
+        {
+          "nameZh": "擊掌奇襲",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [
+        "貓老大有 2 個招式，每個招式每回合各可使用 1 次。"
+      ],
+      "image": "img/pokemon/053-persian.png"
+    },
+    {
+      "id": "mankey-lv1",
+      "seriesId": "mankey",
+      "level": 1,
+      "type": "balance",
+      "nameZh": "猴怪",
+      "nameJa": "マンキー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "不服輸",
+        "anyTurn": true,
+        "effect": "自己的寶可夢攜帶物被丟進棄牌區時，可從牌庫抽 2 張。使用這個特性的回合結束時，手牌 5 張以上也不用棄牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "抓",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "換到備戰區後，免棄牌的效果仍持續。"
+      ],
+      "image": "img/pokemon/056-mankey.png"
+    },
+    {
+      "id": "mankey-lv2",
+      "seriesId": "mankey",
+      "level": 2,
+      "type": "balance",
+      "nameZh": "猴怪",
+      "nameJa": "マンキー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "不服輸",
+        "anyTurn": true,
+        "effect": "自己的寶可夢攜帶物被丟進棄牌區時，可從牌庫抽 2 張。使用這個特性的回合結束時，手牌 5 張以上也不用棄牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "劈瓦",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "先拆掉目標寶可夢身上 1 個力量強化或防禦強化（玄人規則也可以拆速度強化），再造成傷害。就算對手打「よけて！」閃掉傷害，強化標記還是會被拆掉。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/056-mankey.png"
+    },
+    {
+      "id": "mankey-lv3",
+      "seriesId": "mankey",
+      "level": 3,
+      "type": "balance",
+      "nameZh": "火爆猴",
+      "nameJa": "オコリザル",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "不服輸",
+        "anyTurn": true,
+        "effect": "自己的寶可夢攜帶物被丟進棄牌區時，可從牌庫抽 2 張。使用這個特性的回合結束時，手牌 5 張以上也不用棄牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "近身戰",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "最多可選 2 隻寶可夢為目標。先拆掉每隻目標身上 1 個力量強化或防禦強化（玄人規則也可以拆速度強化），再造成傷害。被攻擊的訓練家各自決定要不要打「よけて！」；就算閃掉傷害，強化標記還是會被拆掉。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/057-primeape.png"
+    },
+    {
+      "id": "psyduck-lv1",
+      "seriesId": "psyduck",
+      "level": 1,
+      "type": "disrupt",
+      "nameZh": "可達鴨",
+      "nameJa": "コダック",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "悠游自如",
+        "anyTurn": false,
+        "effect": "自己回合限 1 次：使用招式時進行天氣判定，若為雨或雷雨，不打「くらえ！」也能使用該招式。"
+      },
+      "moves": [
+        {
+          "nameZh": "泡沫",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，移除目標寶可夢的力量強化與速度強化標記。"
+        }
+      ],
+      "notes": [
+        "已打過「くらえ！」的回合不能再用悠游自如。同一招式每回合限 1 次，用悠游自如發動後，不能再打「くらえ！」使用同一招式。"
+      ],
+      "image": "img/pokemon/054-psyduck.png"
+    },
+    {
+      "id": "psyduck-lv2",
+      "seriesId": "psyduck",
+      "level": 2,
+      "type": "disrupt",
+      "nameZh": "可達鴨",
+      "nameJa": "コダック",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "悠游自如",
+        "anyTurn": false,
+        "effect": "自己回合限 1 次：使用招式時進行天氣判定，若為雨或雷雨，不打「くらえ！」也能使用該招式。"
+      },
+      "moves": [
+        {
+          "nameZh": "泡沫",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，移除目標寶可夢的力量強化與速度強化標記。"
+        },
+        {
+          "nameZh": "定身法",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "thunderstorm",
+            "rain"
+          ],
+          "effect": "打出雨或雷雨的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選 1 位訓練家，從他的手牌隨機抽走 2 張（不看牌面）放在一旁；他到自己下個回合開始時才拿回這 2 張，在那之前都不能用。"
+        }
+      ],
+      "notes": [
+        "就算哥達鴨中途交換或瀕死，被抽走的牌也要等到那位訓練家下個回合才還。如果他在那之前就退場，這 2 張直接丟進棄牌區。"
+      ],
+      "image": "img/pokemon/054-psyduck.png"
+    },
+    {
+      "id": "psyduck-lv3",
+      "seriesId": "psyduck",
+      "level": 3,
+      "type": "disrupt",
+      "nameZh": "哥達鴨",
+      "nameJa": "ゴルダック",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "悠游自如",
+        "anyTurn": false,
+        "effect": "自己回合限 1 次：使用招式時進行天氣判定，若為雨或雷雨，不打「くらえ！」也能使用該招式。"
+      },
+      "moves": [
+        {
+          "nameZh": "水之波動",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨或雷雨，受到傷害的寶可夢陷入混亂。"
+        },
+        {
+          "nameZh": "定身法",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "thunderstorm",
+            "rain"
+          ],
+          "effect": "打出雨或雷雨的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選 1 位訓練家，從他的手牌隨機抽走 2 張（不看牌面）放在一旁；他到自己下個回合開始時才拿回這 2 張，在那之前都不能用。"
+        }
+      ],
+      "notes": [
+        "就算哥達鴨中途交換或瀕死，被抽走的牌也要等到那位訓練家下個回合才還。如果他在那之前就退場，這 2 張直接丟進棄牌區。"
+      ],
+      "image": "img/pokemon/055-golduck.png"
+    },
+    {
+      "id": "growlithe-lv1",
+      "seriesId": "growlithe",
+      "level": 1,
+      "type": "balance",
+      "nameZh": "卡蒂狗",
+      "nameJa": "ガーディ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "正義之心",
+        "anyTurn": false,
+        "effect": "自己回合中，可將任意張手牌分給其他訓練家；分完後若沒有手牌，可以不打「くらえ！」使用招式。"
+      },
+      "moves": [
+        {
+          "nameZh": "火炎牙",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "用這種方式出招時，目標可以是任何人，包括剛收到你手牌的訓練家。麻痺時不能這樣出招（麻痺只能用晴或多雲的「くらえ！」，而這種方式沒有天氣圖示）。"
+      ],
+      "image": "img/pokemon/058-growlithe.png"
+    },
+    {
+      "id": "growlithe-lv2",
+      "seriesId": "growlithe",
+      "level": 2,
+      "type": "balance",
+      "nameZh": "卡蒂狗",
+      "nameJa": "ガーディ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "正義之心",
+        "anyTurn": false,
+        "effect": "自己回合中，可將任意張手牌分給其他訓練家；分完後若沒有手牌，可以不打「くらえ！」使用招式。"
+      },
+      "moves": [
+        {
+          "nameZh": "噴射火焰",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/058-growlithe.png"
+    },
+    {
+      "id": "growlithe-lv3",
+      "seriesId": "growlithe",
+      "level": 3,
+      "type": "balance",
+      "nameZh": "風速狗",
+      "nameJa": "ウインディ",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "正義之心",
+        "anyTurn": false,
+        "effect": "自己回合中，可將任意張手牌分給其他訓練家；分完後若沒有手牌，可以不打「くらえ！」使用招式。"
+      },
+      "moves": [
+        {
+          "nameZh": "熱風",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "最多可選 2 隻寶可夢為目標，各目標的訓練家分別決定是否打「よけて！」。造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [
+        "已用過熱風的回合，即使用正義之心清空手牌，也不能再用一次。"
+      ],
+      "image": "img/pokemon/059-arcanine.png"
+    },
+    {
+      "id": "sandshrew-lv1",
+      "seriesId": "sandshrew",
+      "level": 1,
+      "type": "disrupt",
+      "nameZh": "穿山鼠",
+      "nameJa": "サンド",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "沙隱",
+        "anyTurn": false,
+        "effect": "沒帶攜帶物時才能用。被「くらえ！」招式指定為目標時，可以先做 1 次天氣判定：晴或多雲就算成功閃避，不必打「よけて！」。"
+      },
+      "moves": [
+        {
+          "nameZh": "毒針",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨，受到傷害的寶可夢陷入中毒。"
+        }
+      ],
+      "notes": [
+        "判定失敗的話，還是可以再從手牌打「よけて！」。只能應付「くらえ！」招式，超夢的壓迫感這類要求打「よけて！」的事件卡不能用沙隱應付。"
+      ],
+      "image": "img/pokemon/027-sandshrew.png"
+    },
+    {
+      "id": "sandshrew-lv2",
+      "seriesId": "sandshrew",
+      "level": 2,
+      "type": "disrupt",
+      "nameZh": "穿山鼠",
+      "nameJa": "サンド",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "沙隱",
+        "anyTurn": false,
+        "effect": "沒帶攜帶物時才能用。被「くらえ！」招式指定為目標時，可以先做 1 次天氣判定：晴或多雲就算成功閃避，不必打「よけて！」。"
+      },
+      "moves": [
+        {
+          "nameZh": "拍落",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，從被打的訓練家手牌中隨機抽 1 張（不看牌面），丟進棄牌區。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/027-sandshrew.png"
+    },
+    {
+      "id": "sandshrew-lv3",
+      "seriesId": "sandshrew",
+      "level": 3,
+      "type": "disrupt",
+      "nameZh": "穿山王",
+      "nameJa": "サンドパン",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "沙隱",
+        "anyTurn": false,
+        "effect": "沒帶攜帶物時才能用。被「くらえ！」招式指定為目標時，可以先做 1 次天氣判定：晴或多雲就算成功閃避，不必打「よけて！」。"
+      },
+      "moves": [
+        {
+          "nameZh": "小偷",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，從被打的訓練家手牌中隨機抽 1 張（不看牌面），收進自己的手牌。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/028-sandslash.png"
+    },
+    {
+      "id": "machop-lv1",
+      "seriesId": "machop",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "腕力",
+      "nameJa": "ワンリキー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "毅力",
+        "anyTurn": false,
+        "effect": "自己的寶可夢處於異常狀態時，招式傷害 +1；灼傷時傷害也不會變成 1。"
+      },
+      "moves": [
+        {
+          "nameZh": "碎岩",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "先拆掉目標寶可夢身上 1 個力量強化或防禦強化（玄人規則也可以拆速度強化），再造成傷害。就算對手打「よけて！」閃掉傷害，強化標記還是會被拆掉。"
+        }
+      ],
+      "notes": [
+        "毅力發動時仍會陷入灼傷狀態，只是不受灼傷效果影響。"
+      ],
+      "image": "img/pokemon/066-machop.png"
+    },
+    {
+      "id": "machop-lv2",
+      "seriesId": "machop",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "豪力",
+      "nameJa": "ゴーリキー",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "毅力",
+        "anyTurn": false,
+        "effect": "自己的寶可夢處於異常狀態時，招式傷害 +1；灼傷時傷害也不會變成 1。"
+      },
+      "moves": [
+        {
+          "nameZh": "劈瓦",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "先拆掉目標寶可夢身上 1 個力量強化或防禦強化（玄人規則也可以拆速度強化），再造成傷害。就算對手打「よけて！」閃掉傷害，強化標記還是會被拆掉。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/067-machoke.png"
+    },
+    {
+      "id": "machop-lv3",
+      "seriesId": "machop",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "怪力",
+      "nameJa": "カイリキー",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "毅力",
+        "anyTurn": false,
+        "effect": "自己的寶可夢處於異常狀態時，招式傷害 +1；灼傷時傷害也不會變成 1。"
+      },
+      "moves": [
+        {
+          "nameZh": "爆裂拳",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，受到傷害的寶可夢陷入混亂。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/068-machamp.png"
+    },
+    {
+      "id": "slowpoke-lv1",
+      "seriesId": "slowpoke",
+      "level": 1,
+      "type": "defense",
+      "nameZh": "呆呆獸",
+      "nameJa": "ヤドン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "遲鈍",
+        "anyTurn": false,
+        "effect": "在別人的回合被打到後，那個回合剩下的時間都不會再受到傷害。"
+      },
+      "moves": [
+        {
+          "nameZh": "水槍",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/079-slowpoke.png"
+    },
+    {
+      "id": "slowpoke-lv2",
+      "seriesId": "slowpoke",
+      "level": 2,
+      "type": "defense",
+      "nameZh": "呆呆獸",
+      "nameJa": "ヤドン",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "遲鈍",
+        "anyTurn": false,
+        "effect": "在別人的回合被打到後，那個回合剩下的時間都不會再受到傷害。"
+      },
+      "moves": [
+        {
+          "nameZh": "思念頭槌",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/079-slowpoke.png"
+    },
+    {
+      "id": "slowpoke-lv3",
+      "seriesId": "slowpoke",
+      "level": 3,
+      "type": "defense",
+      "nameZh": "呆殼獸",
+      "nameJa": "ヤドラン",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "遲鈍",
+        "anyTurn": false,
+        "effect": "在別人的回合被打到後，那個回合剩下的時間都不會再受到傷害。"
+      },
+      "moves": [
+        {
+          "nameZh": "預知未來",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "選擇目標後，查看牌庫頂 3 張，依自己決定的順序放回。"
+        }
+      ],
+      "notes": [
+        "即使被「よけて！」閃避，仍可查看並排序。"
+      ],
+      "image": "img/pokemon/080-slowbro.png"
+    },
+    {
+      "id": "magnemite-lv1",
+      "seriesId": "magnemite",
+      "level": 1,
+      "type": "disrupt",
+      "nameZh": "小磁怪",
+      "nameJa": "コイル",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "分析",
+        "anyTurn": false,
+        "effect": "自己回合中可以換牌：丟掉一些手牌，再從牌庫抽同樣張數。最多能換的張數＝自己寶可夢剩下的 HP。"
+      },
+      "moves": [
+        {
+          "nameZh": "電擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/081-magnemite.png"
+    },
+    {
+      "id": "magnemite-lv2",
+      "seriesId": "magnemite",
+      "level": 2,
+      "type": "disrupt",
+      "nameZh": "小磁怪",
+      "nameJa": "コイル",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "分析",
+        "anyTurn": false,
+        "effect": "自己回合中可以換牌：丟掉一些手牌，再從牌庫抽同樣張數。最多能換的張數＝自己寶可夢剩下的 HP。"
+      },
+      "moves": [
+        {
+          "nameZh": "電擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        },
+        {
+          "nameZh": "電磁波",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "thunderstorm",
+            "rain"
+          ],
+          "effect": "打出雨或雷雨的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇 1 隻寶可夢進行天氣判定，若為晴以外，該寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/081-magnemite.png"
+    },
+    {
+      "id": "magnemite-lv3",
+      "seriesId": "magnemite",
+      "level": 3,
+      "type": "disrupt",
+      "nameZh": "三合一磁怪",
+      "nameJa": "レアコイル",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "分析",
+        "anyTurn": false,
+        "effect": "自己回合中可以換牌：丟掉一些手牌，再從牌庫抽同樣張數。最多能換的張數＝自己寶可夢剩下的 HP。"
+      },
+      "moves": [
+        {
+          "nameZh": "十萬伏特",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        },
+        {
+          "nameZh": "電磁波",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "thunderstorm",
+            "rain"
+          ],
+          "effect": "打出雨或雷雨的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇 1 隻寶可夢進行天氣判定，若為晴以外，該寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/082-magneton.png"
+    },
+    {
+      "id": "shellder-lv1",
+      "seriesId": "shellder",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "大舌貝",
+      "nameJa": "シェルダー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "連續攻擊",
+        "anyTurn": false,
+        "effect": "自己回合中，打出「くらえ！」的次數不受限制。"
+      },
+      "moves": [
+        {
+          "nameZh": "撞擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "玄人規則：這回合已經用過「くらえ！」，再把大舌貝換上場的話，大舌貝還是可以打「くらえ！」出撞擊。"
+      ],
+      "image": "img/pokemon/090-shellder.png"
+    },
+    {
+      "id": "shellder-lv2",
+      "seriesId": "shellder",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "大舌貝",
+      "nameJa": "シェルダー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "連續攻擊",
+        "anyTurn": false,
+        "effect": "自己回合中，打出「くらえ！」的次數不受限制。"
+      },
+      "moves": [
+        {
+          "nameZh": "尖刺加農炮",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，可丟棄 1 張手牌，再從牌庫抽 1 張。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/090-shellder.png"
+    },
+    {
+      "id": "shellder-lv3",
+      "seriesId": "shellder",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "刺甲貝",
+      "nameJa": "パルシェン",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "連續攻擊",
+        "anyTurn": false,
+        "effect": "自己回合中，打出「くらえ！」的次數不受限制。"
+      },
+      "moves": [
+        {
+          "nameZh": "冰錐",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨或雷雨，把判定用的牌加入自己的手牌。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/091-cloyster.png"
+    },
+    {
+      "id": "gastly-lv1",
+      "seriesId": "gastly",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "鬼斯",
+      "nameJa": "ゴース",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "浮游",
+        "anyTurn": false,
+        "effect": "手牌中雨或雷雨的牌，可以當作「よけて！」打出。"
+      },
+      "moves": [
+        {
+          "nameZh": "舌舔",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨或雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/092-gastly.png"
+    },
+    {
+      "id": "gastly-lv2",
+      "seriesId": "gastly",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "鬼斯通",
+      "nameJa": "ゴースト",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "浮游",
+        "anyTurn": false,
+        "effect": "手牌中雨或雷雨的牌，可以當作「よけて！」打出。"
+      },
+      "moves": [
+        {
+          "nameZh": "暗影球",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨，從被打的訓練家手牌中隨機抽 1 張（不看牌面），丟進棄牌區。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/093-haunter.png"
+    },
+    {
+      "id": "gastly-lv3",
+      "seriesId": "gastly",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "耿鬼",
+      "nameJa": "ゲンガー",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "詛咒之軀",
+        "anyTurn": true,
+        "effect": "自己的寶可夢被打到時，從攻擊方的手牌中隨機抽 1 張（不看牌面），收進自己的手牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "禍不單行",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "目標寶可夢處於異常狀態時，傷害 +1。"
+        }
+      ],
+      "notes": [
+        "詛咒之軀只有被其他訓練家的寶可夢打到才會發動（火焰鳥的試煉等事件卡的傷害不算）。被打到瀕死、又沒人用傷藥救回來的話，不能發動。"
+      ],
+      "image": "img/pokemon/094-gengar.png"
+    },
+    {
+      "id": "exeggcute-lv1",
+      "seriesId": "exeggcute",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "蛋蛋",
+      "nameJa": "タマタマ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "收穫",
+        "anyTurn": false,
+        "effect": "自己回合的結束階段，從牌庫抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "寄生種子",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，自己的寶可夢回復 1 HP。"
+        }
+      ],
+      "notes": [
+        "結束階段在棄牌階段之後，所以抽完後手牌達 5 張也不用棄牌。"
+      ],
+      "image": "img/pokemon/102-exeggcute.png"
+    },
+    {
+      "id": "exeggcute-lv2",
+      "seriesId": "exeggcute",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "蛋蛋",
+      "nameJa": "タマタマ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "收穫",
+        "anyTurn": false,
+        "effect": "自己回合的結束階段，從牌庫抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "種子炸彈",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/102-exeggcute.png"
+    },
+    {
+      "id": "exeggcute-lv3",
+      "seriesId": "exeggcute",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "椰蛋樹",
+      "nameJa": "ナッシー",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "收穫",
+        "anyTurn": false,
+        "effect": "自己回合的結束階段，從牌庫抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "精神強念",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入混亂。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/103-exeggutor.png"
+    },
+    {
+      "id": "cubone-lv1",
+      "seriesId": "cubone",
+      "level": 1,
+      "type": "defense",
+      "nameZh": "卡拉卡拉",
+      "nameJa": "カラカラ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "戰鬥盔甲",
+        "anyTurn": false,
+        "effect": "自己的寶可夢受到傷害時，可丟棄 1 張手牌，放置 1 個防禦強化標記。"
+      },
+      "moves": [
+        {
+          "nameZh": "撞擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "已有防禦強化標記時不能再放（最多 1 個）。"
+      ],
+      "image": "img/pokemon/104-cubone.png"
+    },
+    {
+      "id": "cubone-lv2",
+      "seriesId": "cubone",
+      "level": 2,
+      "type": "defense",
+      "nameZh": "卡拉卡拉",
+      "nameJa": "カラカラ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "戰鬥盔甲",
+        "anyTurn": false,
+        "effect": "自己的寶可夢受到傷害時，可丟棄 1 張手牌，放置 1 個防禦強化標記。"
+      },
+      "moves": [
+        {
+          "nameZh": "骨棒亂打",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "只要能打出「くらえ！」，這個招式每回合可使用的次數不受限制。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/104-cubone.png"
+    },
+    {
+      "id": "cubone-lv3",
+      "seriesId": "cubone",
+      "level": 3,
+      "type": "defense",
+      "nameZh": "嘎啦嘎啦",
+      "nameJa": "ガラガラ",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "戰鬥盔甲",
+        "anyTurn": false,
+        "effect": "自己的寶可夢受到傷害時，可丟棄 1 張手牌，放置 1 個防禦強化標記。"
+      },
+      "moves": [
+        {
+          "nameZh": "骨頭回力鏢",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "第 1 次攻擊後，無論是否造成傷害，可丟棄 1 張手牌，對同一隻寶可夢再攻擊 1 次。兩次攻擊需分別打「よけて！」閃避。"
+        }
+      ],
+      "notes": [
+        "有力量強化時，兩次攻擊各 +1（3 + 3，共 6 點）。"
+      ],
+      "image": "img/pokemon/105-marowak.png"
+    },
+    {
+      "id": "koffing-lv1",
+      "seriesId": "koffing",
+      "level": 1,
+      "type": "balance",
+      "nameZh": "瓦斯彈",
+      "nameJa": "ドガース",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "化學變化氣體",
+        "anyTurn": false,
+        "effect": "任何訓練家的回合開始前，可丟棄 1 張手牌，選擇 1 隻寶可夢，其特性在該回合無效。"
+      },
+      "moves": [
+        {
+          "nameZh": "酸液炸彈",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "可以選擇不是當前回合訓練家的寶可夢。"
+      ],
+      "image": "img/pokemon/109-koffing.png"
+    },
+    {
+      "id": "koffing-lv2",
+      "seriesId": "koffing",
+      "level": 2,
+      "type": "balance",
+      "nameZh": "瓦斯彈",
+      "nameJa": "ドガース",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "化學變化氣體",
+        "anyTurn": false,
+        "effect": "任何訓練家的回合開始前，可丟棄 1 張手牌，選擇 1 隻寶可夢，其特性在該回合無效。"
+      },
+      "moves": [
+        {
+          "nameZh": "汙泥炸彈",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨，受到傷害的寶可夢陷入中毒。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/109-koffing.png"
+    },
+    {
+      "id": "koffing-lv3",
+      "seriesId": "koffing",
+      "level": 3,
+      "type": "balance",
+      "nameZh": "雙彈瓦斯",
+      "nameJa": "マタドガス",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "化學變化氣體",
+        "anyTurn": false,
+        "effect": "任何訓練家的回合開始前，可丟棄 1 張手牌，選擇 1 隻寶可夢，其特性在該回合無效。"
+      },
+      "moves": [
+        {
+          "nameZh": "汙泥波",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "最多可選 2 隻寶可夢為目標，各目標的訓練家分別決定是否打「よけて！」。造成傷害時進行天氣判定，若為雨，受到傷害的寶可夢陷入中毒。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/110-weezing.png"
+    },
+    {
+      "id": "rhyhorn-lv1",
+      "seriesId": "rhyhorn",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "獨角犀牛",
+      "nameJa": "サイホーン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "捨身",
+        "anyTurn": false,
+        "effect": "自己回合中，自己的寶可夢 HP 減少時，從牌庫抽與減少 HP 相同張數的牌；若因此瀕死則不能抽。"
+      },
+      "moves": [
+        {
+          "nameZh": "落石",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "被這招打到瀕死時，只有被打的那位訓練家自己能用傷藥救，其他人不能幫忙。"
+        }
+      ],
+      "notes": [
+        "減少的 HP（也就是能抽的張數）最多只算到當時剩下的 HP。"
+      ],
+      "image": "img/pokemon/111-rhyhorn.png"
+    },
+    {
+      "id": "rhyhorn-lv2",
+      "seriesId": "rhyhorn",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "獨角犀牛",
+      "nameJa": "サイホーン",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "捨身",
+        "anyTurn": false,
+        "effect": "自己回合中，自己的寶可夢 HP 減少時，從牌庫抽與減少 HP 相同張數的牌；若因此瀕死則不能抽。"
+      },
+      "moves": [
+        {
+          "nameZh": "岩崩",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "被這招打到瀕死時，只有被打的那位訓練家自己能用傷藥救，其他人不能幫忙。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/111-rhyhorn.png"
+    },
+    {
+      "id": "rhyhorn-lv3",
+      "seriesId": "rhyhorn",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "鑽角犀獸",
+      "nameJa": "サイドン",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "捨身",
+        "anyTurn": false,
+        "effect": "自己回合中，自己的寶可夢 HP 減少時，從牌庫抽與減少 HP 相同張數的牌；若因此瀕死則不能抽。"
+      },
+      "moves": [
+        {
+          "nameZh": "尖石攻擊",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "被這招打到瀕死時，只有被打的那位訓練家自己能用傷藥救，其他人不能幫忙。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/112-rhydon.png"
+    },
+    {
+      "id": "chansey-lv1",
+      "seriesId": "chansey",
+      "level": 1,
+      "type": "support",
+      "nameZh": "吉利蛋",
+      "nameJa": "ラッキー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "治癒之心",
+        "anyTurn": true,
+        "effect": "戰鬥區的寶可夢瀕死時，可把自己手牌中 1 張晴或多雲的牌當作「傷藥」使用。"
+      },
+      "moves": [
+        {
+          "nameZh": "撒嬌",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "thunderstorm",
+            "rain"
+          ],
+          "effect": "打出雨或雷雨的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選 1 位訓練家，從他的手牌隨機抽 1 張（不看牌面），丟進棄牌區。"
+        }
+      ],
+      "notes": [
+        "自訂裁定：吉利蛋自己必須在戰鬥區才能發動治癒之心。救援對象可以是任何訓練家戰鬥區的寶可夢，包括自己。"
+      ],
+      "image": "img/pokemon/113-chansey.png"
+    },
+    {
+      "id": "chansey-lv2",
+      "seriesId": "chansey",
+      "level": 2,
+      "type": "support",
+      "nameZh": "吉利蛋",
+      "nameJa": "ラッキー",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "治癒之心",
+        "anyTurn": true,
+        "effect": "戰鬥區的寶可夢瀕死時，可把自己手牌中 1 張晴或多雲的牌當作「傷藥」使用。"
+      },
+      "moves": [
+        {
+          "nameZh": "撒嬌",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "thunderstorm",
+            "rain"
+          ],
+          "effect": "打出雨或雷雨的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選 1 位訓練家，從他的手牌隨機抽 1 張（不看牌面），丟進棄牌區。"
+        },
+        {
+          "nameZh": "生命水滴",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "partly-cloudy",
+            "sunny"
+          ],
+          "effect": "打出晴或多雲的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇戰鬥區任意數量的寶可夢，各回復 1 HP。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/113-chansey.png"
+    },
+    {
+      "id": "chansey-lv3",
+      "seriesId": "chansey",
+      "level": 3,
+      "type": "support",
+      "nameZh": "吉利蛋",
+      "nameJa": "ラッキー",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "治癒之心",
+        "anyTurn": true,
+        "effect": "戰鬥區的寶可夢瀕死時，可把自己手牌中 1 張晴或多雲的牌當作「傷藥」使用。"
+      },
+      "moves": [
+        {
+          "nameZh": "捨身衝撞",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，可選擇傷害 +1，同時自己的寶可夢 HP -1。"
+        },
+        {
+          "nameZh": "生命水滴",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "partly-cloudy",
+            "sunny"
+          ],
+          "effect": "打出晴或多雲的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇戰鬥區任意數量的寶可夢，各回復 1 HP。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/113-chansey.png"
+    },
+    {
+      "id": "kangaskhan-lv1",
+      "seriesId": "kangaskhan",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "袋獸",
+      "nameJa": "ガルーラ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "早起",
+        "anyTurn": false,
+        "effect": "有這隻寶可夢的訓練家，不會被選為「胖丁的演唱會」「魔牆人偶的戲法」的對象（別人不能對你或你的寶可夢用這兩張卡）。"
+      },
+      "moves": [
+        {
+          "nameZh": "擊掌奇襲",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [
+        "自訂裁定：袋獸在備戰區時，早起不生效（只有戰鬥區寶可夢的特性有效）。"
+      ],
+      "image": "img/pokemon/115-kangaskhan.png"
+    },
+    {
+      "id": "kangaskhan-lv2",
+      "seriesId": "kangaskhan",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "袋獸",
+      "nameJa": "ガルーラ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "早起",
+        "anyTurn": false,
+        "effect": "有這隻寶可夢的訓練家，不會被選為「胖丁的演唱會」「魔牆人偶的戲法」的對象（別人不能對你或你的寶可夢用這兩張卡）。"
+      },
+      "moves": [
+        {
+          "nameZh": "捨身衝撞",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時，可選擇傷害 +1，同時自己的寶可夢 HP -1。"
+        }
+      ],
+      "notes": [
+        "加傷效果可以選擇不使用。"
+      ],
+      "image": "img/pokemon/115-kangaskhan.png"
+    },
+    {
+      "id": "kangaskhan-lv3",
+      "seriesId": "kangaskhan",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "袋獸",
+      "nameJa": "ガルーラ",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "早起",
+        "anyTurn": false,
+        "effect": "有這隻寶可夢的訓練家，不會被選為「胖丁的演唱會」「魔牆人偶的戲法」的對象（別人不能對你或你的寶可夢用這兩張卡）。"
+      },
+      "moves": [
+        {
+          "nameZh": "起死回生",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "目標寶可夢的剩餘 HP 比自己的寶可夢高時，傷害 +1。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/115-kangaskhan.png"
+    },
+    {
+      "id": "staryu-lv1",
+      "seriesId": "staryu",
+      "level": 1,
+      "type": "balance",
+      "nameZh": "海星星",
+      "nameJa": "ヒトデマン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "發光",
+        "anyTurn": false,
+        "effect": "自己的抽牌階段多抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "水槍",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/120-staryu.png"
+    },
+    {
+      "id": "staryu-lv2",
+      "seriesId": "staryu",
+      "level": 2,
+      "type": "balance",
+      "nameZh": "海星星",
+      "nameJa": "ヒトデマン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "發光",
+        "anyTurn": false,
+        "effect": "自己的抽牌階段多抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "念力",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入混亂。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/120-staryu.png"
+    },
+    {
+      "id": "staryu-lv3",
+      "seriesId": "staryu",
+      "level": 3,
+      "type": "balance",
+      "nameZh": "寶石海星",
+      "nameJa": "スターミー",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "發光",
+        "anyTurn": false,
+        "effect": "自己的抽牌階段多抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "幻象光線",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "最多可選 2 隻寶可夢為目標，各目標的訓練家分別決定是否打「よけて！」。造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入混亂。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/121-starmie.png"
+    },
+    {
+      "id": "electabuzz-lv1",
+      "seriesId": "electabuzz",
+      "level": 1,
+      "type": "balance",
+      "nameZh": "電擊獸",
+      "nameJa": "エレブー",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "幹勁",
+        "anyTurn": false,
+        "effect": "自己的寶可夢不會陷入睡眠。抽牌階段可以不抽牌，改為查看牌庫頂 3 張，選 2 張加入手牌，剩下 1 張放回牌庫頂。"
+      },
+      "moves": [
+        {
+          "nameZh": "電擊波",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/125-electabuzz.png"
+    },
+    {
+      "id": "electabuzz-lv2",
+      "seriesId": "electabuzz",
+      "level": 2,
+      "type": "balance",
+      "nameZh": "電擊獸",
+      "nameJa": "エレブー",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "幹勁",
+        "anyTurn": false,
+        "effect": "自己的寶可夢不會陷入睡眠。抽牌階段可以不抽牌，改為查看牌庫頂 3 張，選 2 張加入手牌，剩下 1 張放回牌庫頂。"
+      },
+      "moves": [
+        {
+          "nameZh": "十萬伏特",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/125-electabuzz.png"
+    },
+    {
+      "id": "electabuzz-lv3",
+      "seriesId": "electabuzz",
+      "level": 3,
+      "type": "balance",
+      "nameZh": "電擊獸",
+      "nameJa": "エレブー",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "幹勁",
+        "anyTurn": false,
+        "effect": "自己的寶可夢不會陷入睡眠。抽牌階段可以不抽牌，改為查看牌庫頂 3 張，選 2 張加入手牌，剩下 1 張放回牌庫頂。"
+      },
+      "moves": [
+        {
+          "nameZh": "電網",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "最多可選 2 隻寶可夢為目標，各目標的訓練家分別決定是否打「よけて！」。造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/125-electabuzz.png"
+    },
+    {
+      "id": "vulpix-lv1",
+      "seriesId": "vulpix",
+      "level": 1,
+      "type": "disrupt",
+      "nameZh": "六尾",
+      "nameJa": "ロコン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "日照",
+        "anyTurn": false,
+        "effect": "進行天氣判定時，可改為丟棄自己手牌中 1 張晴或多雲的牌作為判定結果，原本翻開的判定牌加入自己的手牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "火花",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [
+        "日照適用於所有天氣判定，包括其他寶可夢、招式、玩家卡產生的判定。"
+      ],
+      "image": "img/pokemon/037-vulpix.png"
+    },
+    {
+      "id": "vulpix-lv2",
+      "seriesId": "vulpix",
+      "level": 2,
+      "type": "disrupt",
+      "nameZh": "六尾",
+      "nameJa": "ロコン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "日照",
+        "anyTurn": false,
+        "effect": "進行天氣判定時，可改為丟棄自己手牌中 1 張晴或多雲的牌作為判定結果，原本翻開的判定牌加入自己的手牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "火花",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        },
+        {
+          "nameZh": "鬼火",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "partly-cloudy",
+            "sunny"
+          ],
+          "effect": "打出晴或多雲的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇 1 隻寶可夢進行天氣判定，若為雨，該寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/037-vulpix.png"
+    },
+    {
+      "id": "vulpix-lv3",
+      "seriesId": "vulpix",
+      "level": 3,
+      "type": "disrupt",
+      "nameZh": "九尾",
+      "nameJa": "キュウコン",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "日照",
+        "anyTurn": false,
+        "effect": "進行天氣判定時，可改為丟棄自己手牌中 1 張晴或多雲的牌作為判定結果，原本翻開的判定牌加入自己的手牌。"
+      },
+      "moves": [
+        {
+          "nameZh": "噴射火焰",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴，受到傷害的寶可夢陷入灼傷。"
+        },
+        {
+          "nameZh": "鬼火",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "partly-cloudy",
+            "sunny"
+          ],
+          "effect": "打出晴或多雲的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇 1 隻寶可夢進行天氣判定，若為雨，該寶可夢陷入灼傷。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/038-ninetales.png"
+    },
+    {
+      "id": "magikarp-lv1",
+      "seriesId": "magikarp",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "鯉魚王",
+      "nameJa": "コイキング",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "膽怯",
+        "anyTurn": false,
+        "effect": "跳過自己的棄牌階段。"
+      },
+      "moves": [
+        {
+          "nameZh": "彈跳",
+          "damage": null,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "只是彈跳，什麼事都沒發生。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/129-magikarp.png"
+    },
+    {
+      "id": "magikarp-lv2",
+      "seriesId": "magikarp",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "暴鯉龍",
+      "nameJa": "ギャラドス",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "自信過度",
+        "anyTurn": false,
+        "effect": "選擇招式目標後，從牌庫抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "攀瀑",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/130-gyarados.png"
+    },
+    {
+      "id": "magikarp-lv3",
+      "seriesId": "magikarp",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "暴鯉龍",
+      "nameJa": "ギャラドス",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "自信過度",
+        "anyTurn": false,
+        "effect": "選擇招式目標後，從牌庫抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "破壞光線",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "可丟棄 1 張手牌，使傷害 +1。"
+        }
+      ],
+      "notes": [
+        "先決定是否棄牌加傷，傷害確定後，對手才決定是否打「よけて！」。"
+      ],
+      "image": "img/pokemon/130-gyarados.png"
+    },
+    {
+      "id": "grimer-lv1",
+      "seriesId": "grimer",
+      "level": 1,
+      "type": "disrupt",
+      "nameZh": "臭泥",
+      "nameJa": "ベトベター",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "毒手",
+        "anyTurn": false,
+        "effect": "戰鬥區的寶可夢陷入異常狀態時，可把該狀態改為中毒；寶可夢因中毒受傷時，可把該傷害改為 2。"
+      },
+      "moves": [
+        {
+          "nameZh": "拍擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "兩項效果都可選擇是否使用。"
+      ],
+      "image": "img/pokemon/088-grimer.png"
+    },
+    {
+      "id": "grimer-lv2",
+      "seriesId": "grimer",
+      "level": 2,
+      "type": "disrupt",
+      "nameZh": "臭泥",
+      "nameJa": "ベトベター",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "毒手",
+        "anyTurn": false,
+        "effect": "戰鬥區的寶可夢陷入異常狀態時，可把該狀態改為中毒；寶可夢因中毒受傷時，可把該傷害改為 2。"
+      },
+      "moves": [
+        {
+          "nameZh": "汙泥炸彈",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨，受到傷害的寶可夢陷入中毒。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/088-grimer.png"
+    },
+    {
+      "id": "grimer-lv3",
+      "seriesId": "grimer",
+      "level": 3,
+      "type": "disrupt",
+      "nameZh": "臭臭泥",
+      "nameJa": "ベトベトン",
+      "hpBasic": 10,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "毒手",
+        "anyTurn": false,
+        "effect": "戰鬥區的寶可夢陷入異常狀態時，可把該狀態改為中毒；寶可夢因中毒受傷時，可把該傷害改為 2。"
+      },
+      "moves": [
+        {
+          "nameZh": "猛毒",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨或雷雨，受到傷害的寶可夢陷入中毒。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/089-muk.png"
+    },
+    {
+      "id": "porygon-lv1",
+      "seriesId": "porygon",
+      "level": 1,
+      "type": "disrupt",
+      "nameZh": "多邊獸",
+      "nameJa": "ポリゴン",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "下載",
+        "anyTurn": false,
+        "effect": "抽牌階段可以不從牌庫抽牌，改為選擇 2 位其他訓練家，從其手牌各抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "電擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雷雨，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [
+        "不能 1 張從訓練家、1 張從牌庫抽；陷入畏縮時仍可照常從 2 位訓練家各抽 1 張。"
+      ],
+      "image": "img/pokemon/137-porygon.png"
+    },
+    {
+      "id": "porygon-lv2",
+      "seriesId": "porygon",
+      "level": 2,
+      "type": "disrupt",
+      "nameZh": "多邊獸",
+      "nameJa": "ポリゴン",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "下載",
+        "anyTurn": false,
+        "effect": "抽牌階段可以不從牌庫抽牌，改為選擇 2 位其他訓練家，從其手牌各抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "三重攻擊",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定：若為晴，受到傷害的寶可夢陷入灼傷；若為雷雨，陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/137-porygon.png"
+    },
+    {
+      "id": "porygon-lv3",
+      "seriesId": "porygon",
+      "level": 3,
+      "type": "disrupt",
+      "nameZh": "多邊獸",
+      "nameJa": "ポリゴン",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "下載",
+        "anyTurn": false,
+        "effect": "抽牌階段可以不從牌庫抽牌，改為選擇 2 位其他訓練家，從其手牌各抽 1 張。"
+      },
+      "moves": [
+        {
+          "nameZh": "三重攻擊",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定：若為晴，受到傷害的寶可夢陷入灼傷；若為雷雨，陷入麻痺。"
+        },
+        {
+          "nameZh": "鎖定",
+          "damage": null,
+          "cost": "weather",
+          "costWeather": [
+            "partly-cloudy",
+            "sunny"
+          ],
+          "effect": "打出晴或多雲的牌發動（不需「くらえ！」），不能用「よけて！」閃避。選擇 1 位訓練家，該訓練家這回合不能打出「よけて！」。"
+        }
+      ],
+      "notes": [
+        "多邊獸交換或瀕死後，效果仍持續。"
+      ],
+      "image": "img/pokemon/137-porygon.png"
+    },
+    {
+      "id": "snorlax-lv1",
+      "seriesId": "snorlax",
+      "level": 1,
+      "type": "defense",
+      "nameZh": "卡比獸",
+      "nameJa": "カビゴン",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "貪吃鬼",
+        "anyTurn": false,
+        "effect": "這隻寶可夢帶任何攜帶物，原本效果都不算，一律改成：HP 沒滿時，自己回合的結束階段回復 1 HP。"
+      },
+      "moves": [
+        {
+          "nameZh": "撞擊",
+          "damage": 1,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [
+        "必須套用，不能改用攜帶物原本的效果。"
+      ],
+      "image": "img/pokemon/143-snorlax.png"
+    },
+    {
+      "id": "snorlax-lv2",
+      "seriesId": "snorlax",
+      "level": 2,
+      "type": "defense",
+      "nameZh": "卡比獸",
+      "nameJa": "カビゴン",
+      "hpBasic": null,
+      "hpExpert": 5,
+      "ability": {
+        "nameZh": "貪吃鬼",
+        "anyTurn": false,
+        "effect": "這隻寶可夢帶任何攜帶物，原本效果都不算，一律改成：HP 沒滿時，自己回合的結束階段回復 1 HP。"
+      },
+      "moves": [
+        {
+          "nameZh": "咬住",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨或雷雨，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/143-snorlax.png"
+    },
+    {
+      "id": "snorlax-lv3",
+      "seriesId": "snorlax",
+      "level": 3,
+      "type": "defense",
+      "nameZh": "卡比獸",
+      "nameJa": "カビゴン",
+      "hpBasic": 12,
+      "hpExpert": 6,
+      "ability": {
+        "nameZh": "貪吃鬼",
+        "anyTurn": false,
+        "effect": "這隻寶可夢帶任何攜帶物，原本效果都不算，一律改成：HP 沒滿時，自己回合的結束階段回復 1 HP。"
+      },
+      "moves": [
+        {
+          "nameZh": "泰山壓頂",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為晴或多雲，受到傷害的寶可夢陷入麻痺。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/143-snorlax.png"
+    },
+    {
+      "id": "aerodactyl-lv1",
+      "seriesId": "aerodactyl",
+      "level": 1,
+      "type": "attack",
+      "nameZh": "化石翼龍",
+      "nameJa": "プテラ",
+      "hpBasic": null,
+      "hpExpert": 3,
+      "ability": {
+        "nameZh": "壓迫感",
+        "anyTurn": false,
+        "effect": "被招式指定為目標時，可以丟 1 張手牌發動：攻擊方也必須丟 1 張手牌，不丟的話這次攻擊無效。"
+      },
+      "moves": [
+        {
+          "nameZh": "翅膀攻擊",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": ""
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/142-aerodactyl.png"
+    },
+    {
+      "id": "aerodactyl-lv2",
+      "seriesId": "aerodactyl",
+      "level": 2,
+      "type": "attack",
+      "nameZh": "化石翼龍",
+      "nameJa": "プテラ",
+      "hpBasic": null,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "壓迫感",
+        "anyTurn": false,
+        "effect": "被招式指定為目標時，可以丟 1 張手牌發動：攻擊方也必須丟 1 張手牌，不丟的話這次攻擊無效。"
+      },
+      "moves": [
+        {
+          "nameZh": "咬住",
+          "damage": 2,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "造成傷害時進行天氣判定，若為雨或雷雨，受到傷害的寶可夢陷入畏縮。"
+        }
+      ],
+      "notes": [],
+      "image": "img/pokemon/142-aerodactyl.png"
+    },
+    {
+      "id": "aerodactyl-lv3",
+      "seriesId": "aerodactyl",
+      "level": 3,
+      "type": "attack",
+      "nameZh": "化石翼龍",
+      "nameJa": "プテラ",
+      "hpBasic": 8,
+      "hpExpert": 4,
+      "ability": {
+        "nameZh": "壓迫感",
+        "anyTurn": false,
+        "effect": "被招式指定為目標時，可以丟 1 張手牌發動：攻擊方也必須丟 1 張手牌，不丟的話這次攻擊無效。"
+      },
+      "moves": [
+        {
+          "nameZh": "破壞光線",
+          "damage": 3,
+          "cost": "kurae",
+          "costWeather": null,
+          "effect": "可丟棄 1 張手牌，使傷害 +1。"
+        }
+      ],
+      "notes": [
+        "先決定是否棄牌加傷，傷害確定後，對手才決定是否打「よけて！」。"
+      ],
+      "image": "img/pokemon/142-aerodactyl.png"
+    }
+  ],
+  "roleGuide": {
+    "leader": "館主身分公開、會被集火：要能撐（回復、閃避、減傷、防止被圍攻），並把「くらえ！」留著應付事件卡。",
+    "trainer": "道館訓練家要盡早讓館主知道你是自己人：能支援館主（給牌、救人、回復）或能清掉威脅的寶可夢最好。",
+    "challenger": "挑戰者要在適當時機一口氣打倒館主：爆發傷害、讓館主無法閃避或無法被救的能力最有用。",
+    "rocket": "火箭隊員要活到最後並清掉所有人：耐久、持續消耗、能偽裝成訓練家（看起來在幫館主）的能力最好。"
+  },
+  "matchupNote": "身分隱藏，「盟友」指你判斷和自己同陣營的人：館主與道館訓練家、挑戰者彼此；火箭隊員前期也會假裝是館主的盟友。「敵方」指對立陣營。",
+  "strategy": {
+    "bulbasaur": {
+      "summary": "穩定續戰型。HP 10（玄人 5）；葉綠素讓牠常常不用「くらえ！」就能出招，招式打中還會回血，Lv3 再多抽牌。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "打人就回血，又能省下「くらえ！」應付火焰鳥的試煉，很適合被集火的館主"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "續戰力好，但支援館主的手段不多"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "傷害普通，爆發力不足"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "回血加抽牌，適合長期消耗、活到最後"
+        }
+      },
+      "tips": [
+        "想出招時先用葉綠素做天氣判定；失敗了再打「くらえ！」。順序反過來的話，打過「くらえ！」就不能再用葉綠素。",
+        "晴＋多雲共 54 張，約一半機率成功。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠打中才會回血，用「よけて！」閃掉就不會回。",
+        "零碎的 1 點傷害容易被補回，要打就在同一回合集中火力。"
+      ],
+      "withAlly": [
+        "牠回血只補自己，傷藥、萬靈藥先留給其他盟友。"
+      ]
+    },
+    "charmander": {
+      "summary": "逆轉爆發型。HP 剩一半以下時傷害 +2，Lv3 大字爆炎可以打出 5 點。",
+      "fit": {
+        "leader": {
+          "stars": 1,
+          "reason": "要先被打到半血才會變強，館主被集火時很危險"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "被挑戰者打殘後反而能一擊反殺"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "前期低調，半血後一口氣打館主 5 點"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "後期爆發適合最後 1 對 1，但前期容易被盯上"
+        }
+      },
+      "tips": [
+        "噴火龍 HP 8：剩 4 以下就觸發猛火（玄人 HP 4：剩 2 以下）。",
+        "別人通常不想打半血的噴火龍；可以利用這點讓對手猶豫。",
+        "搭配力量強化，半血時一擊 6 點。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "HP 剩一半以下時大字爆炎可打 5 點。要嘛別碰牠，要嘛一口氣打到瀕死，打殘不收掉最危險。",
+        "讓牠灼傷最能壓制，傷害一律變成 1。"
+      ],
+      "withAlly": [
+        "用傷藥救牠時要注意，救回超過一半 HP 就失去猛火。",
+        "力量強化等牠半血後再給，一擊 6 點收尾。"
+      ]
+    },
+    "squirtle": {
+      "summary": "持久輸出型。每回合結束有機會回血並解除異常狀態；衝浪一次打兩隻，而且無視攜帶物。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "自我回復不錯，但不夠硬"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "雙目標攻擊能同時壓制兩個可疑對象"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "傷害普通"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "回血＋雙目標，最適合慢慢把大家磨掉"
+        }
+      },
+      "tips": [
+        "雨盤在結束階段判定，雨＋雷雨共 54 張，約一半機率回血。",
+        "衝浪無視凸凸頭盔、毒針等攜帶物，可以放心打帶反擊道具的人。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "結束階段約一半機率回血並解除異常狀態，慢慢磨效果差，要在同一回合集中打。",
+        "衝浪無視攜帶物，靠攜帶物防禦擋不住，要留「よけて！」。"
+      ],
+      "withAlly": [
+        "異常狀態在牠身上常常自己解除，萬靈藥先給別人。",
+        "衝浪一次打 2 隻，適合幫忙同時壓兩個敵人。"
+      ]
+    },
+    "pidgey": {
+      "summary": "穩定命中型。銳利目光讓「よけて！」只能減 1 點傷害，空氣斬 3 點還可能讓對手畏縮。",
+      "fit": {
+        "leader": {
+          "stars": 1,
+          "reason": "沒有防守能力"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "穩定輸出，可以清掉愛閃避的人"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "館主常留「よけて！」防守，大比鳥被閃避也還有 2 點"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "輸出穩定，但不耐打"
+        }
+      },
+      "tips": [
+        "「よけて！」只有 15 張、都是晴天系，對手手上閃避牌不多時更難擋。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "「よけて！」對牠只能減 1 點，別浪費在 1 點的撞擊上。",
+        "防禦強化比「よけて！」好用：空氣斬 3 點直接變 1 點。"
+      ],
+      "withAlly": [
+        "牠的攻擊幾乎必中，適合負責收尾，力量強化優先給牠。"
+      ]
+    },
+    "pikachu": {
+      "summary": "反擊威嚇型。被打時有約 75% 機率讓攻擊方麻痺；麻痺後只能用晴天系的「くらえ！」（30 張裡只有 9 張）。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "大家都會打館主，靜電讓每個攻擊者都可能被麻痺"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "反擊能力好，但不太需要"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "打雷 3 點不錯，但靜電要被打才發動"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "威嚇效果讓人不想碰你"
+        }
+      },
+      "tips": [
+        "靜電判定「晴以外」都成功：晴 27 張以外的 81 張都算。",
+        "被事件卡打到不會發動。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "打牠約 3/4 機率被麻痺。異常狀態不會被覆蓋，讓已經有異常狀態的寶可夢、或不會麻痺的貓老大去打。",
+        "不造成傷害的招式（定身法、電磁波、撒嬌）不會觸發靜電。"
+      ],
+      "withAlly": [
+        "敵人不敢隨便打牠，牠能幫盟友分擔火力。"
+      ]
+    },
+    "nidoran": {
+      "summary": "先手重擊＋反擊中毒型。HP 全滿時角擊傷害 +1（Lv3 可打 4 點）；被打時約 75% 讓攻擊方中毒。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "毒刺讓攻擊者付出代價"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "滿血一擊重，適合搶先清掉可疑的人"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "滿血時對館主一擊 4 點，開戰很有威脅"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "反擊中毒適合持久戰"
+        }
+      },
+      "tips": [
+        "傷害 +1 只在滿血時有效，第一擊最重要。",
+        "Lv1 的二重踢配力量強化可打 4 點。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "打牠約 3/4 機率中毒，同樣適合派已有異常狀態的寶可夢去打。",
+        "HP 全滿時角擊傷害 +1，先打掉 1 點就能壓低牠的輸出。"
+      ],
+      "withAlly": [
+        "生命水滴等回血優先補牠，保持滿血才有 +1。",
+        "盟友有臭泥時，毒刺造成的中毒每回合扣 2。"
+      ]
+    },
+    "meowth": {
+      "summary": "補給支援型。聚寶功打中時抽 2 張，可以分給別人；Lv3 貓老大不會麻痺，還多一招擊掌奇襲。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "抽牌能讓手牌充足"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "把牌分給館主是最明顯的表態方式"
+        },
+        "challenger": {
+          "stars": 1,
+          "reason": "分牌給隊友的同時會暴露身分"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "故意送牌給館主，騙取信任"
+        }
+      },
+      "tips": [
+        "分牌對象會被大家看在眼裡，是推理身分的重要線索。",
+        "Lv1、Lv2 的撿拾在抽牌階段以外抽牌時多抽 1 張，和聚寶功、金珠搭配很好。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "聚寶功抽到的牌會分出去，看牠把牌給誰，就知道牠把誰當盟友。"
+      ],
+      "withAlly": [
+        "牠打中就會分牌，讓牠知道你缺什麼（例如「よけて！」或傷藥）。"
+      ]
+    },
+    "mankey": {
+      "summary": "拆強化＋抽牌型。近身戰一次打兩隻、先拆掉力量強化或防禦強化；攜帶物被丟掉時抽 2 張。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "抽牌與雙目標都不錯，但不耐打"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "拆掉敵人的防禦強化，清場效率高"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "能拆館主的防禦強化，但傷害只有 2"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "雙目標慢慢磨＋自己換攜帶物抽牌"
+        }
+      },
+      "tips": [
+        "自己換攜帶物（丟舊的）也會觸發不服輸抽 2 張。",
+        "拆強化標記的效果不能閃避。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "劈瓦、近身戰會先拆強化，就算閃避也照拆，別在牠出手前疊強化。",
+        "不要丟牠的攜帶物，不服輸會讓牠抽 2 張。"
+      ],
+      "withAlly": [
+        "讓牠先拆掉敵人的防禦強化，高傷害的盟友再補刀。"
+      ]
+    },
+    "psyduck": {
+      "summary": "控制干擾型。定身法讓一位訓練家 2 張手牌到下回合前都不能用，而且不能閃避；悠游自如有機會不用「くらえ！」出招。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "可以先鎖住可疑的人"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "能限制挑戰者"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "先用定身法鎖館主的手牌（可能鎖到「よけて！」），隊友再一起進攻"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "控制力好，但用在誰身上會被觀察"
+        }
+      },
+      "tips": [
+        "定身法用雨或雷雨的牌發動，這兩種天氣的牌很多（54 張）。"
+      ],
+      "expertNote": "Lv2 就有定身法，前期就能干擾。",
+      "vsEnemy": [
+        "定身法不能閃避，被拿走的 2 張到你下回合前都不能用；被定身後要提防其他人趁機集火。",
+        "玄人規則中，Lv1、Lv2 的泡沫會清掉力量強化、速度強化，強化別太早放。"
+      ],
+      "withAlly": [
+        "定身法可以先拿走敵人的「よけて！」或傷藥，再和盟友集火同一人。"
+      ]
+    },
+    "growlithe": {
+      "summary": "送牌出招型。正義之心把手牌全部分出去後，可以不打「くらえ！」出招；熱風一次打兩隻、有機會灼傷。",
+      "fit": {
+        "leader": {
+          "stars": 1,
+          "reason": "把手牌送光等於放棄防守"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "把手牌全送館主再出招，同時支援又輸出"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "可以把牌送給其他挑戰者，但會暴露"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "送牌給館主表忠心，是最好的偽裝之一"
+        }
+      },
+      "tips": [
+        "送牌給誰會被看見，是很強的身分訊號（也是很好的假訊號）。",
+        "麻痺時不能用正義之心的方式出招。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠分牌的對象就是牠的盟友，等於公開陣營。",
+        "牠把手牌分光後就沒有「よけて！」，正是集火的時機。"
+      ],
+      "withAlly": [
+        "牠會把牌送給你，收到的牌要好好用。",
+        "牠手牌為 0 時很脆弱，記得留傷藥救牠。"
+      ]
+    },
+    "sandshrew": {
+      "summary": "閃避型。沒帶攜帶物時，被「くらえ！」招式指定為目標會先做天氣判定，晴或多雲（約一半機率）就自動閃避；Lv3 小偷搶對方手牌。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "免費閃避讓集火失效"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "生存力好"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "小偷能拿走館主的牌"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "活到最後的能力很強"
+        }
+      },
+      "tips": [
+        "不要帶攜帶物，否則沙隱失效。",
+        "判定失敗還能再打「よけて！」，等於雙重閃避。",
+        "對超夢的壓迫感等事件卡無效。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "沙隱只擋「くらえ！」招式，用天氣牌發動的招式（定身法、電磁波、鬼火）或事件卡比較穩。",
+        "穿山王的小偷會偷手牌，手牌少時被打特別痛。"
+      ],
+      "withAlly": [
+        "牠不帶攜帶物才閃得掉，攜帶物別給牠用。"
+      ]
+    },
+    "machop": {
+      "summary": "耐打的逆境強化型。HP 10（玄人 5）；處於異常狀態時傷害 +1，灼傷也不會讓傷害變成 1；Lv3 爆裂拳 3 點＋混亂。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "HP 10 夠耐打，但沒有防守特性"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "穩定輸出"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "被下狀態反而變強，爆裂拳可打 4 點"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "高 HP＋高傷害，耐打又能清場"
+        }
+      },
+      "tips": [
+        "別人對你下異常狀態會讓你更強，對手要三思。"
+      ],
+      "expertNote": "Lv1 碎岩、Lv2 劈瓦都能拆強化標記。",
+      "vsEnemy": [
+        "牠有異常狀態時傷害反而 +1，灼傷也壓不住，別對牠用異常狀態。",
+        "爆裂拳 3 點，用防禦強化或「よけて！」應付。"
+      ],
+      "withAlly": [
+        "牠有異常狀態時更強，不用急著幫牠解除，萬靈藥留給別人。",
+        "碎岩、劈瓦能拆強化，幫盟友開路。"
+      ]
+    },
+    "slowpoke": {
+      "summary": "防集火型。HP 10（玄人 5）；在別人回合被打過一次後，那回合不會再受傷；預知未來能安排牌庫頂 3 張的順序。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "一回合最多只吃一次傷害，挑戰者很難一口氣打倒你"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "耐打，但不夠主動"
+        },
+        "challenger": {
+          "stars": 1,
+          "reason": "防守能力用不太到"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "很難被打倒，適合活到最後"
+        }
+      },
+      "tips": [
+        "預知未來可以把好牌排在下次自己抽牌或天氣判定時翻到。",
+        "就算被閃避也能排牌庫。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "在別人回合被打過一次後，那回合就不會再受傷；多人集火時第一擊要打最重的。",
+        "中毒、混亂的傷害在牠自己回合發生，遲鈍擋不住。"
+      ],
+      "withAlly": [
+        "預知未來能排好牌庫頂 3 張，可以幫盟友安排下一次天氣判定或抽牌。"
+      ]
+    },
+    "magnemite": {
+      "summary": "麻痺控制型。電磁波不能閃避，約 75% 機率讓目標麻痺；分析能依剩餘 HP 換掉手牌。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "可以讓攻擊者麻痺"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "限制挑戰者的攻擊"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "讓館主麻痺，他就只能用 9 張晴天系的「くらえ！」"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "控制力好"
+        }
+      },
+      "tips": [
+        "分析的換牌張數＝剩餘 HP，滿血時換牌能力最強。"
+      ],
+      "expertNote": "Lv2 就有電磁波。",
+      "vsEnemy": [
+        "電磁波不能閃避，麻痺後只能用晴、多雲的「くらえ！」（共 9 張），手上要多留這兩種。",
+        "貓老大不會麻痺，是牠的剋星。"
+      ],
+      "withAlly": [
+        "牠先麻痺敵人，麻痺讓防禦強化失效，盟友接著打效果更好。"
+      ]
+    },
+    "shellder": {
+      "summary": "連擊爆發型。連續攻擊讓「くらえ！」不限次數，手上「くらえ！」越多傷害越高；冰錐有機會把判定牌收進手牌。",
+      "fit": {
+        "leader": {
+          "stars": 1,
+          "reason": "要把「くらえ！」拿來攻擊，就沒得應付事件卡"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "爆發力能快速清場"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "存一手「くらえ！」一口氣打爆館主"
+        },
+        "rocket": {
+          "stars": 1,
+          "reason": "爆發攻擊太顯眼，難以偽裝"
+        }
+      },
+      "tips": [
+        "連續攻擊只放寬「くらえ！」的張數，同一招式每回合仍限 1 次。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠手上的「くらえ！」越多越危險，用定身法、撒嬌、拍落削牠的手牌，或多留「よけて！」。"
+      ],
+      "withAlly": [
+        "把「くらえ！」分給牠（卡蒂狗的正義之心、喵喵的聚寶功），一回合可以連打很多次。"
+      ]
+    },
+    "gastly": {
+      "summary": "反偷＋追擊型。耿鬼被打時偷攻擊方 1 張手牌；禍不單行對有異常狀態的目標 4 點。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "攻擊者要付出手牌代價"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "搭配隊友下狀態後追擊"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "館主中毒或麻痺時一擊 4 點"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "反偷讓人不敢亂打"
+        }
+      },
+      "tips": [
+        "和會下異常狀態的隊友（皮卡丘、臭泥）搭配。"
+      ],
+      "expertNote": "Lv1、Lv2 的浮游能把雨或雷雨的牌當「よけて！」用（54 張），前期極難打中。",
+      "vsEnemy": [
+        "耿鬼被打會偷走攻擊方 1 張手牌，打牠前先把關鍵牌用掉。",
+        "玄人規則中，Lv1、Lv2 能把雨、雷雨的牌當「よけて！」，對牠的攻擊比較容易被閃。",
+        "自己有異常狀態時要特別防禦禍不單行（4 點）。"
+      ],
+      "withAlly": [
+        "盟友先讓敵人陷入異常狀態，耿鬼再用禍不單行打 4 點。"
+      ]
+    },
+    "exeggcute": {
+      "summary": "手牌優勢型。每回合結束階段多抽 1 張，而且是在棄牌階段之後抽，手牌可以超過 4 張。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "手牌多就能同時留「くらえ！」和「よけて！」防守"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "手牌多、支援彈性大"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "能存更多牌一次爆發"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "長期手牌優勢適合活到最後"
+        }
+      },
+      "tips": [
+        "手牌數量公開可見，手牌一直很多會讓人提防。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠的手牌會越來越多，拖越久越難打；用撒嬌、拍落、暗影球削手牌，或早點集火。"
+      ],
+      "withAlly": [
+        "牠手牌多，適合負責準備傷藥救盟友。"
+      ]
+    },
+    "cubone": {
+      "summary": "防禦強化型。被打時可以丟 1 張手牌放防禦強化；骨頭回力鏢一回合打同一目標兩次。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "持續補防禦強化，讓每次傷害變成 1"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "耐打又能輸出"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "回力鏢兩段傷害不錯"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "很難被打倒"
+        }
+      },
+      "tips": [
+        "防禦強化同時只能有 1 個，被打掉後再補。",
+        "力量強化配回力鏢：3＋3 共 6 點。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠被打時可丟牌放防禦強化，下一擊只剩 1 點。先用低傷害的招式騙掉防禦強化，或用碎岩、劈瓦、近身戰拆掉再打。"
+      ],
+      "withAlly": [
+        "防禦強化要丟手牌，手牌越多越耐打，有多的牌可以分給牠。",
+        "骨頭回力鏢一回合打同一目標兩次，適合收掉剩 2～4 HP 的敵人。"
+      ]
+    },
+    "koffing": {
+      "summary": "封特性型。任何人的回合開始前，可以丟 1 張手牌讓一隻寶可夢的特性那回合無效；汙泥波一次打兩隻。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "可以封掉挑戰者的關鍵特性"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "保護館主不被特性針對"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "封掉館主的防守特性（沙隱、遲鈍）再進攻"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "雙目標磨血＋看情況封特性，很好操控局勢"
+        }
+      },
+      "tips": [
+        "想清楚要封誰，這會暴露你在保護誰、針對誰。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠能讓任何寶可夢的特性一回合無效，靠特性的寶可夢要預期關鍵回合被封。",
+        "每次封特性都要丟 1 張手牌，牠手牌少時就封不了。"
+      ],
+      "withAlly": [
+        "敵人有麻煩的特性時請牠封掉，例如封住靜電、毒刺再打，或封住吉利蛋的治癒之心再收人頭。"
+      ]
+    },
+    "rhyhorn": {
+      "summary": "耐打的斷救援型。HP 10（玄人 5）；被牠的招式打到瀕死時，只有被打的人自己能用傷藥救，隊友救不了。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "HP 10 夠耐打，但沒有防守特性"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "能確實打倒挑戰者"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "收尾館主時，道館訓練家無法用傷藥救援"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "確實淘汰對手，最後 1 對 1 也有利"
+        }
+      },
+      "tips": [
+        "最適合當最後一擊。",
+        "捨身：自己回合 HP 減少時抽等量的牌（例如用生命寶珠）。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "被牠打到瀕死時只有自己能救，別人的傷藥、吉利蛋都救不了，自己手上要留傷藥。"
+      ],
+      "withAlly": [
+        "牠的招式讓敵人無法互救，留給有吉利蛋或傷藥支援的敵人。"
+      ]
+    },
+    "chansey": {
+      "summary": "救援回復型。HP 10（玄人 5）；治癒之心把晴天系的牌當傷藥，救任何人戰鬥區的寶可夢；Lv2 起有生命水滴，戰鬥區任意寶可夢各回復 1 HP。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "自己瀕死時能自救"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "救館主是最直接的支援"
+        },
+        "challenger": {
+          "stars": 1,
+          "reason": "救人的能力用不到"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "救館主騙取信任，但最後要親手打倒他"
+        }
+      },
+      "tips": [
+        "救誰就等於表態站在誰那邊。",
+        "傷藥救援超過 HP 的傷害照算，不一定救得回來。",
+        "自訂裁定：吉利蛋在備戰區不能發動治癒之心。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠能把晴、多雲的牌當傷藥，敵方有牠時很難打死人；先處理牠，或用獨角犀牛系的招式打到瀕死。",
+        "玄人規則中，Lv1、Lv2 的撒嬌不能閃避，會隨機丟掉你 1 張手牌。"
+      ],
+      "withAlly": [
+        "牠是全隊的保險，被打到瀕死時可以先看牠救不救，省下自己的傷藥。",
+        "生命水滴（Lv2、Lv3）一次幫多隻回 1 HP，同時被打的盟友越多越划算。"
+      ]
+    },
+    "kangaskhan": {
+      "summary": "高 HP 耐打型。HP 10（玄人 5）；早起讓你不會被魔牆人偶的戲法、胖丁的演唱會選中；起死回生在目標剩餘 HP 比自己高時 +1。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "HP 10 又不怕偷牌和睡眠，算耐打"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "耐打、輸出穩定"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "自己 HP 高，起死回生要等自己受傷後才容易觸發"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "高 HP、不怕干擾，適合活到最後"
+        }
+      },
+      "tips": [
+        "起死回生比較的是剩餘 HP：袋獸 HP 10，滿血時很少觸發；被打掉幾點後才會常常打出 4 點。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "胖丁的演唱會、魔牆人偶的戲法對牠的訓練家無效，別留這兩張來對付牠。",
+        "起死回生在牠 HP 比目標低時 +1，牠被打殘後更危險。"
+      ],
+      "withAlly": [
+        "牠 HP 高，適合站前面吸引火力，讓盟友專心輸出。"
+      ]
+    },
+    "staryu": {
+      "summary": "穩定抽牌型。發光讓每次抽牌階段多抽 1 張；幻象光線一次打兩隻。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "手牌多但不夠硬"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "牌多、可同時壓制兩個敵人"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "牌多能存爆發"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "牌多＋雙目標，適合持久戰"
+        }
+      },
+      "tips": [
+        "每回合抽 3 張，手牌優勢會越滾越大。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠每回合多抽 1 張，手牌補得快，要早點處理。",
+        "幻象光線一次打兩隻，晴天會混亂。"
+      ],
+      "withAlly": [
+        "牠手牌充足，適合負責閃避和救援，讓盟友把牌用在攻擊。"
+      ]
+    },
+    "electabuzz": {
+      "summary": "選牌＋麻痺型。幹勁讓抽牌改成看 3 選 2，還不會睡眠；電網一次打兩隻、有機會麻痺。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "能挑需要的牌"
+        },
+        "trainer": {
+          "stars": 3,
+          "reason": "雙目標麻痺壓制挑戰者"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "麻痺館主很有用"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "選牌穩定、持續消耗"
+        }
+      },
+      "tips": [
+        "看 3 選 2 比直接抽 2 張品質好，但總張數一樣。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "牠看牌庫頂 3 張選 2 張，放回的那張就是下一次天氣判定的牌，牠可能知道結果。",
+        "睡眠對牠無效。"
+      ],
+      "withAlly": [
+        "牠放回牌庫頂的牌決定下一次天氣判定，可以配合需要特定天氣的盟友。"
+      ]
+    },
+    "vulpix": {
+      "summary": "天氣操控型。任何人做天氣判定時，可以改用自己手上晴天系的牌當結果，原本翻開的牌收進手牌。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "可以確保自己的判定成功"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "能讓敵人的判定失敗"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "能破壞館主的穿山王閃避、傑尼龜回血"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "在關鍵時刻悄悄操控別人的判定，很難被察覺"
+        }
+      },
+      "tips": [
+        "對所有天氣判定有效，包括別人的特性和事件卡。"
+      ],
+      "expertNote": "Lv2 起有鬼火（雨時灼傷，打出晴天系的牌發動）。",
+      "vsEnemy": [
+        "牠能改寫任何人的天氣判定，你的判定效果可能被打斷；但每次要用掉 1 張晴系手牌，手牌少就改不了。"
+      ],
+      "withAlly": [
+        "牠能把盟友的判定改成晴或多雲，讓灼傷、混亂等晴天效果必定成功。"
+      ]
+    },
+    "magikarp": {
+      "summary": "大器晚成型。Lv3 暴鯉龍破壞光線可以丟牌打 4 點，選目標時還會抽 1 張。",
+      "fit": {
+        "leader": {
+          "stars": 1,
+          "reason": "沒有防守能力"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "高傷害清場"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "破壞光線 4 點是很強的收尾"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "輸出強但不耐打"
+        }
+      },
+      "tips": [
+        "先決定要不要丟牌加傷害，對手才決定要不要閃避。"
+      ],
+      "expertNote": "Lv1 鯉魚王不用棄牌，手牌可以超過 4 張，適合先囤「くらえ！」和「よけて！」；但招式沒效果，玄人規則中要盡快升級（神奇糖果、夢幻的祝福）。",
+      "vsEnemy": [
+        "破壞光線是牠先決定要不要丟牌加傷，你再決定閃不閃；看到牠丟牌（4 點）就該打「よけて！」。",
+        "玄人規則中 Lv1 沒有攻擊力但會一直囤牌，趁牠還沒進化先打。"
+      ],
+      "withAlly": [
+        "玄人規則中用神奇糖果幫牠快速升級。",
+        "力量強化給牠，破壞光線丟牌加強化最多 5 點。"
+      ]
+    },
+    "grimer": {
+      "summary": "耐打的毒素引擎型。HP 10（玄人 5）；毒手能把任何異常狀態改成中毒，並讓中毒傷害變成 2；猛毒有機會讓目標中毒。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "HP 10，還能把自己受到的異常狀態改成中毒、避開麻痺和睡眠"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "持續傷害壓制挑戰者"
+        },
+        "challenger": {
+          "stars": 2,
+          "reason": "中毒 2 點慢慢磨館主"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "持續傷害不需要主動攻擊，最適合低調消耗所有人"
+        }
+      },
+      "tips": [
+        "毒手對戰鬥區所有寶可夢有效，搭配尼多王、毒針效果更好。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "毒手能把異常狀態改成中毒，麻痺、睡眠壓不住牠。",
+        "牠在場時中毒每回合扣 2，自己中毒要盡快解除。"
+      ],
+      "withAlly": [
+        "盟友讓敵人陷入任何異常狀態，牠都能改成中毒，每回合扣 2。"
+      ]
+    },
+    "porygon": {
+      "summary": "情報干擾型。下載可以改成從 2 位訓練家手中各抽 1 張；Lv3 鎖定讓一位訓練家那回合不能打「よけて！」。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "看別人手牌有助推理"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "能削弱敵人手牌"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "鎖定館主後隊友一起進攻，館主完全無法閃避"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "看手牌收集情報，判斷誰是誰"
+        }
+      },
+      "tips": [
+        "抽到的牌能推測對方的打算，是推理身分的重要情報。",
+        "鎖定在多邊獸交換或瀕死後仍然有效。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "鎖定讓你這回合不能閃避，被鎖定時要靠防禦強化或傷藥撐過。",
+        "下載會從你手中抽牌，看牠從誰抽能推理陣營。"
+      ],
+      "withAlly": [
+        "牠鎖定敵人的回合，盟友一起集火那個人。"
+      ]
+    },
+    "snorlax": {
+      "summary": "回復坦克型。HP 12（玄人 6），全遊戲最高；貪吃鬼讓帶著的任何攜帶物都變成「HP 沒滿時，每回合結束回復 1 HP」。",
+      "fit": {
+        "leader": {
+          "stars": 3,
+          "reason": "HP 最高又每回合回血，是最難打倒的館主"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "耐打但支援少"
+        },
+        "challenger": {
+          "stars": 1,
+          "reason": "防守能力用不太到"
+        },
+        "rocket": {
+          "stars": 3,
+          "reason": "最適合活到最後"
+        }
+      },
+      "tips": [
+        "隨便帶一個攜帶物就有回血效果，挑最不需要的那張帶。",
+        "攜帶物被拆掉（大蔥鴨的惡作劇、近身戰）就沒有回血。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "HP 12 又每回合回 1，慢慢打打不死；要在同一回合多人集火，或配合鎖定、定身法一次打出大傷害。",
+        "想辦法丟掉牠的攜帶物，牠就不能回血。"
+      ],
+      "withAlly": [
+        "牠最耐打，適合站在前面吸收火力，讓盟友專心輸出。"
+      ]
+    },
+    "aerodactyl": {
+      "summary": "攻擊稅＋重擊型。被指定為目標時，可以丟 1 張牌逼攻擊方也丟 1 張，否則攻擊無效；破壞光線可打 4 點。",
+      "fit": {
+        "leader": {
+          "stars": 2,
+          "reason": "讓攻擊者每次都要多付一張牌"
+        },
+        "trainer": {
+          "stars": 2,
+          "reason": "穩定輸出"
+        },
+        "challenger": {
+          "stars": 3,
+          "reason": "高傷害收尾"
+        },
+        "rocket": {
+          "stars": 2,
+          "reason": "能拖慢別人的攻擊"
+        }
+      },
+      "tips": [
+        "壓迫感會消耗雙方手牌，手牌多時用比較划算。"
+      ],
+      "expertNote": null,
+      "vsEnemy": [
+        "攻擊牠可能被逼多丟 1 張手牌，不丟就無效；手牌少時別打牠，或改用事件卡。"
+      ],
+      "withAlly": [
+        "壓迫感會消耗敵人手牌，讓敵人更難閃避盟友後續的攻擊。",
+        "破壞光線可丟牌打 4 點收尾。"
+      ]
+    }
+  }
+}

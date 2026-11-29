@@ -1,0 +1,13 @@
+# 官方圖片僅供開發參考，不可公開
+reference/
+
+# 暫用官方圖的原圖不提交；部署用的是 tools/resize_images.py 縮出來的 public/img/（見 img/CREDITS.md）
+img/pokemon/
+img/items/
+img/events/
+img/misc/
+img/_unused/
+
+node_modules/
+dist/
+.DS_Store

@@ -1,0 +1,42 @@
+{
+  "_comment": "寶可夢 30 個系列的基本資料。nameJa 是卡面上印的日文名（OCR 比對用），順序 = Lv1, Lv2, Lv3。資料來源：かんたんガイド背面的「ポケモンのカード」一覧。HP 在試算表（pokemon-cards.tsv）的「HP-基本」「HP-專家」欄。",
+  "series": [
+    {"id": "bulbasaur",  "type": "defense", "nameZh": ["妙蛙種子", "妙蛙草", "妙蛙花"], "nameJa": ["フシギダネ", "フシギソウ", "フシギバナ"]},
+    {"id": "charmander", "type": "attack",  "nameZh": ["小火龍", "火恐龍", "噴火龍"], "nameJa": ["ヒトカゲ", "リザード", "リザードン"]},
+    {"id": "squirtle",   "type": "balance", "nameZh": ["傑尼龜", "卡咪龜", "水箭龜"], "nameJa": ["ゼニガメ", "カメール", "カメックス"]},
+    {"id": "pidgey",     "type": "attack",  "nameZh": ["波波", "比比鳥", "大比鳥"], "nameJa": ["ポッポ", "ピジョン", "ピジョット"]},
+    {"id": "pikachu",    "type": "attack",  "nameZh": ["皮卡丘", "皮卡丘", "雷丘"], "nameJa": ["ピカチュウ", "ピカチュウ", "ライチュウ"]},
+    {"id": "nidoran",    "type": "attack",  "nameZh": ["尼多朗", "尼多力諾", "尼多王"], "nameJa": ["ニドラン♂", "ニドリーノ", "ニドキング"]},
+    {"id": "meowth",     "type": "support", "nameZh": ["喵喵", "喵喵", "貓老大"], "nameJa": ["ニャース", "ニャース", "ペルシアン"]},
+    {"id": "mankey",     "type": "balance", "nameZh": ["猴怪", "猴怪", "火爆猴"], "nameJa": ["マンキー", "マンキー", "オコリザル"]},
+    {"id": "psyduck",    "type": "disrupt", "nameZh": ["可達鴨", "可達鴨", "哥達鴨"], "nameJa": ["コダック", "コダック", "ゴルダック"]},
+    {"id": "growlithe",  "type": "balance", "nameZh": ["卡蒂狗", "卡蒂狗", "風速狗"], "nameJa": ["ガーディ", "ガーディ", "ウインディ"]},
+    {"id": "sandshrew",  "type": "disrupt", "nameZh": ["穿山鼠", "穿山鼠", "穿山王"], "nameJa": ["サンド", "サンド", "サンドパン"]},
+    {"id": "machop",     "type": "attack",  "nameZh": ["腕力", "豪力", "怪力"], "nameJa": ["ワンリキー", "ゴーリキー", "カイリキー"]},
+    {"id": "slowpoke",   "type": "defense", "nameZh": ["呆呆獸", "呆呆獸", "呆殼獸"], "nameJa": ["ヤドン", "ヤドン", "ヤドラン"]},
+    {"id": "magnemite",  "type": "disrupt", "nameZh": ["小磁怪", "小磁怪", "三合一磁怪"], "nameJa": ["コイル", "コイル", "レアコイル"]},
+    {"id": "shellder",   "type": "attack",  "nameZh": ["大舌貝", "大舌貝", "刺甲貝"], "nameJa": ["シェルダー", "シェルダー", "パルシェン"]},
+    {"id": "gastly",     "type": "attack",  "nameZh": ["鬼斯", "鬼斯通", "耿鬼"], "nameJa": ["ゴース", "ゴースト", "ゲンガー"]},
+    {"id": "exeggcute",  "type": "attack",  "nameZh": ["蛋蛋", "蛋蛋", "椰蛋樹"], "nameJa": ["タマタマ", "タマタマ", "ナッシー"]},
+    {"id": "cubone",     "type": "defense", "nameZh": ["卡拉卡拉", "卡拉卡拉", "嘎啦嘎啦"], "nameJa": ["カラカラ", "カラカラ", "ガラガラ"]},
+    {"id": "koffing",    "type": "balance", "nameZh": ["瓦斯彈", "瓦斯彈", "雙彈瓦斯"], "nameJa": ["ドガース", "ドガース", "マタドガス"]},
+    {"id": "rhyhorn",    "type": "attack",  "nameZh": ["獨角犀牛", "獨角犀牛", "鑽角犀獸"], "nameJa": ["サイホーン", "サイホーン", "サイドン"]},
+    {"id": "chansey",    "type": "support", "nameZh": ["吉利蛋", "吉利蛋", "吉利蛋"], "nameJa": ["ラッキー", "ラッキー", "ラッキー"]},
+    {"id": "kangaskhan", "type": "attack",  "nameZh": ["袋獸", "袋獸", "袋獸"], "nameJa": ["ガルーラ", "ガルーラ", "ガルーラ"]},
+    {"id": "staryu",     "type": "balance", "nameZh": ["海星星", "海星星", "寶石海星"], "nameJa": ["ヒトデマン", "ヒトデマン", "スターミー"]},
+    {"id": "electabuzz", "type": "balance", "nameZh": ["電擊獸", "電擊獸", "電擊獸"], "nameJa": ["エレブー", "エレブー", "エレブー"]},
+    {"id": "vulpix",     "type": "disrupt", "nameZh": ["六尾", "六尾", "九尾"], "nameJa": ["ロコン", "ロコン", "キュウコン"]},
+    {"id": "magikarp",   "type": "attack",  "nameZh": ["鯉魚王", "暴鯉龍", "暴鯉龍"], "nameJa": ["コイキング", "ギャラドス", "ギャラドス"]},
+    {"id": "grimer",     "type": "disrupt", "nameZh": ["臭泥", "臭泥", "臭臭泥"], "nameJa": ["ベトベター", "ベトベター", "ベトベトン"]},
+    {"id": "porygon",    "type": "disrupt", "nameZh": ["多邊獸", "多邊獸", "多邊獸"], "nameJa": ["ポリゴン", "ポリゴン", "ポリゴン"]},
+    {"id": "snorlax",    "type": "defense", "nameZh": ["卡比獸", "卡比獸", "卡比獸"], "nameJa": ["カビゴン", "カビゴン", "カビゴン"]},
+    {"id": "aerodactyl", "type": "attack",  "nameZh": ["化石翼龍", "化石翼龍", "化石翼龍"], "nameJa": ["プテラ", "プテラ", "プテラ"]}
+  ],
+  "types": {
+    "attack":  {"zh": "攻擊型", "ja": "アタック型"},
+    "defense": {"zh": "防禦型", "ja": "ディフェンス型"},
+    "balance": {"zh": "平衡型", "ja": "バランス型"},
+    "disrupt": {"zh": "妨害型", "ja": "ぼうがい型"},
+    "support": {"zh": "輔助型", "ja": "サポート型"}
+  }
+}

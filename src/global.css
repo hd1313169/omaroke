@@ -1,0 +1,60 @@
+/* 全站基礎樣式。顏色、字級等 token 一律來自 design/tokens.css（唯一來源），
+ * 元件樣式寫在各元件的 StyleX 裡，這裡只放 StyleX 不方便處理的全域規則。 */
+@import '../design/tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 100%;
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; min-height: 100dvh; background: var(--bg-page); color: var(--text-main); }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+
+:is(a, button, input, summary):focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+
+/* 換頁（View Transitions）：舊頁快速淡出，新頁從下方小幅淡入。
+ * 頁首與底部導覽有自己的 view-transition-name，換頁時固定不動，不跟著閃。
+ * 不支援的瀏覽器直接換頁。 */
+@keyframes omk-page-out { to { opacity: 0; } }
+@keyframes omk-page-in { from { opacity: 0; transform: translateY(var(--page-offset-y)); } }
+::view-transition-old(root) {
+  animation: omk-page-out var(--dur-page-out) ease-in both;
+}
+::view-transition-new(root) {
+  animation: omk-page-in var(--dur-page-in) var(--ease-out) var(--dur-page-out) both;
+}
+::view-transition-group(site-header),
+::view-transition-group(site-nav),
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(site-nav),
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+/* B 卡牌手感：列表 → 詳情，卡片從列表位置放大展開 */
+::view-transition-group(*) {
+  animation-duration: var(--dur-expand);
+  animation-timing-function: var(--ease-in-out);
+}
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

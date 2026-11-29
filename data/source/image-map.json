@@ -1,0 +1,300 @@
+{
+  "_comment": "暫用圖片對照表（版權屬株式會社ポケモン等，僅供設計階段使用，上線前要換掉，見 img/CREDITS.md）。路徑相對於專案根目錄；image 為 null 代表還沒有圖。",
+  "pokemon": {
+    "bulbasaur": [
+      "img/pokemon/001-bulbasaur.png",
+      "img/pokemon/002-ivysaur.png",
+      "img/pokemon/003-venusaur.png"
+    ],
+    "charmander": [
+      "img/pokemon/004-charmander.png",
+      "img/pokemon/005-charmeleon.png",
+      "img/pokemon/006-charizard.png"
+    ],
+    "squirtle": [
+      "img/pokemon/007-squirtle.png",
+      "img/pokemon/008-wartortle.png",
+      "img/pokemon/009-blastoise.png"
+    ],
+    "pidgey": [
+      "img/pokemon/016-pidgey.png",
+      "img/pokemon/017-pidgeotto.png",
+      "img/pokemon/018-pidgeot.png"
+    ],
+    "pikachu": [
+      "img/pokemon/025-pikachu.png",
+      "img/pokemon/025-pikachu.png",
+      "img/pokemon/026-raichu.png"
+    ],
+    "nidoran": [
+      "img/pokemon/032-nidoran-m.png",
+      "img/pokemon/033-nidorino.png",
+      "img/pokemon/034-nidoking.png"
+    ],
+    "meowth": [
+      "img/pokemon/052-meowth.png",
+      "img/pokemon/052-meowth.png",
+      "img/pokemon/053-persian.png"
+    ],
+    "mankey": [
+      "img/pokemon/056-mankey.png",
+      "img/pokemon/056-mankey.png",
+      "img/pokemon/057-primeape.png"
+    ],
+    "psyduck": [
+      "img/pokemon/054-psyduck.png",
+      "img/pokemon/054-psyduck.png",
+      "img/pokemon/055-golduck.png"
+    ],
+    "growlithe": [
+      "img/pokemon/058-growlithe.png",
+      "img/pokemon/058-growlithe.png",
+      "img/pokemon/059-arcanine.png"
+    ],
+    "sandshrew": [
+      "img/pokemon/027-sandshrew.png",
+      "img/pokemon/027-sandshrew.png",
+      "img/pokemon/028-sandslash.png"
+    ],
+    "machop": [
+      "img/pokemon/066-machop.png",
+      "img/pokemon/067-machoke.png",
+      "img/pokemon/068-machamp.png"
+    ],
+    "slowpoke": [
+      "img/pokemon/079-slowpoke.png",
+      "img/pokemon/079-slowpoke.png",
+      "img/pokemon/080-slowbro.png"
+    ],
+    "magnemite": [
+      "img/pokemon/081-magnemite.png",
+      "img/pokemon/081-magnemite.png",
+      "img/pokemon/082-magneton.png"
+    ],
+    "shellder": [
+      "img/pokemon/090-shellder.png",
+      "img/pokemon/090-shellder.png",
+      "img/pokemon/091-cloyster.png"
+    ],
+    "gastly": [
+      "img/pokemon/092-gastly.png",
+      "img/pokemon/093-haunter.png",
+      "img/pokemon/094-gengar.png"
+    ],
+    "exeggcute": [
+      "img/pokemon/102-exeggcute.png",
+      "img/pokemon/102-exeggcute.png",
+      "img/pokemon/103-exeggutor.png"
+    ],
+    "cubone": [
+      "img/pokemon/104-cubone.png",
+      "img/pokemon/104-cubone.png",
+      "img/pokemon/105-marowak.png"
+    ],
+    "koffing": [
+      "img/pokemon/109-koffing.png",
+      "img/pokemon/109-koffing.png",
+      "img/pokemon/110-weezing.png"
+    ],
+    "rhyhorn": [
+      "img/pokemon/111-rhyhorn.png",
+      "img/pokemon/111-rhyhorn.png",
+      "img/pokemon/112-rhydon.png"
+    ],
+    "chansey": [
+      "img/pokemon/113-chansey.png",
+      "img/pokemon/113-chansey.png",
+      "img/pokemon/113-chansey.png"
+    ],
+    "kangaskhan": [
+      "img/pokemon/115-kangaskhan.png",
+      "img/pokemon/115-kangaskhan.png",
+      "img/pokemon/115-kangaskhan.png"
+    ],
+    "staryu": [
+      "img/pokemon/120-staryu.png",
+      "img/pokemon/120-staryu.png",
+      "img/pokemon/121-starmie.png"
+    ],
+    "electabuzz": [
+      "img/pokemon/125-electabuzz.png",
+      "img/pokemon/125-electabuzz.png",
+      "img/pokemon/125-electabuzz.png"
+    ],
+    "vulpix": [
+      "img/pokemon/037-vulpix.png",
+      "img/pokemon/037-vulpix.png",
+      "img/pokemon/038-ninetales.png"
+    ],
+    "magikarp": [
+      "img/pokemon/129-magikarp.png",
+      "img/pokemon/130-gyarados.png",
+      "img/pokemon/130-gyarados.png"
+    ],
+    "grimer": [
+      "img/pokemon/088-grimer.png",
+      "img/pokemon/088-grimer.png",
+      "img/pokemon/089-muk.png"
+    ],
+    "porygon": [
+      "img/pokemon/137-porygon.png",
+      "img/pokemon/137-porygon.png",
+      "img/pokemon/137-porygon.png"
+    ],
+    "snorlax": [
+      "img/pokemon/143-snorlax.png",
+      "img/pokemon/143-snorlax.png",
+      "img/pokemon/143-snorlax.png"
+    ],
+    "aerodactyl": [
+      "img/pokemon/142-aerodactyl.png",
+      "img/pokemon/142-aerodactyl.png",
+      "img/pokemon/142-aerodactyl.png"
+    ]
+  },
+  "items": {
+    "x-attack": {
+      "nameZh": "力量強化",
+      "image": "img/items/x-attack.png"
+    },
+    "x-speed": {
+      "nameZh": "速度強化",
+      "image": "img/items/x-speed.png"
+    },
+    "x-defense": {
+      "nameZh": "防禦強化",
+      "image": "img/items/x-defense.png"
+    },
+    "potion": {
+      "nameZh": "傷藥",
+      "image": "img/items/potion.png"
+    },
+    "full-heal": {
+      "nameZh": "萬靈藥",
+      "image": "img/items/full-heal.png"
+    },
+    "revive": {
+      "nameZh": "活力碎片",
+      "image": "img/items/revive.png"
+    },
+    "rare-candy": {
+      "nameZh": "神奇糖果",
+      "image": "img/items/rare-candy.png"
+    },
+    "nugget": {
+      "nameZh": "金珠",
+      "image": "img/items/nugget.png"
+    },
+    "covert-cloak": {
+      "nameZh": "密探斗篷",
+      "image": "img/items/covert-cloak.png"
+    },
+    "flame-orb": {
+      "nameZh": "火焰寶珠",
+      "image": "img/items/flame-orb.png"
+    },
+    "leftovers": {
+      "nameZh": "吃剩的東西",
+      "image": "img/items/leftovers.png"
+    },
+    "light-ball": {
+      "nameZh": "電氣球",
+      "image": "img/items/light-ball.png"
+    },
+    "poison-barb": {
+      "nameZh": "毒針",
+      "image": "img/items/poison-barb.png"
+    },
+    "blunder-policy": {
+      "nameZh": "打空保險",
+      "image": "img/items/blunder-policy.png"
+    },
+    "quick-claw": {
+      "nameZh": "先制之爪",
+      "image": "img/items/quick-claw.png"
+    },
+    "muscle-band": {
+      "nameZh": "力量頭帶",
+      "image": "img/items/muscle-band.png"
+    },
+    "kings-rock": {
+      "nameZh": "王者之證",
+      "image": "img/items/kings-rock.png"
+    },
+    "rocky-helmet": {
+      "nameZh": "凸凸頭盔",
+      "image": "img/items/rocky-helmet.png"
+    },
+    "life-orb": {
+      "nameZh": "生命寶珠",
+      "image": "img/items/life-orb.png"
+    }
+  },
+  "playCards": {
+    "x-attack-x-speed": [
+      "x-attack",
+      "x-speed"
+    ],
+    "x-defense-x-speed": [
+      "x-defense",
+      "x-speed"
+    ],
+    "potion-full-heal": [
+      "potion",
+      "full-heal"
+    ],
+    "potion-revive": [
+      "potion",
+      "revive"
+    ],
+    "rare-candy-nugget": [
+      "rare-candy",
+      "nugget"
+    ],
+    "covert-cloak": [
+      "covert-cloak"
+    ],
+    "flame-orb": [
+      "flame-orb"
+    ],
+    "leftovers": [
+      "leftovers"
+    ],
+    "light-ball": [
+      "light-ball"
+    ],
+    "poison-barb": [
+      "poison-barb"
+    ],
+    "blunder-policy": [
+      "blunder-policy"
+    ],
+    "quick-claw": [
+      "quick-claw"
+    ],
+    "muscle-band": [
+      "muscle-band"
+    ],
+    "kings-rock": [
+      "kings-rock"
+    ],
+    "rocky-helmet": [
+      "rocky-helmet"
+    ],
+    "life-orb": [
+      "life-orb"
+    ]
+  },
+  "events": {
+    "moltres-trial": "img/events/moltres-trial.png",
+    "mewtwo-pressure": "img/events/mewtwo-pressure.png",
+    "zapdos-penalty": "img/events/zapdos-penalty.png",
+    "articuno-protection": "img/events/articuno-protection.png",
+    "mew-blessing": "img/events/mew-blessing.png",
+    "farfetchd-prank": "img/events/farfetchd-prank.png",
+    "mr-mime-trick": "img/events/mr-mime-trick.png",
+    "jigglypuff-concert": "img/events/jigglypuff-concert.png",
+    "rival-challenge": "img/events/rival-challenge.png",
+    "berry-harvest": "img/events/berry-harvest.png"
+  }
+}
