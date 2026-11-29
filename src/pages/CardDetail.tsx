@@ -16,6 +16,7 @@ const inL = stylex.keyframes({ from: { transform: 'rotateY(90deg)' }, to: { tran
 const inR = stylex.keyframes({ from: { transform: 'rotateY(-90deg)' }, to: { transform: 'rotateY(0deg)' } });
 
 const st = stylex.create({
+  tips: { display: 'grid', gap: 6 },
   wrap: { perspective: 'var(--flip-perspective)' },
   pcard: {
     backgroundColor: 'var(--bg-card)',
@@ -114,7 +115,14 @@ export default function CardDetail() {
                 </div>
               ))}
             </div>
-            {strategy.tips.map((t) => <Oak key={t} who="giovanni">{t}</Oak>)}
+            {/* 多個小技巧合成一個對話框，①②③ 分段；只有一個就不編號 */}
+            {strategy.tips.length > 0 && (
+              <Oak who="giovanni">
+                <div {...stylex.props(st.tips)}>
+                  {strategy.tips.map((t, i) => <p key={t}>{strategy.tips.length > 1 && `${'①②③④⑤⑥⑦⑧⑨'[i]} `}{t}</p>)}
+                </div>
+              </Oak>
+            )}
             {expert && strategy.expertNote && <Changed block appear><Callout kind="house" label="玄人規則">{strategy.expertNote}</Callout></Changed>}
           </Part>
           {strategy.vsEnemy.length > 0 && <Part tone="enemy" title="作為敵方時"><Bullets items={strategy.vsEnemy} /></Part>}
