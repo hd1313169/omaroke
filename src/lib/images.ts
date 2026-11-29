@@ -26,3 +26,4 @@ export function playArt(cardId: string): Art[] {
 }
 
 export const OAK: Art = toArt('img/misc/professor-oak.png');
+export const GIOVANNI: Art = toArt('img/misc/giovanni.png'); // 小技巧的對話框（2026-11-29 Ryan 指定）

@@ -19,7 +19,7 @@
 | `pokemon/` | 30 個系列用到的寶可夢 | 61 | Bulbagarden Archives（原檔名格式 `001Bulbasaur.png`） | 官方插圖（杉森建等） |
 | `items/` | 道具、攜帶物 | 19 | 神奇寶貝百科 52poke（原檔名 `Dream_○○_Sprite.png`、`Bag_○○_SV_Sprite.png`） | 官方遊戲圖示（Pokémon Dream World、《朱／紫》道具包） |
 | `events/` | 事件卡插圖：8 隻寶可夢（胖丁、大蔥鴨、魔牆人偶、急凍鳥、閃電鳥、火焰鳥、超夢、夢幻）、勁敵（青綠）像素圖、樹果像素圖 | 10 | 寶可夢同 `pokemon/`；勁敵、樹果不明 | 官方插圖、官方遊戲像素圖 |
-| `misc/` | 大木博士 | 1 | 不明 | 官方遊戲像素圖 |
+| `misc/` | 大木博士（professor-oak.png）、坂木（giovanni.png，原檔名 `Spr_坂木_FRLG.png`） | 2 | 不明；坂木推測為《火紅／葉綠》角色像素圖 | 官方遊戲像素圖 |
 
 **粉絲百科不是授權來源。** Bulbagarden Archives 自己的說明是：圖庫裡的圖大多是有版權的作品，以美國的「合理使用」為由使用；Bulbapedia 的 CC BY-NC-SA 授權只涵蓋站方自己寫的原創內容，不包含寶可夢圖片。52poke 的情況相同。從這些網站下載的圖，權利仍屬上面第 1 節的權利人，沒有轉授權給我們。
 

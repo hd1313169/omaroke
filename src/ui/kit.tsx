@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 import type { PlayKind, PokemonType, Weather } from '../lib/data';
 import { KIND_ZH, TYPES, WEATHER_ZH } from '../lib/data';
 import { StatusIcon, TypeIcon, WeatherIcon, type StatusId } from './icons';
-import { OAK, type Art } from '../lib/images';
+import { GIOVANNI, OAK, type Art } from '../lib/images';
 import { rich } from './rich';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
@@ -652,11 +652,12 @@ const ok = stylex.create({
     },
   },
 });
-export function Oak({ children }: { children: ReactNode }) {
+/** 左邊人物、右邊對話框。補充＝大木博士；小技巧＝坂木（2026-11-29 Ryan 決定兩者同樣式） */
+export function Oak({ children, who = 'oak' }: { children: ReactNode; who?: 'oak' | 'giovanni' }) {
   return (
     <div {...stylex.props(ok.wrap)}>
-      <CardArt art={OAK} size={80} />
-      <div {...stylex.props(ok.bubble)}><span className="visually-hidden">補充：</span>{children}</div>
+      <CardArt art={who === 'oak' ? OAK : GIOVANNI} size={80} />
+      <div {...stylex.props(ok.bubble)}><span className="visually-hidden">{who === 'oak' ? '補充：' : '小技巧：'}</span>{children}</div>
     </div>
   );
 }

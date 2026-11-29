@@ -114,7 +114,9 @@ export default function CardDetail() {
                 </div>
               ))}
             </div>
-            {strategy.tips.length > 0 && <Block title="小技巧"><Bullets items={strategy.tips} /></Block>}
+            {strategy.tips.length > 0 && (
+              <Block title="小技巧">{strategy.tips.map((t) => <Oak key={t} who="giovanni">{t}</Oak>)}</Block>
+            )}
             {expert && strategy.expertNote && <Changed block appear><Callout kind="house" label="玄人規則">{strategy.expertNote}</Callout></Changed>}
           </Part>
           {strategy.vsEnemy.length > 0 && <Part tone="enemy" title="作為敵方時"><Bullets items={strategy.vsEnemy} /></Part>}
