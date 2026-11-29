@@ -20,8 +20,7 @@ export const IconFlow = (p: P) => <Stroke {...p}><path d="M4 12h12M12 6l6 6-6 6"
 export const IconRules = (p: P) => <Stroke {...p}><path d="M5 4h11l3 3v13H5z" /><path d="M9 10h6M9 14h6" /></Stroke>;
 export const IconSetup = (p: P) => <Stroke {...p}><path d="M5 12l4 4 10-10" /><path d="M4 4h16v16H4z" opacity=".35" /></Stroke>;
 export const IconTarget = (p: P) => <Stroke {...p}><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></Stroke>;
-export const IconMoon = (p: P) => <Stroke {...p}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></Stroke>;
-export const IconSun = (p: P) => <Stroke {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></Stroke>;
+export const IconLock = (p: P) => <Stroke {...p}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Stroke>;
 export const IconSearch = (p: P) => <Stroke {...p}><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></Stroke>;
 export const IconChevron = (p: P) => <Stroke size={20} {...p}><path d="M9 5l7 7-7 7" /></Stroke>;
 export const IconBack = (p: P) => <Stroke size={16} {...p}><path d="M15 5l-7 7 7 7" /></Stroke>;

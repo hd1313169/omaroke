@@ -1,13 +1,13 @@
 import * as stylex from '@stylexjs/stylex';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import type { Worker } from 'tesseract.js';
 import type { OcrEntry } from '../lib/data';
 import { OCR_INDEX, getPlay, getPokemon } from '../lib/data';
 import { createOcr, scanFrame } from '../lib/ocr';
 import type { ScanTarget } from '../lib/scanTargets';
 import { buzz, usePrefs } from '../lib/prefs';
-import { IconBack, IconTorch } from '../ui/icons';
+import { IconBack, IconLock, IconTorch } from '../ui/icons';
 import { Block, Button, Card, IconButton, KindBadge, Seg } from '../ui/kit';
 import { BottomNav, Unofficial } from '../ui/layout';
 import { PokemonBody, CardHead } from '../ui/pokemon';
@@ -97,6 +97,8 @@ const st = stylex.create({
   sheetBody: { flex: '1 1 0', minHeight: 0, overflowY: 'auto', display: 'grid', gap: 12, alignContent: 'start' },
   sheetActions: { flex: 'none', display: 'grid', gap: 8, paddingTop: 12 },
   hidden: { display: 'none' },
+  privacy: { fontSize: 'var(--fs-small)', color: 'var(--text-sub)', lineHeight: 'var(--lh-body)' },
+  privacyLink: { color: 'var(--nav-active)', fontWeight: 'var(--fw-bold)', marginLeft: 4 },
   pickNote: { color: 'var(--text-sub)', fontSize: 'var(--fs-small)', marginBottom: 4 },
   tip: { display: 'grid', gap: 12 },
   row: { display: 'flex', gap: 8 },
@@ -206,6 +208,15 @@ function useRecognizer(
   }, [enabled, active, ocr, video, frame]);
 
   return { ocr, stuck, guesses };
+}
+
+/** 鏡頭使用的隱私說明：掃描頁一打開就看得到 */
+function PrivacyNote() {
+  return (
+    <p {...stylex.props(st.privacy)}>
+      <IconLock size={16} style={{ verticalAlign: '-3px', marginRight: 4 }} />鏡頭畫面只在這支手機上辨識卡名，不會上傳、也不會儲存。<Link to="/privacy" {...stylex.props(st.privacyLink)}>隱私說明</Link>
+    </p>
+  );
 }
 
 function ResultSheet({ entry, level, onClose }: { entry: OcrEntry; level: number | null; onClose: () => void }) {
@@ -350,6 +361,7 @@ export default function Scan() {
         </Card>
       ) : (
         <Card as="div" sx={st.tip}>
+          <PrivacyNote />
           <Button to="/cards" variant="secondary" block>改用手動查卡</Button>
         </Card>
       )}

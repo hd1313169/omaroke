@@ -12,6 +12,7 @@ import Rules from './pages/Rules';
 import Strategy from './pages/Strategy';
 import Scan from './pages/Scan';
 import NotFound from './pages/NotFound';
+import Privacy from './pages/Privacy';
 
 // HashRouter：放在 GitHub Pages 等靜態主機不用設定 404 轉址
 const router = createHashRouter([
@@ -31,6 +32,7 @@ const router = createHashRouter([
           { path: 'turn', element: <Turn /> },
           { path: 'rules', element: <Rules /> },
           { path: 'strategy', element: <Strategy /> },
+          { path: 'privacy', element: <Privacy /> },
           { path: '*', element: <NotFound /> },
         ],
       },

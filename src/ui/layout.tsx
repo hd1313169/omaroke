@@ -138,6 +138,7 @@ export function Footer() {
       <b>本站為非官方粉絲製作的遊戲輔助網站，與株式会社ポケモン、任天堂、Creatures、GAME FREAK 無關，也未獲其授權或認可。</b>
       <span>《お前、もしかしてロケット団？》、寶可夢角色、名稱、圖像及相關商標，權利均屬各權利人所有。卡片效果的中文為玩家自行翻譯整理，請以官方日文卡面與說明書為準。官方資訊請見 <a href="https://www.pokemon.co.jp/ex/omaroke/" target="_blank" rel="noopener noreferrer" {...stylex.props(ly.footerLink)}>官方網站</a>。</span>
       <span>本站不以營利為目的，不放廣告、不收費。若權利人認為內容不妥，請來信 <a href={`mailto:${CONTACT}`} {...stylex.props(ly.footerLink)}>{CONTACT}</a>，我們會立即修改或下架。</span>
+      <span>鏡頭畫面只在你的手機上辨識，不上傳、不儲存。<Link to="/privacy" {...stylex.props(ly.footerLink)}>隱私說明</Link></span>
     </footer>
   );
 }
