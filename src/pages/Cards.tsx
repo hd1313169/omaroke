@@ -1,7 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { PokemonType } from '../lib/data';
-import { SERIES, TYPE_ORDER, TYPES, matches, seriesLabel } from '../lib/data';
+import { TYPE_ORDER, TYPES, seriesLabel } from '../lib/data';
+import { filters, pokemonGroups, rememberAnchor, returningTo } from '../lib/listMemory';
 import { usePrefs } from '../lib/prefs';
 import { pokemonArt } from '../lib/images';
 import { IconSearch } from '../ui/icons';
@@ -33,14 +34,14 @@ export function RuleSeg() {
 const st = stylex.create({ empty: { textAlign: 'center', paddingBlock: 24 } });
 
 export default function Cards() {
-  const [q, setQ] = useState('');
-  const [type, setType] = useState<PokemonType | 'all'>('all');
-  const [deal, setDeal] = useState(true);
+  // 從詳情回來：沿用剛才的篩選、不重新發牌（捲動位置由 PageLayout 處理）
+  const [back] = useState(() => returningTo('pokemon'));
+  const [q, setQ] = useState(back ? filters.pokemon.q : '');
+  const [type, setType] = useState<PokemonType | 'all'>(back ? filters.pokemon.type : 'all');
+  const [deal, setDeal] = useState(!back);
+  useEffect(() => { filters.pokemon = { q, type }; }, [q, type]);
 
-  const groups = useMemo(() => SERIES
-    .filter((s) => type === 'all' || s.type === type)
-    .map((s) => ({ s, cards: s.cards.filter((c) => matches(q, c.nameZh, c.nameJa, seriesLabel(s))) }))
-    .filter((g) => g.cards.length > 0), [q, type]);
+  const groups = useMemo(() => pokemonGroups({ q, type }), [q, type]);
 
   let idx = 0;
 
@@ -66,6 +67,7 @@ export default function Cards() {
               const i = idx++;
               return (
                 <ListItem key={c.id} to={`/cards/pokemon/${c.id}`} vtName={`card-${c.id}`}
+                  cardId={c.id} onOpen={(el) => rememberAnchor('pokemon', el)}
                   art={<ArtGroup arts={[pokemonArt(c.id)].filter((a) => a != null)} single={44} pair={44} />}
                   ja={c.nameJa} zh={c.nameZh}
                   badge={<TypeBadge type={c.type} />}

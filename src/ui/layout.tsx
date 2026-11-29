@@ -1,7 +1,11 @@
 import * as stylex from '@stylexjs/stylex';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { IconCards, IconFlow, IconRules, IconScan } from './icons';
+import { restoreListScroll, setLastPath } from '../lib/listMemory';
+
+// 捲動位置自己管（回列表時捲到剛才看的卡），不讓瀏覽器在上一頁時另外還原
+if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
 const kfGlitch = stylex.keyframes({ '0%': { transform: 'translateX(-2px)', opacity: 0.55 }, '50%': { transform: 'translateX(2px) skewX(-8deg)' }, '100%': { transform: 'none', opacity: 1 } });
@@ -166,7 +170,15 @@ export function BottomNav({ sticky = true }: { sticky?: boolean }) {
 /** 一般頁面框架：頁首、內容、頁尾、底部導覽 */
 export function PageLayout() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const from = useRef('');
+  // 換頁：從詳情回列表時捲回剛才那張卡，其他情況回到頂端。
+  // 用 layout effect，在換頁動畫拍新畫面之前就捲好，卡片才會縮回正確的那一列。
+  useLayoutEffect(() => {
+    if (!restoreListScroll(pathname, from.current)) window.scrollTo(0, 0);
+    from.current = pathname;
+    setLastPath(pathname);
+  }, [pathname]);
+  useEffect(() => () => setLastPath(''), []); // 離開這個框架（例如進掃描頁）就不算「從詳情回來」
   return (
     <div {...stylex.props(ly.page)}>
       <Header />

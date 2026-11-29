@@ -573,8 +573,9 @@ const l = stylex.create({
   meta: { fontFamily: 'var(--font-display)', fontSize: 'var(--fs-small)', whiteSpace: 'nowrap', minWidth: '2.75em', textAlign: 'end', fontVariantNumeric: 'tabular-nums' },
 });
 
-export function ListItem({ to, ja, zh, badge, meta, vtName, dealIndex, art }: {
+export function ListItem({ to, ja, zh, badge, meta, vtName, dealIndex, art, cardId, onOpen }: {
   art?: ReactNode; to?: string; ja: string; zh: string; badge?: ReactNode; meta?: ReactNode; vtName?: string; dealIndex?: number;
+  /** 回到列表時用來找到這一列 */ cardId?: string; onOpen?: (el: HTMLElement) => void;
 }) {
   const style: CSSProperties | undefined = vtName ? { viewTransitionName: vtName } : undefined;
   const body = (
@@ -590,7 +591,8 @@ export function ListItem({ to, ja, zh, badge, meta, vtName, dealIndex, art }: {
   );
   const sx = stylex.props(l.li, !to && l.flat, dealIndex != null && l.deal(dealIndex));
   if (!to) return <div className={sx.className} style={{ ...sx.style, ...style }}>{body}</div>;
-  return <Link to={to} viewTransition className={sx.className} style={{ ...sx.style, ...style }}>{body}</Link>;
+  return <Link to={to} viewTransition data-card-id={cardId} onClick={onOpen && ((e) => onOpen(e.currentTarget))}
+    className={sx.className} style={{ ...sx.style, ...style }}>{body}</Link>;
 }
 
 /* ───────── 卡圖 ───────── */
@@ -994,4 +996,68 @@ const st = stylex.create({
 /** 契合度：只顯示實心星（2026-11-29 Ryan 決定），靠右對齊 */
 export function Stars({ n }: { n: number }) {
   return <span aria-label={`契合度 ${n}／3`} {...stylex.props(st.stars)}>{'★'.repeat(n)}</span>;
+}
+
+/* ───────── 詳情頁：上一張／下一張 ───────── */
+
+const pn = stylex.create({
+  wrap: { display: 'grid', gap: 6 },
+  pos: { textAlign: 'center', fontSize: 'var(--fs-small)', color: 'var(--text-sub)', fontVariantNumeric: 'tabular-nums' },
+  row: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 },
+  tile: {
+    display: 'grid',
+    alignContent: 'center',
+    gap: 2,
+    minHeight: 56,
+    minWidth: 0,
+    paddingBlock: 8,
+    paddingInline: 12,
+    backgroundColor: 'var(--bg-card)',
+    borderWidth: 'var(--border-w)',
+    borderStyle: 'solid',
+    borderColor: 'var(--border-strong)',
+    borderRadius: 'var(--radius-card)',
+    color: 'var(--text-main)',
+    textDecoration: 'none',
+    boxShadow: { default: 'var(--shadow-hard-sm)', ':active': 'none' },
+    transform: { default: null, ':active': 'translate(2px, 2px)' },
+    backgroundImage: { default: null, ':hover': hover },
+    transitionProperty: 'transform, box-shadow',
+    transitionDuration: 'var(--dur-fast)',
+  },
+  next: { textAlign: 'end' },
+  dir: { display: 'flex', alignItems: 'center', gap: 2, fontSize: 'var(--fs-small)', color: 'var(--text-sub)', fontWeight: 'var(--fw-bold)' },
+  dirNext: { justifyContent: 'flex-end' },
+  name: { fontWeight: 'var(--fw-bold)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+});
+
+type Nb = { to: string; name: string } | null;
+
+/** 一張一張看：用 replace，按瀏覽器的上一頁會直接回列表，不會一張張倒回去 */
+export function PrevNext({ prev, next, pos, total }: { prev: Nb; next: Nb; pos: number; total: number }) {
+  if (total < 2) return null;
+  const tile = (nb: Nb, isNext: boolean) => nb
+    ? (
+      <Link to={nb.to} replace viewTransition aria-label={`${isNext ? '下一張' : '上一張'}：${nb.name}`}
+        {...stylex.props(pn.tile, isNext && pn.next)}>
+        <span aria-hidden="true" {...stylex.props(pn.dir, isNext && pn.dirNext)}>
+          {isNext ? <>下一張<Chev dir={1} /></> : <><Chev dir={-1} />上一張</>}
+        </span>
+        <span aria-hidden="true" {...stylex.props(pn.name)}>{nb.name}</span>
+      </Link>
+    )
+    : <span />;
+  return (
+    <nav aria-label="切換卡片" {...stylex.props(pn.wrap)}>
+      <span {...stylex.props(pn.pos)}>{pos} / {total}</span>
+      <div {...stylex.props(pn.row)}>{tile(prev, false)}{tile(next, true)}</div>
+    </nav>
+  );
+}
+function Chev({ dir }: { dir: 1 | -1 }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={dir > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'} />
+    </svg>
+  );
 }

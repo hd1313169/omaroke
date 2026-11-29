@@ -3,7 +3,8 @@ import { useParams } from 'react-router';
 import { WEATHER_ORDER, getPlay } from '../lib/data';
 import { usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
-import { ArtGroup, Block, Button, Callout, Changed, Chips, KindBadge, Oak, Tag, WeatherBadge } from '../ui/kit';
+import { ArtGroup, Block, Button, Callout, Changed, Chips, KindBadge, Oak, PrevNext, Tag, WeatherBadge } from '../ui/kit';
+import { playNeighbors } from '../lib/listMemory';
 import { Rich } from '../ui/rich';
 import { effectParas, noteParas } from '../lib/paras';
 import { playArt } from '../lib/images';
@@ -49,6 +50,9 @@ export default function PlayDetail() {
     ? noteParas(card.notes.split(/(?<=。)/).filter((n) => n.trim() && !hidden.some((h) => n.startsWith(`${h.nameZh}：`))), card.parts.map((p) => p.nameZh))
     : [];
 
+  const nb = playNeighbors(card);
+  const nbTo = (n: typeof nb.prev) => n && { to: `/cards/play/${n.id}`, name: n.name };
+
   return (
     <Rich>
     <>
@@ -83,6 +87,7 @@ export default function PlayDetail() {
           )}
         </div>
       </article>
+      <PrevNext prev={nbTo(nb.prev)} next={nbTo(nb.next)} pos={nb.pos} total={nb.total} />
     </>
     </Rich>
   );

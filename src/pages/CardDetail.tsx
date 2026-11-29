@@ -4,7 +4,8 @@ import { useParams } from 'react-router';
 import { MATCHUP_NOTE, ROLE_ORDER, ROLE_ZH, STRATEGY, getPokemon, getSeries } from '../lib/data';
 import { prefersReducedMotion, usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
-import { Bullets, Button, Callout, Changed, Note, Oak, Part, SecretAcc, Seg, Stars } from '../ui/kit';
+import { Bullets, Button, Callout, Changed, Note, Oak, Part, PrevNext, SecretAcc, Seg, Stars } from '../ui/kit';
+import { pokemonNeighbors } from '../lib/listMemory';
 import { Rich } from '../ui/rich';
 import { PokemonBody } from '../ui/pokemon';
 import { RuleSeg } from './Cards';
@@ -66,6 +67,8 @@ export default function CardDetail() {
   const shown = expert ? level : 3;
   const card = series.cards.find((c) => c.level === shown) ?? series.cards[series.cards.length - 1];
   const strategy = STRATEGY[series.id];
+  const nb = pokemonNeighbors(initial, shown);
+  const nbTo = (n: typeof nb.prev) => n && { to: `/cards/pokemon/${n.id}`, name: n.name };
 
   const changeLevel = (to: number) => {
     if (to === level || flip.phase !== 'idle') return;
@@ -103,6 +106,8 @@ export default function CardDetail() {
           </div>
         </article>
       </div>
+
+      <PrevNext prev={nbTo(nb.prev)} next={nbTo(nb.next)} pos={nb.pos} total={nb.total} />
 
       {strategy && (
         <SecretAcc title="建議玩法">
