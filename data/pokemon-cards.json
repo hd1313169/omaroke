@@ -580,7 +580,7 @@
       "ability": {
         "nameZh": "柔軟",
         "anyTurn": false,
-        "effect": "自己的寶可夢不會陷入麻痺。"
+        "effect": "自己的寶可夢不會陷入麻痺。\n每個招式每回合各可使用 1 次。"
       },
       "moves": [
         {

@@ -43,6 +43,9 @@ export function Hp({ card, expert }: { card: PokemonCard; expert: boolean }) {
   );
 }
 
+/** 試算表儲存格裡換行的文字，每行一段 */
+const lines = (t: string) => t.split('\n').map((x) => x.trim()).filter(Boolean);
+
 export function MoveBlock({ m }: { m: Move }) {
   return (
     <LabeledBlock kind="move" title={<>
@@ -50,7 +53,7 @@ export function MoveBlock({ m }: { m: Move }) {
       {m.cost === 'kurae' ? <KuraeBadge /> : (m.costWeather ?? []).map((w) => <WeatherBadge key={w} w={w} />)}
       {m.damage != null && <span {...stylex.props(p.dmg)} aria-label={`傷害 ${m.damage}`}>{m.damage}</span>}
     </>}>
-      <p>{rich(m.effect)}</p>
+      {lines(m.effect).map((t) => <p key={t}>{rich(t)}</p>)}
     </LabeledBlock>
   );
 }
@@ -65,7 +68,7 @@ export function PokemonBody({ card, expert, headingAs = 'h1', headingId }: {
       <CardHead as={headingAs} id={headingId} art={art && <CardArt art={art} size={72} />} ja={card.nameJa} zh={`${card.nameZh}・Lv${card.level}`} badge={<TypeBadge type={card.type} icon />} />
       <div><Hp card={card} expert={expert} /></div>
       <LabeledBlock kind="ability" title={<>{card.ability.nameZh}{card.ability.anyTurn && <AnyTurnBadge />}</>}>
-        <p>{rich(card.ability.effect)}</p>
+        {lines(card.ability.effect).map((t) => <p key={t}>{rich(t)}</p>)}
       </LabeledBlock>
       {card.moves.map((m) => <MoveBlock key={m.nameZh} m={m} />)}
     </>
