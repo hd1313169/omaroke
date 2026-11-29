@@ -4,7 +4,7 @@ import { useParams } from 'react-router';
 import { MATCHUP_NOTE, ROLE_ORDER, ROLE_ZH, STRATEGY, getPokemon, getSeries } from '../lib/data';
 import { prefersReducedMotion, usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
-import { Block, Bullets, Button, Callout, Changed, Note, Oak, Part, SecretAcc, Seg, Stars } from '../ui/kit';
+import { Bullets, Button, Callout, Changed, Note, Oak, Part, SecretAcc, Seg, Stars } from '../ui/kit';
 import { Rich } from '../ui/rich';
 import { PokemonBody } from '../ui/pokemon';
 import { RuleSeg } from './Cards';
@@ -114,9 +114,7 @@ export default function CardDetail() {
                 </div>
               ))}
             </div>
-            {strategy.tips.length > 0 && (
-              <Block title="小技巧">{strategy.tips.map((t) => <Oak key={t} who="giovanni">{t}</Oak>)}</Block>
-            )}
+            {strategy.tips.map((t) => <Oak key={t} who="giovanni">{t}</Oak>)}
             {expert && strategy.expertNote && <Changed block appear><Callout kind="house" label="玄人規則">{strategy.expertNote}</Callout></Changed>}
           </Part>
           {strategy.vsEnemy.length > 0 && <Part tone="enemy" title="作為敵方時"><Bullets items={strategy.vsEnemy} /></Part>}
