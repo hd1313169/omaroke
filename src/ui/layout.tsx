@@ -1,9 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { usePrefs } from '../lib/prefs';
-import { IconButton } from './kit';
-import { IconCards, IconFlow, IconMoon, IconRules, IconScan, IconSun } from './icons';
+import { IconCards, IconFlow, IconRules, IconScan } from './icons';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
 const kfGlitch = stylex.keyframes({ '0%': { transform: 'translateX(-2px)', opacity: 0.55 }, '50%': { transform: 'translateX(2px) skewX(-8deg)' }, '100%': { transform: 'none', opacity: 1 } });
@@ -117,7 +115,6 @@ const ly = stylex.create({
 let glitchedOnce = false;
 
 export function Header() {
-  const { theme, toggleTheme } = usePrefs();
   const [glitch] = useState(() => { const g = !glitchedOnce; glitchedOnce = true; return g; });
   return (
     <header {...stylex.props(ly.header)}>
@@ -126,9 +123,6 @@ export function Header() {
         <span>中文指引</span>
         <Unofficial glitch={glitch} />
       </Link>
-      <IconButton label={theme === 'dark' ? '切換為亮色模式' : '切換為夜間模式'} pressed={theme === 'dark'} onClick={toggleTheme}>
-        {theme === 'dark' ? <IconSun /> : <IconMoon />}
-      </IconButton>
       <RouteWipe />
     </header>
   );

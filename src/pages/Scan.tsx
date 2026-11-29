@@ -15,7 +15,7 @@ import { rich } from '../ui/rich';
 import { Viewfinder } from '../ui/scan';
 
 /*
- * 掃描頁（固定深色：data-surface="scan"）。
+ * 掃描頁（深色；全站只有夜間模式）。
  * 鏡頭預覽 → 每 700ms 裁切取景框 → Tesseract.js（本機 Web Worker）讀卡名 → 模糊比對（lib/ocrMatch）
  * → 連續 2 次同一張卡才顯示結果。5 秒都沒結果就顯示「辨識不到」提示，但會繼續掃描。
  * 預覽狀態：?demo=result（可加 &text=ピカチュウ）或 ?demo=fail（demo 時不跑辨識）
@@ -54,7 +54,7 @@ const st = stylex.create({
     borderRadius: 'var(--radius-card)',
   },
   video: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' },
-  hint: { color: '#fff', fontWeight: 'var(--fw-bold)', textAlign: 'center', paddingInline: 16, position: 'relative', zIndex: 2, textShadow: '0 1px 4px rgba(0,0,0,.8)' },
+  hint: { color: '#fff', fontWeight: 'var(--fw-bold)', textAlign: 'center', paddingInline: 16, position: 'absolute', top: 12, left: 0, right: 0, zIndex: 2, textShadow: '0 1px 4px rgba(0,0,0,.8)' },
   toast: {
     position: 'absolute',
     left: 16,
@@ -154,7 +154,7 @@ function useRecognizer(
   frame: React.RefObject<HTMLDivElement | null>,
   enabled: boolean,
   active: boolean,
-  onFound: (e: OcrEntry) => void,
+  onFound: (e: OcrEntry, level: number | null) => void,
 ) {
   const [ocr, setOcr] = useState<Ocr>('loading');
   const [stuck, setStuck] = useState(false);
@@ -180,8 +180,9 @@ function useRecognizer(
     let stop = false;
     let timer = 0;
     let last: string | null = null;
+    let lastLevel: number | null = null;
     const since = Date.now();
-    const canvases: [HTMLCanvasElement, HTMLCanvasElement] = [document.createElement('canvas'), document.createElement('canvas')];
+    const canvases: [HTMLCanvasElement, HTMLCanvasElement, HTMLCanvasElement] = [document.createElement('canvas'), document.createElement('canvas'), document.createElement('canvas')];
     const tick = async () => {
       const w = worker.current, v = video.current, f = frame.current;
       if (stop || !w || !v || !f) return;
@@ -190,8 +191,9 @@ function useRecognizer(
       if (res) {
         const hit = res.best;
         const key = hit ? hit.entry.cardIds.join(',') : null;
-        if (hit && key === last) { found.current(hit.entry); return; } // 連續 2 次同一張才算
+        if (hit && key === last) { found.current(hit.entry, res.level ?? lastLevel); return; } // 連續 2 次同一張才算
         last = key;
+        lastLevel = res.level;
         if (res.candidates.length) setGuesses(res.candidates); // 不確定時留著，讀不到時讓使用者點
         if (Date.now() - since > STUCK_MS) setStuck(true);
       }
@@ -204,9 +206,13 @@ function useRecognizer(
   return { ocr, stuck, guesses };
 }
 
-function ResultSheet({ entry, onClose }: { entry: OcrEntry; onClose: () => void }) {
+function ResultSheet({ entry, level, onClose }: { entry: OcrEntry; level: number | null; onClose: () => void }) {
   const { expert } = usePrefs();
-  const [pick, setPick] = useState(entry.cardIds[entry.cardIds.length - 1]);
+  // 有讀到卡上的 Lv 就直接開那個等級；讀不到（或同名卡沒有那個等級）就請使用者選，不自己猜
+  const [pick, setPick] = useState<string | null>(() => {
+    if (!entry.needsLevelPick) return entry.cardIds[0];
+    return entry.cardIds.find((id) => getPokemon(id)?.level === level) ?? null;
+  });
   useEffect(() => { buzz(15); }, []);
 
   if (entry.kind === 'play') {
@@ -225,15 +231,30 @@ function ResultSheet({ entry, onClose }: { entry: OcrEntry; onClose: () => void 
     );
   }
 
-  const card = getPokemon(pick);
-  if (!card) return null;
+  const card = pick ? getPokemon(pick) : undefined;
+  if (!card) {
+    const first = getPokemon(entry.cardIds[0]);
+    return (
+      <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
+        <span aria-hidden="true" {...stylex.props(st.grip)} />
+        {first && <CardHead as="h2" ja={first.nameJa} zh={first.nameZh} />}
+        <p {...stylex.props(st.pickNote)}>讀不到卡上的等級，請選你手上的這張是 Lv 幾</p>
+        <div {...stylex.props(st.row)}>
+          {entry.cardIds.map((id) => (
+            <Button key={id} variant="secondary" onClick={() => setPick(id)} sx={st.grow}>Lv{getPokemon(id)?.level}</Button>
+          ))}
+        </div>
+        <Button variant="ghost" onClick={onClose} block>繼續掃描</Button>
+      </section>
+    );
+  }
   return (
     <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
       <span aria-hidden="true" {...stylex.props(st.grip)} />
       {entry.needsLevelPick && (
         <div>
           <p {...stylex.props(st.pickNote)}>同名卡有 {entry.cardIds.length} 個等級，請選你手上的</p>
-          <Seg label="等級" value={pick} onChange={setPick}
+          <Seg label="等級" value={card.id} onChange={setPick}
             options={entry.cardIds.map((id) => ({ value: id, label: `Lv${getPokemon(id)?.level}` }))} />
         </div>
       )}
@@ -255,11 +276,13 @@ export default function Scan() {
   const demo = params.get('demo');
   const demoText = params.get('text') ?? 'ギャラドス';
   const [found, setFound] = useState<OcrEntry | null>(null);
-  const { ocr, stuck, guesses } = useRecognizer(video, frame, !demo, visible && cam === 'live' && !found, setFound);
+  const [foundLevel, setFoundLevel] = useState<number | null>(null);
+  const onFound = (e: OcrEntry | null, level: number | null = null) => { setFound(e); setFoundLevel(level); };
+  const { ocr, stuck, guesses } = useRecognizer(video, frame, !demo, visible && cam === 'live' && !found, onFound);
 
   useEffect(() => {
-    if (demo === 'result') setFound(OCR_INDEX.find((e) => e.text === demoText) ?? null);
-    else setFound(null);
+    if (demo === 'result') onFound(OCR_INDEX.find((e) => e.text === demoText) ?? null, Number(params.get('level')) || null);
+    else onFound(null);
   }, [demo, demoText]);
 
   const noCam = !demo && (cam === 'denied' || cam === 'unsupported');
@@ -269,7 +292,7 @@ export default function Scan() {
     : noCam ? '無法使用鏡頭'
     : ocrFailed ? '辨識功能載入失敗'
     : !demo && ocr === 'loading' && cam === 'live' ? '正在準備辨識…'
-    : '把卡名對準框內';
+    : '把卡片放進框裡，卡名對準黃色框';
 
   return (
     <div data-surface="scan" {...stylex.props(st.root)}>
@@ -285,7 +308,7 @@ export default function Scan() {
       <div {...stylex.props(st.cam)}>
         <video ref={video} muted playsInline aria-hidden="true" {...stylex.props(st.video)} />
         <p {...stylex.props(st.hint)} aria-live="polite">{hint}</p>
-        <Viewfinder ref={frame} still={!!found || noCam || ocrFailed || demo === 'fail'} />
+        <Viewfinder card ref={frame} still={!!found || noCam || ocrFailed || demo === 'fail'} />
         {failed && (
           <div role="status" {...stylex.props(st.toast)}>
             <span>稍微傾斜避開反光</span>
@@ -295,7 +318,7 @@ export default function Scan() {
       </div>
 
       {found ? (
-        <ResultSheet key={found.text} entry={found}
+        <ResultSheet key={found.text} entry={found} level={foundLevel}
           onClose={() => { setFound(null); if (demo) setParams({}, { replace: true }); }} />
       ) : failed ? (
         <Card as="div" sx={st.tip}>
@@ -304,7 +327,7 @@ export default function Scan() {
               <p><b>是這張嗎？</b>點一下就能看效果；都不是的話，把卡名放在框正中間再試一次。</p>
               <div {...stylex.props(st.guesses)}>
                 {guesses.map((g) => (
-                  <Button key={g.entry.text} variant="secondary" onClick={() => setFound(g.entry)}>
+                  <Button key={g.entry.text} variant="secondary" onClick={() => onFound(g.entry)}>
                     <span lang="ja">{g.names.join('｜')}</span>
                   </Button>
                 ))}

@@ -13,6 +13,8 @@ import { SCAN_NAMES, SCAN_TARGETS, type ScanTarget } from './scanTargets';
 const asset = (p: string) => new URL(`${import.meta.env.BASE_URL}tesseract/${p}`, location.href).href;
 
 let PSM_LINE = '7', PSM_SPARSE = '11';
+const NAME_CHARS = charWhitelist(SCAN_NAMES);
+const LEVEL_CHARS = 'LlIv.123';
 
 export async function createOcr(): Promise<Worker> {
   const { createWorker, PSM } = await import('tesseract.js');
@@ -23,7 +25,7 @@ export async function createOcr(): Promise<Worker> {
     langPath: asset(''),
     gzip: true,
   });
-  await worker.setParameters({ tessedit_char_whitelist: charWhitelist(SCAN_NAMES) });
+  await worker.setParameters({ tessedit_char_whitelist: NAME_CHARS });
   return worker;
 }
 
@@ -139,23 +141,49 @@ function drawBand(g: Uint8ClampedArray, w: number, [y0, y1]: [number, number], o
   return true;
 }
 
+const debug = (() => { try { return localStorage.getItem('omk-scan-debug') === '1'; } catch { return false; } })();
+
 export interface ScanResult {
   /** 夠確定的結果；不夠確定時為 null */
   best: ScanTarget | null;
   /** 分數夠高的前幾名，不確定時讓使用者自己點 */
   candidates: ScanTarget[];
+  /** 卡名橫幅右側讀到的等級（1～3）；讀不到為 null */
+  level: number | null;
 }
 
-const debug = (() => { try { return localStorage.getItem('omk-scan-debug') === '1'; } catch { return false; } })();
+/** 卡名橫幅右邊約 1/3 是「Lv.2」：只裁那一段、只允許 Lv 與數字，單行讀 */
+async function readLevel(worker: Worker, bandCanvas: HTMLCanvasElement, out: HTMLCanvasElement): Promise<number | null> {
+  const w = bandCanvas.width, h = bandCanvas.height;
+  const x0 = Math.round(w * 0.62);
+  out.width = w - x0 + 16; out.height = h;
+  const ctx = out.getContext('2d');
+  if (!ctx) return null;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, out.width, h);
+  ctx.drawImage(bandCanvas, x0, 0, w - x0, h, 0, 0, w - x0, h);
+  await worker.setParameters({ tessedit_pageseg_mode: PSM_LINE as never, tessedit_char_whitelist: LEVEL_CHARS });
+  try {
+    const { data } = await worker.recognize(out);
+    const t = data.text.replace(/\s+/g, '');
+    if (debug) console.info('[scan] Lv text', t);
+    // 「Lv.」後面的數字；1 常被讀成 l 或 I
+    const m = t.match(/[LI]v?\.?([123lI])\.?$/) ?? t.match(/([123])\D*$/);
+    return m ? Number(m[1].replace(/[lI]/, '1')) : null;
+  } finally {
+    await worker.setParameters({ tessedit_char_whitelist: NAME_CHARS });
+  }
+}
+
 
 /** 擷取一張畫面並辨識。canvases 由呼叫端重複使用，避免每次都建新的。 */
 export async function scanFrame(
   worker: Worker,
   video: HTMLVideoElement,
   frame: HTMLElement,
-  canvases: [HTMLCanvasElement, HTMLCanvasElement],
+  canvases: [HTMLCanvasElement, HTMLCanvasElement, HTMLCanvasElement],
 ): Promise<ScanResult | null> {
-  const [full, bandCanvas] = canvases;
+  const [full, bandCanvas, levelCanvas] = canvases;
   const grab = grabGray(video, frame, full);
   if (!grab) return null;
   const { g, w, h, ctx } = grab;
@@ -165,7 +193,8 @@ export async function scanFrame(
 
   // A. 橫幅單行
   const band = findBand(g, w, h);
-  if (band && drawBand(g, w, band, bandCanvas)) {
+  const hasBand = !!band && drawBand(g, w, band, bandCanvas);
+  if (hasBand) {
     await worker.setParameters({ tessedit_pageseg_mode: PSM_LINE as never });
     const { data } = await worker.recognize(bandCanvas);
     texts.push(data.text);
@@ -190,6 +219,8 @@ export async function scanFrame(
   const merged = mergeRanks(ranks);
   const best = pickBest(merged)?.target ?? null;
   const candidates = merged.filter((s) => s.score >= MIN_SCORE).slice(0, 3).map((s) => s.target);
-  if (debug) console.info('[scan]', texts.map((t) => t.replace(/\s+/g, ' ')), merged.slice(0, 3).map((s) => `${s.target.names[0]} ${s.score.toFixed(2)}`));
-  return { best, candidates };
+  // 同名卡有好幾個等級時才讀等級（玩家卡、只有一個等級的寶可夢不用）
+  const level = best?.entry.needsLevelPick && hasBand ? await readLevel(worker, bandCanvas, levelCanvas).catch(() => null) : null;
+  if (debug) console.info('[scan]', texts.map((t) => t.replace(/\s+/g, ' ')), merged.slice(0, 3).map((s) => `${s.target.names[0]} ${s.score.toFixed(2)}`), 'Lv', level);
+  return { best, candidates, level };
 }
