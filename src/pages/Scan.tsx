@@ -5,6 +5,7 @@ import type { Worker } from 'tesseract.js';
 import type { OcrEntry } from '../lib/data';
 import { OCR_INDEX, getPlay, getPokemon } from '../lib/data';
 import { createOcr, scanFrame } from '../lib/ocr';
+import { effectParas } from '../lib/paras';
 import type { ScanTarget } from '../lib/scanTargets';
 import { buzz, usePrefs } from '../lib/prefs';
 import { IconBack, IconLock, IconTorch } from '../ui/icons';
@@ -244,7 +245,7 @@ function ResultSheet({ entry, level, onClose }: { entry: OcrEntry; level: number
     if (!c) return null;
     return sheet(<>
       <CardHead as="h2" ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} badge={<KindBadge kind={c.type} />} />
-      <Block><p>{rich(c.effect)}</p></Block>
+      <Block>{effectParas(c.effect).map((t) => <p key={t}>{rich(t)}</p>)}</Block>
     </>, `/cards/play/${c.id}`);
   }
 

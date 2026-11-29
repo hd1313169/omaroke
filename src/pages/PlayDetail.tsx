@@ -5,12 +5,14 @@ import { usePrefs } from '../lib/prefs';
 import { IconBack } from '../ui/icons';
 import { ArtGroup, Block, Button, Callout, Changed, Chips, KindBadge, Oak, Tag, WeatherBadge } from '../ui/kit';
 import { Rich } from '../ui/rich';
+import { effectParas, noteParas } from '../lib/paras';
 import { playArt } from '../lib/images';
 import { CardHead } from '../ui/pokemon';
 import { RuleSeg } from './Cards';
 import NotFound from './NotFound';
 
 const st = stylex.create({
+  paras: { display: 'grid', gap: 6 },
   back: { alignSelf: 'flex-start' },
   pcard: {
     backgroundColor: 'var(--bg-card)',
@@ -39,9 +41,10 @@ export default function PlayDetail() {
   const hidden = card.parts.filter((p) => !parts.includes(p));
   const choose = parts.length > 1;
   // 補充裡只跟隱藏那一半有關的句子也一起收起來
+  // 兩種效果的補充各自一段
   const notes = card.notes
-    ? card.notes.split(/(?<=。)/).filter((n) => n.trim() && !hidden.some((h) => n.startsWith(`${h.nameZh}：`))).join('')
-    : '';
+    ? noteParas(card.notes.split(/(?<=。)/).filter((n) => n.trim() && !hidden.some((h) => n.startsWith(`${h.nameZh}：`))), card.parts.map((p) => p.nameZh))
+    : [];
 
   return (
     <Rich>
@@ -56,12 +59,12 @@ export default function PlayDetail() {
             ? parts.map((p) => (
               <Changed key={p.nameZh} block appear={p.effect.includes(EXPERT_ONLY)}>
                 <Block title={<>{choose ? `二選一：${p.nameZh}` : p.nameZh}{p.effect.includes(EXPERT_ONLY) && <Tag>玄人</Tag>}</>}>
-                  <p>{p.effect}</p>
+                  {effectParas(p.effect).map((t) => <p key={t}>{t}</p>)}
                 </Block>
               </Changed>
             ))
-            : <Block title="效果"><p>{card.effect}</p></Block>}
-          {notes && <Oak>{notes}</Oak>}
+            : <Block title="效果">{effectParas(card.effect).map((t) => <p key={t}>{t}</p>)}</Block>}
+          {notes.length > 0 && <Oak><div {...stylex.props(st.paras)}>{notes.map((t) => <p key={t}>{t}</p>)}</div></Oak>}
           <Block title="張數與天氣">
             <p {...stylex.props(st.sub)}>共 {card.count} 張。天氣是這張卡打出時當作哪種天氣。</p>
             <div {...stylex.props(st.chips)}>

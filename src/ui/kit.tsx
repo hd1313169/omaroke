@@ -504,6 +504,7 @@ export function WeatherBadge({ w, children }: { w: Weather; children?: ReactNode
     </span>
   );
 }
+WeatherBadge.norich = true; // 已經有天氣圖示，rich() 不要再加
 export function KuraeBadge() {
   return <span lang="ja" {...stylex.props(g.badge, g.kurae)}>くらえ！</span>;
 }

@@ -1,12 +1,14 @@
 import * as stylex from '@stylexjs/stylex';
 import { Children, cloneElement, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react';
-import { PLAY, POKEMON } from '../lib/data';
+import { PLAY, POKEMON, type Weather } from '../lib/data';
+import { WeatherIcon } from './icons';
 
 /*
  * 內文排版（設計稿 2026-11-29 第 6 版）：
  * - 「くらえ！」「よけて！」用明朝體（Noto Serif JP 700）
  * - 傷害與 HP 數字加粗（2 點傷害、傷害 +1、3 HP…）
  * - 提到寶可夢或道具的中文名時，前面加一個小圖示（圖檔來自資料的 image／images 欄位）
+ * - 提到天氣（晴、多雲、雨、雷雨）時，前面加對應的天氣小色塊圖示（2026-11-29 Ryan 要求）
  * rich(text) 處理一段文字；<Rich> 會把子元素裡所有文字都處理一次（頁面內容外層用）。
  */
 
@@ -22,7 +24,19 @@ const s = stylex.create({
     marginRight: '0.15em',
   },
   px: { imageRendering: 'pixelated' },
+  wx: {
+    display: 'inline-grid',
+    placeItems: 'center',
+    width: '1.2em',
+    height: '1.2em',
+    borderRadius: 4,
+    verticalAlign: '-0.25em',
+    marginRight: '0.15em',
+  },
+  wxColor: (w: string) => ({ backgroundColor: `var(--wx-${w})`, color: `var(--on-wx-${w})` }),
 });
+
+const WEATHER: Record<string, Weather> = { 雷雨: 'thunderstorm', 多雲: 'partly-cloudy', 晴: 'sunny', 雨: 'rain' };
 
 const base = import.meta.env.BASE_URL;
 
@@ -44,6 +58,7 @@ const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const RX = new RegExp(
   '(くらえ！|よけて！)'
   + '|((?:傷害|HP)\\s*[+＋]\\s*\\d+|傷害(?:為|變成|變為)\\s*\\d+|傷害\\s*\\d+|\\d+\\s*點傷害|\\d+\\s*點|\\d+\\s*HP)'
+  + '|(雷雨|多雲|晴|雨)'
   + '|(' + Object.keys(ICONS).sort((a, b) => b.length - a.length).map(esc).join('|') + ')',
   'g',
 );
@@ -58,7 +73,10 @@ export function rich(text: string): ReactNode {
     const k = i++;
     if (m[1]) out.push(<span key={k} lang="ja" {...stylex.props(s.kr)}>{m[0]}</span>);
     else if (m[2]) out.push(<b key={k} {...stylex.props(s.num)}>{m[0]}</b>);
-    else {
+    else if (m[3]) {
+      const w = WEATHER[m[0]];
+      out.push(<Fragment key={k}><span aria-hidden="true" {...stylex.props(s.wx, s.wxColor(w))}><WeatherIcon w={w} /></span>{m[0]}</Fragment>);
+    } else {
       const src = ICONS[m[0]];
       out.push(<Fragment key={k}><img src={base + src} alt="" loading="lazy" {...stylex.props(s.mi, isPixel(src) && s.px)} />{m[0]}</Fragment>);
     }
@@ -78,7 +96,7 @@ function walk(node: ReactNode): ReactNode {
   if (!isValidElement(node)) return node;
   const el = node as ReactElement<AnyProps>;
   const { children, label } = el.props;
-  if (el.props.norich) return el;
+  if (el.props.norich || (el.type as { norich?: boolean }).norich) return el;
   const next: Partial<AnyProps> = {};
   if (children != null && typeof children !== 'function') next.children = walk(children);
   if (label != null && typeof el.type !== 'string') next.label = walk(label);
