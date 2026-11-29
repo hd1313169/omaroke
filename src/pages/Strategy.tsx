@@ -68,7 +68,7 @@ const st = stylex.create({
   tdLink: { fontWeight: 'var(--fw-bold)', textDecoration: 'none' },
 });
 
-const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(3 - n);
+const stars = (n: number) => '★'.repeat(n); // 只顯示實心星
 
 function Difficulty({ n, zh }: { n: number; zh: string }) {
   return (

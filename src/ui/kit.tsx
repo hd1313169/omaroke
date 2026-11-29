@@ -983,8 +983,11 @@ const st = stylex.create({
     fontWeight: 'var(--fw-heading)',
     whiteSpace: 'nowrap',
     color: 'var(--stars-color)',
+    marginLeft: 'auto',
+    textAlign: 'end',
   },
 });
+/** 契合度：只顯示實心星（2026-11-29 Ryan 決定），靠右對齊 */
 export function Stars({ n }: { n: number }) {
-  return <span aria-label={`契合度 ${n}／3`} {...stylex.props(st.stars)}>{'★'.repeat(n)}{'☆'.repeat(3 - n)}</span>;
+  return <span aria-label={`契合度 ${n}／3`} {...stylex.props(st.stars)}>{'★'.repeat(n)}</span>;
 }
