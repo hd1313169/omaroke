@@ -1001,8 +1001,6 @@ export function Stars({ n }: { n: number }) {
 /* ───────── 詳情頁：上一張／下一張 ───────── */
 
 const pn = stylex.create({
-  wrap: { display: 'grid', gap: 6 },
-  pos: { textAlign: 'center', fontSize: 'var(--fs-small)', color: 'var(--text-sub)', fontVariantNumeric: 'tabular-nums' },
   row: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 },
   tile: {
     display: 'grid',
@@ -1034,8 +1032,8 @@ const pn = stylex.create({
 type Nb = { to: string; name: string } | null;
 
 /** 一張一張看：用 replace，按瀏覽器的上一頁會直接回列表，不會一張張倒回去 */
-export function PrevNext({ prev, next, pos, total }: { prev: Nb; next: Nb; pos: number; total: number }) {
-  if (total < 2) return null;
+export function PrevNext({ prev, next }: { prev: Nb; next: Nb }) {
+  if (!prev && !next) return null;
   const tile = (nb: Nb, isNext: boolean) => nb
     ? (
       <Link to={nb.to} replace viewTransition aria-label={`${isNext ? '下一張' : '上一張'}：${nb.name}`}
@@ -1048,10 +1046,7 @@ export function PrevNext({ prev, next, pos, total }: { prev: Nb; next: Nb; pos: 
     )
     : <span />;
   return (
-    <nav aria-label="切換卡片" {...stylex.props(pn.wrap)}>
-      <span {...stylex.props(pn.pos)}>{pos} / {total}</span>
-      <div {...stylex.props(pn.row)}>{tile(prev, false)}{tile(next, true)}</div>
-    </nav>
+    <nav aria-label="切換卡片" {...stylex.props(pn.row)}>{tile(prev, false)}{tile(next, true)}</nav>
   );
 }
 function Chev({ dir }: { dir: 1 | -1 }) {

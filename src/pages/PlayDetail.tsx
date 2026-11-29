@@ -87,7 +87,7 @@ export default function PlayDetail() {
           )}
         </div>
       </article>
-      <PrevNext prev={nbTo(nb.prev)} next={nbTo(nb.next)} pos={nb.pos} total={nb.total} />
+      <PrevNext prev={nbTo(nb.prev)} next={nbTo(nb.next)} />
     </>
     </Rich>
   );

@@ -107,7 +107,6 @@ export default function CardDetail() {
         </article>
       </div>
 
-      <PrevNext prev={nbTo(nb.prev)} next={nbTo(nb.next)} pos={nb.pos} total={nb.total} />
 
       {strategy && (
         <SecretAcc title="建議玩法">
@@ -136,6 +135,8 @@ export default function CardDetail() {
           <Note>{MATCHUP_NOTE}</Note>
         </SecretAcc>
       )}
+
+      <PrevNext prev={nbTo(nb.prev)} next={nbTo(nb.next)} />
     </>
     </Rich>
   );
