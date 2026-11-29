@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff100">
+<meta name="theme-color" content="#000000">
 <title>おまロケ 中文指引（非官方）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <script>
-  // 在畫面出現前套用使用者手動選的主題，避免閃爍
-  try { var t = localStorage.getItem('omk-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  // 在畫面出現前套用主題，避免閃爍：預設夜間，使用者選過亮色才用亮色
+  var t = 'dark';
+  try { if (localStorage.getItem('omk-theme') === 'light') t = 'light'; } catch (e) {}
+  document.documentElement.dataset.theme = t;
 </script>
 </head>
 <body>

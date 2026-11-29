@@ -204,8 +204,9 @@
 }
 
 /* ───────── 5. 夜間模式 ─────────
- * 預設跟著系統；使用者手動切換時在 <html> 設 data-theme="light" 或 "dark" 覆蓋。
- * 兩段內容必須保持一致。 */
+ * 預設夜間（2026-11-29 Ryan 決定）：網站載入時一律在 <html> 設 data-theme，
+ * 沒選過就是 "dark"，使用者切到亮色才是 "light"。
+ * 下面跟系統的 @media 只在 JavaScript 沒執行時才有作用。兩段內容必須保持一致。 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;

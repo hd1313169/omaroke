@@ -21,40 +21,20 @@ interface Prefs {
 }
 const Ctx = createContext<Prefs | null>(null);
 
-function systemTheme(): Theme {
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 export function PrefsProvider({ children }: { children: ReactNode }) {
   const [rule, setRuleState] = useState<Rule>(() => (read('omk-rule') === 'expert' ? 'expert' : 'basic'));
-  const [manual, setManual] = useState<Theme | null>(() => {
-    const t = read('omk-theme');
-    return t === 'light' || t === 'dark' ? t : null;
-  });
-  const [sys, setSys] = useState<Theme>(systemTheme);
+  // 預設夜間（2026-11-29 Ryan 決定）；手動切換後記在 localStorage
+  const [theme, setTheme] = useState<Theme>(() => (read('omk-theme') === 'light' ? 'light' : 'dark'));
 
+  // 在 <html> 設 data-theme（tokens.css 的規則）；index.html 也會在載入前先設好，避免閃爍
   useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!mq) return;
-    const on = () => setSys(mq.matches ? 'dark' : 'light');
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
+    document.documentElement.dataset.theme = theme;
+    write('omk-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#fff100');
+  }, [theme]);
 
-  // 預設跟系統；手動切換後在 <html> 設 data-theme 覆蓋（tokens.css 的規則）
-  useEffect(() => {
-    if (manual) document.documentElement.dataset.theme = manual;
-    else delete document.documentElement.dataset.theme;
-    write('omk-theme', manual);
-  }, [manual]);
-
-  const theme = manual ?? sys;
   const setRule = useCallback((r: Rule) => { setRuleState(r); write('omk-rule', r); }, []);
-  const toggleTheme = useCallback(() => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    // 切回和系統相同時就清掉手動設定，之後繼續跟系統
-    setManual(next === sys ? null : next);
-  }, [theme, sys]);
+  const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), []);
 
   return (
     <Ctx.Provider value={{ rule, setRule, expert: rule === 'expert', theme, toggleTheme }}>
