@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { Ref } from 'react';
 
 const scanLine = stylex.keyframes({ from: { top: '10%' }, to: { top: '88%' } });
 
@@ -37,10 +38,10 @@ const v = stylex.create({
   text: { fontFamily: 'var(--font-ja)', fontWeight: 'var(--fw-bold)', fontSize: '1.25rem', color: '#fff', letterSpacing: '0.04em', position: 'relative' },
 });
 
-/** 取景框：四角黃色框線＋掃描線。text 用在首頁示意圖。 */
-export function Viewfinder({ text, still, compact }: { text?: string; still?: boolean; compact?: boolean }) {
+/** 取景框：四角黃色框線＋掃描線。text 用在首頁示意圖；ref 給掃描頁裁切畫面用。 */
+export function Viewfinder({ text, still, compact, ref }: { text?: string; still?: boolean; compact?: boolean; ref?: Ref<HTMLDivElement> }) {
   return (
-    <div {...stylex.props(v.vf, compact && v.compact)}>
+    <div ref={ref} {...stylex.props(v.vf, compact && v.compact)}>
       <i {...stylex.props(v.corner, v.tl)} />
       <i {...stylex.props(v.corner, v.tr)} />
       <i {...stylex.props(v.corner, v.bl)} />

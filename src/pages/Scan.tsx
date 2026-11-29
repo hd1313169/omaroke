@@ -1,8 +1,10 @@
 import * as stylex from '@stylexjs/stylex';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import type { Worker } from 'tesseract.js';
 import type { OcrEntry } from '../lib/data';
 import { OCR_INDEX, getPlay, getPokemon } from '../lib/data';
+import { captureFrame, createOcr, recognize } from '../lib/ocr';
 import { buzz, usePrefs } from '../lib/prefs';
 import { IconBack, IconTorch } from '../ui/icons';
 import { Block, Button, Card, IconButton, KindBadge, Seg } from '../ui/kit';
@@ -12,9 +14,9 @@ import { Viewfinder } from '../ui/scan';
 
 /*
  * 掃描頁（固定深色：data-surface="scan"）。
- * 目前完成：鏡頭預覽、取景框、三種狀態（對準中／辨識成功／辨識不到）與手動查卡備案。
- * OCR（Tesseract.js）在 P2 接上：辨識到文字後呼叫 setFound(entry) 即可。
- * 預覽狀態：?demo=result（可加 &text=ピカチュウ）或 ?demo=fail
+ * 鏡頭預覽 → 每 700ms 裁切取景框 → Tesseract.js（本機 Web Worker）讀卡名 → 模糊比對（lib/ocrMatch）
+ * → 連續 2 次同一張卡才顯示結果。5 秒都沒結果就顯示「辨識不到」提示，但會繼續掃描。
+ * 預覽狀態：?demo=result（可加 &text=ピカチュウ）或 ?demo=fail（demo 時不跑辨識）
  */
 
 type Cam = 'starting' | 'live' | 'denied' | 'unsupported';
@@ -97,10 +99,22 @@ const st = stylex.create({
   grow: { flex: 1, paddingInline: 12 },
 });
 
-function useCamera(video: React.RefObject<HTMLVideoElement | null>) {
+/** 頁面是否在前景；切到背景時關鏡頭、停辨識 */
+function useVisible() {
+  const [visible, setVisible] = useState(() => !document.hidden);
+  useEffect(() => {
+    const on = () => setVisible(!document.hidden);
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  return visible;
+}
+
+function useCamera(video: React.RefObject<HTMLVideoElement | null>, visible: boolean) {
   const [cam, setCam] = useState<Cam>('starting');
   const [torch, setTorch] = useState<{ on: boolean; set: (on: boolean) => void } | null>(null);
   useEffect(() => {
+    if (!visible) { setCam('starting'); setTorch(null); return; }
     let stream: MediaStream | null = null;
     let cancelled = false;
     if (!navigator.mediaDevices?.getUserMedia) { setCam('unsupported'); return; }
@@ -123,8 +137,64 @@ function useCamera(video: React.RefObject<HTMLVideoElement | null>) {
       .catch(() => { if (!cancelled) setCam('denied'); });
     // 離開頁面就關鏡頭；畫面只在本機處理，不上傳、不儲存
     return () => { cancelled = true; stream?.getTracks().forEach((t) => t.stop()); };
-  }, [video]);
+  }, [video, visible]);
   return { cam, torch };
+}
+
+type Ocr = 'loading' | 'ready' | 'error';
+const INTERVAL = 700;   // 每次辨識間隔（上一張還在辨識就等它）
+const STUCK_MS = 5000;  // 這麼久都沒結果就顯示提示
+
+/** 鏡頭畫面 → 卡名。active 為 false 時暫停（顯示結果中、背景、demo）。 */
+function useRecognizer(
+  video: React.RefObject<HTMLVideoElement | null>,
+  frame: React.RefObject<HTMLDivElement | null>,
+  enabled: boolean,
+  active: boolean,
+  onFound: (e: OcrEntry) => void,
+) {
+  const [ocr, setOcr] = useState<Ocr>('loading');
+  const [stuck, setStuck] = useState(false);
+  const worker = useRef<Worker | null>(null);
+  const found = useRef(onFound);
+  found.current = onFound;
+
+  // 進入掃描頁時建立 worker，離開時結束
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    createOcr()
+      .then((w) => { if (alive) { worker.current = w; setOcr('ready'); } else void w.terminate(); })
+      .catch(() => { if (alive) setOcr('error'); });
+    return () => { alive = false; void worker.current?.terminate(); worker.current = null; };
+  }, [enabled]);
+
+  useEffect(() => {
+    if (!enabled || !active || ocr !== 'ready') return;
+    setStuck(false);
+    let stop = false;
+    let timer = 0;
+    let last: string | null = null;
+    const since = Date.now();
+    const canvas = document.createElement('canvas');
+    const tick = async () => {
+      const w = worker.current, v = video.current, f = frame.current;
+      if (stop || !w || !v || !f) return;
+      if (captureFrame(v, f, canvas)) {
+        const hit = await recognize(w, canvas).catch(() => null);
+        if (stop) return;
+        const key = hit ? hit.entry.cardIds.join(',') : null;
+        if (hit && key === last) { found.current(hit.entry); return; } // 連續 2 次同一張才算
+        last = key;
+        if (Date.now() - since > STUCK_MS) setStuck(true);
+      }
+      timer = window.setTimeout(tick, INTERVAL);
+    };
+    timer = window.setTimeout(tick, INTERVAL);
+    return () => { stop = true; clearTimeout(timer); };
+  }, [enabled, active, ocr, video, frame]);
+
+  return { ocr, stuck };
 }
 
 function ResultSheet({ entry, onClose }: { entry: OcrEntry; onClose: () => void }) {
@@ -172,19 +242,27 @@ function ResultSheet({ entry, onClose }: { entry: OcrEntry; onClose: () => void 
 export default function Scan() {
   const [params, setParams] = useSearchParams();
   const video = useRef<HTMLVideoElement>(null);
-  const { cam, torch } = useCamera(video);
+  const frame = useRef<HTMLDivElement>(null);
+  const visible = useVisible();
+  const { cam, torch } = useCamera(video, visible);
   const demo = params.get('demo');
   const demoText = params.get('text') ?? 'ギャラドス';
   const [found, setFound] = useState<OcrEntry | null>(null);
+  const { ocr, stuck } = useRecognizer(video, frame, !demo, visible && cam === 'live' && !found, setFound);
 
   useEffect(() => {
     if (demo === 'result') setFound(OCR_INDEX.find((e) => e.text === demoText) ?? null);
     else setFound(null);
   }, [demo, demoText]);
 
-  const failed = demo === 'fail';
   const noCam = !demo && (cam === 'denied' || cam === 'unsupported');
-  const hint = found ? '已辨識到卡名' : noCam ? '無法使用鏡頭' : '把卡名對準框內';
+  const ocrFailed = !demo && !noCam && ocr === 'error';
+  const failed = demo === 'fail' || (!demo && !found && !noCam && stuck);
+  const hint = found ? '已辨識到卡名'
+    : noCam ? '無法使用鏡頭'
+    : ocrFailed ? '辨識功能載入失敗'
+    : !demo && ocr === 'loading' && cam === 'live' ? '正在準備辨識…'
+    : '把卡名對準框內';
 
   return (
     <div data-surface="scan" {...stylex.props(st.root)}>
@@ -200,7 +278,7 @@ export default function Scan() {
       <div {...stylex.props(st.cam)}>
         <video ref={video} muted playsInline aria-hidden="true" {...stylex.props(st.video)} />
         <p {...stylex.props(st.hint)} aria-live="polite">{hint}</p>
-        <Viewfinder still={!!found || failed || noCam} />
+        <Viewfinder ref={frame} still={!!found || noCam || ocrFailed || demo === 'fail'} />
         {failed && (
           <div role="status" {...stylex.props(st.toast)}>
             <span>稍微傾斜避開反光</span>
@@ -215,6 +293,11 @@ export default function Scan() {
       ) : failed ? (
         <Card as="div" sx={st.tip}>
           <p><b>讀不到卡名。</b>換個角度、補點光，或把卡片靠近一點。</p>
+          <Button to="/cards" block>改用手動查卡</Button>
+        </Card>
+      ) : ocrFailed ? (
+        <Card as="div" sx={st.tip}>
+          <p><b>辨識功能載入失敗。</b>請確認網路連線後重新整理，或先用手動查卡。</p>
           <Button to="/cards" block>改用手動查卡</Button>
         </Card>
       ) : noCam ? (

@@ -71,8 +71,8 @@ Google 試算表（唯一資料來源，使用者自己維護）
 - 前端：Vite + React + TypeScript，路由用 react-router 的 HashRouter（2026-11-29 決定）。
 - 樣式：StyleX（`@stylexjs/unplugin`）寫元件樣式；顏色、字級、動態等一律引用 `design/tokens.css` 的 CSS 變數（tokens.css 仍是唯一 token 來源，不用 defineVars）。
 - 開發：`npm install` → `npm run dev`；`npm run build` 產生 `dist/`。原始碼在 `src/`（`ui/` 共用元件、`pages/` 各頁、`lib/` 資料與偏好）。
-- 掃描頁目前只有鏡頭與畫面狀態，OCR 尚未接上；預覽狀態用 `#/scan?demo=result` 或 `?demo=fail`。
+- 掃描辨識（2026-11-29 接上）：`src/lib/ocr.ts`（裁切取景框、二值化、Tesseract.js）、`src/lib/ocrMatch.ts`（正規化與模糊比對，純函式）、`src/lib/scanTargets.ts`（比對目標）。Tesseract 的 worker、wasm 與日文語言檔由 `vite.config.ts` 從 node_modules 提供／複製到 `dist/tesseract/`，不依賴外部 CDN。預覽狀態用 `#/scan?demo=result` 或 `?demo=fail`。
 
 ## 尚未完成的資料（TODO）
 
-- OCR 實測準確度尚未驗證，見 `docs/02-scan-feature-spec.md` 的「先做的驗證」。
+- OCR 只用 `reference/cards/` 的照片做過模擬測試（見 `docs/02-scan-feature-spec.md` §4.1），還要在手機上實拍驗證。

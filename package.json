@@ -5,17 +5,21 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build", "typecheck": "tsc",
+    "build": "tsc && vite build",
+    "typecheck": "tsc",
     "preview": "vite preview"
   },
   "dependencies": {
     "@stylexjs/stylex": "^0.19.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "react-router": "7.6.2"
+    "react-router": "7.6.2",
+    "tesseract.js": "6.0.1"
   },
   "devDependencies": {
     "@stylexjs/unplugin": "^0.19.2",
+    "@tesseract.js-data/jpn": "1.0.0",
+    "@types/node": "^20.19.43",
     "@types/react": "19.1.6",
     "@types/react-dom": "19.1.6",
     "@vitejs/plugin-react": "4.5.2",
