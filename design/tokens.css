@@ -78,7 +78,7 @@
 
   /* 天氣（實心；晴、多雲放黑字） */
   --wx-sunny: #f39c12;          --on-wx-sunny: var(--c-black);          /* 9.58 */
-  --wx-partly-cloudy: #e67e22;  --on-wx-partly-cloudy: var(--c-black);  /* 7.37 */
+  --wx-partly-cloudy: #e67e22;  --on-wx-partly-cloudy: var(--c-white);  /* 2.85（2026-11-29 Ryan 決定改白字；粗體大字仍可辨識，但低於 AA 4.5） */
   --wx-rain: #2a6cb0;           --on-wx-rain: var(--c-white);           /* 5.43 */
   --wx-thunderstorm: #5b4b8a;   --on-wx-thunderstorm: var(--c-white);   /* 7.45 */
 
