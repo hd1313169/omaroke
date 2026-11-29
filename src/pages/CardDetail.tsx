@@ -109,7 +109,7 @@ export default function CardDetail() {
 
 
       {strategy && (
-        <SecretAcc title="建議玩法">
+        <SecretAcc key={series.id} title="建議玩法">
           <Part title="適合的角色">
             <p>{strategy.summary}</p>
             <div role="list" aria-label="各角色契合度" {...stylex.props(st.fit)}>
