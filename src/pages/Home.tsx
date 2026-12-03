@@ -101,17 +101,17 @@ export default function Home() {
       <Stack gap={16} as="section" aria-labelledby="g1">
         <SectionTitle as="h2" size="h2" id="g1">開一局</SectionTitle>
         <div {...stylex.props(st.list)}>
-          <NavItem to="/setup" icon={<IconSetup />} title="遊戲設置" desc="選人數與規則，一步步完成設置" />
-          <NavItem to="/turn" icon={<IconFlow />} title="回合流程" desc="準備、抽牌、行動、棄牌、結束，一次看一個階段" />
+          <NavItem to="/setup" icon={<IconSetup />} title="遊戲設置" desc="跟著步驟開局" />
+          <NavItem to="/turn" icon={<IconFlow />} title="回合流程" desc="每個階段做什麼" />
         </div>
       </Stack>
 
       <Stack gap={16} as="section" aria-labelledby="g2">
         <SectionTitle as="h2" size="h2" id="g2">查東西</SectionTitle>
         <div {...stylex.props(st.list)}>
-          <NavItem to="/cards" icon={<IconCards />} title="卡片查詢" desc="中文或日文都能搜，90 張寶可夢卡與 28 種玩家卡" />
-          <NavItem to="/rules" icon={<IconRules />} title="規則說明" desc="可搜尋，自訂裁定與官方規則分開標示" />
-          <NavItem to="/strategy" icon={<IconTarget />} title="建議玩法" desc="四個角色的攻略與推薦寶可夢類型" />
+          <NavItem to="/cards" icon={<IconCards />} title="卡片查詢" desc="中日文都能搜" />
+          <NavItem to="/rules" icon={<IconRules />} title="規則說明" desc="規則與 FAQ" />
+          <NavItem to="/strategy" icon={<IconTarget />} title="建議玩法" desc="四種角色怎麼玩" />
         </div>
       </Stack>
     </>

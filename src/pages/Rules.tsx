@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { normalize } from '../lib/data';
 import { usePrefs } from '../lib/prefs';
-import { Heart, IconSearch, type StatusId } from '../ui/icons';
+import { IconSearch, type StatusId } from '../ui/icons';
 import { Acc, Block, Button, Callout, Changed, H3, HiddenTag, Note, SearchField, SectionTitle, StatusBadge, Tag } from '../ui/kit';
 import { Rich } from '../ui/rich';
 import { RuleSeg } from './Cards';
@@ -30,7 +30,6 @@ const st = stylex.create({
     borderTopColor: 'var(--border-subtle)',
   },
   cmpLine: { display: 'flex', gap: 8, alignItems: 'flex-start' },
-  lbl: { display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 'var(--fw-bold)', whiteSpace: 'nowrap', minWidth: '4.25rem' },
   empty: { textAlign: 'center', paddingBlock: 24 },
 });
 
@@ -52,9 +51,6 @@ function Cmp({ title, basic, expert: ex, first }: { title: string; basic: string
       <H3>{title}</H3>
       <p {...stylex.props(st.cmpLine)}>
         <Changed on={expert}>
-          <span {...stylex.props(st.lbl)}>
-            <Heart size={16} fill={expert ? 'var(--hp-expert)' : 'var(--hp-basic)'} />{expert ? '玄人' : '基本'}
-          </span>
           {expert ? ex : basic}
         </Changed>
       </p>
@@ -137,6 +133,13 @@ export default function Rules() {
         <Callout label="官方補充：「受到傷害時」的效果">只有被其他訓練家的寶可夢打到才發動；事件卡造成的傷害不算；寶可夢瀕死且沒被救回時不能發動。</Callout>
         <Callout label="官方補充：傷藥">自己回合可對任何寶可夢用；別人的回合只能用來救受到瀕死傷害的寶可夢。</Callout>
         <Callout label="官方補充：萬靈藥">只能在自己的行動階段用。</Callout>
+        <Callout label="官方補充：擊倒獎勵的例外">火焰鳥的試煉、閃電鳥的懲罰、超夢的壓迫感造成的瀕死，不抽獎勵牌（傷害不是寶可夢造成的）。</Callout>
+        <Callout label="官方補充：灼傷與力量強化">有力量強化的寶可夢陷入灼傷後出招，力量強化照樣移除，但傷害固定為 1。</Callout>
+        <Callout label="官方補充：麻痺與力量強化">麻痺先處理：力量強化無效、不移除，傷害也不會增加。</Callout>
+        <Callout label="官方補充：睡眠與萬靈藥">睡眠在自己回合開始時就已生效，回合中途用萬靈藥也不能讓這回合恢復出招。</Callout>
+        <Callout label="官方補充：急凍鳥的守護">可以抵銷另一張急凍鳥的守護。只能在陷入異常狀態的當下使用，不能解除早就存在的狀態。</Callout>
+        <Callout label="官方補充：夢幻的祝福">只影響戰鬥區。Lv3 且 HP 滿：無效果；Lv2 且 HP 滿：必須升級；Lv3 且 HP 未滿：必須回復。</Callout>
+        <Callout label="其他官方補充">和特定寶可夢、玩家卡有關的 60 多條裁定，寫在各張卡片的備註裡，查卡時就看得到。</Callout>
         <Callout kind="house" label="自訂裁定：備戰區寶可夢的特性">不生效。例如備戰區的吉利蛋不能發動治癒之心。說明書的原則是只有戰鬥區的寶可夢參與戰鬥。</Callout>
         <Callout kind="house" label="自訂裁定：吉利蛋「治癒之心」的救援對象">可以是任何訓練家戰鬥區的寶可夢，包括自己。卡面寫「戰鬥區的寶可夢」，沒限定是自己的。</Callout>
         <Callout kind="house" label="自訂裁定：天氣牌發動的招式">不佔「くらえ！」每回合 1 張的次數。</Callout>
