@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { buzz, usePrefs } from '../lib/prefs';
 import { Button, Card, Changed, Chip, H3, HiddenTag, Note, SectionTitle, Seg, Stack, Tag } from '../ui/kit';
 import { Rich } from '../ui/rich';
@@ -145,7 +145,8 @@ export default function Setup() {
         {steps.map((s, i) => {
           const d = !!done[i];
           return (
-            <button key={s.title} type="button" role="checkbox" aria-checked={d}
+            <Fragment key={s.title}>
+            <button type="button" role="checkbox" aria-checked={d}
               onClick={() => { if (!d) buzz(10); setDone({ ...done, [i]: !d }); }}
               {...stylex.props(st.check)}>
               <span aria-hidden="true" {...stylex.props(st.num, d && st.numDone)}>{d ? '✓' : i + 1}</span>
@@ -154,6 +155,8 @@ export default function Setup() {
                 <span {...stylex.props(st.detail)}>{s.expert ? <Changed on={expert}>{s.detail}</Changed> : s.detail}</span>
               </span>
             </button>
+            {i === 2 && <Button to="/setup/pick" variant="secondary" block viewTransition>不知道選哪隻？打開選寶可夢助手</Button>}
+            </Fragment>
           );
         })}
       </Stack>

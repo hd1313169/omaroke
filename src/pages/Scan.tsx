@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router';
+import { PICK_PATH, clearPick, stillInPickFlow } from '../lib/pickHelper';
 import type { Worker } from 'tesseract.js';
 import type { OcrEntry } from '../lib/data';
 import { OCR_INDEX, getPlay, getPokemon } from '../lib/data';
@@ -220,7 +221,7 @@ function PrivacyNote() {
   );
 }
 
-function ResultSheet({ entry, level, onClose }: { entry: OcrEntry; level: number | null; onClose: () => void }) {
+function ResultSheet({ entry, level, onClose, pickMode }: { entry: OcrEntry; level: number | null; onClose: () => void; pickMode?: boolean }) {
   const { expert } = usePrefs();
   // 有讀到卡上的 Lv 就直接開那個等級；讀不到（或同名卡沒有那個等級）就請使用者選，不自己猜
   const [pick, setPick] = useState<string | null>(() => {
@@ -239,6 +240,30 @@ function ResultSheet({ entry, level, onClose }: { entry: OcrEntry; level: number
       </div>
     </section>
   );
+
+  if (pickMode) {
+    // 助手只需要知道是哪個系列，不用選等級
+    const first = entry.kind === 'pokemon' ? getPokemon(entry.cardIds[0]) : undefined;
+    if (!first) {
+      const c = getPlay(entry.cardIds[0]);
+      return sheet(<>
+        {c && <CardHead as="h2" ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} badge={<KindBadge kind={c.type} />} />}
+        <p {...stylex.props(st.pickNote)}>這是玩家卡，請掃描寶可夢卡。</p>
+      </>);
+    }
+    return (
+      <section aria-label="辨識結果" {...stylex.props(st.sheet)}>
+        <div {...stylex.props(st.sheetBody)}>
+          <CardHead as="h2" ja={first.nameJa} zh={first.nameZh} />
+          <p {...stylex.props(st.pickNote)}>要把這張加入選寶可夢助手的手牌嗎？</p>
+        </div>
+        <div {...stylex.props(st.sheetActions)}>
+          <Button to={`${PICK_PATH}?add=${first.seriesId}`} block viewTransition>加入手牌</Button>
+          <Button variant="secondary" onClick={onClose} block>重新掃描</Button>
+        </div>
+      </section>
+    );
+  }
 
   if (entry.kind === 'play') {
     const c = getPlay(entry.cardIds[0]);
@@ -281,6 +306,10 @@ export default function Scan() {
   const visible = useVisible();
   const { cam, torch } = useCamera(video, visible);
   const demo = params.get('demo');
+  // 從選寶可夢助手來的：辨識到寶可夢就加回助手的手牌
+  const pick = params.get('pick') === '1';
+  const manual = pick ? PICK_PATH : '/cards';
+  useEffect(() => () => { if (pick && !stillInPickFlow()) clearPick(); }, [pick]);
   const demoText = params.get('text') ?? 'ギャラドス';
   const [found, setFound] = useState<OcrEntry | null>(null);
   const [foundLevel, setFoundLevel] = useState<number | null>(null);
@@ -306,7 +335,7 @@ export default function Scan() {
   return (
     <div data-surface="scan" {...stylex.props(st.root)}>
       <div {...stylex.props(st.bar)}>
-        <IconButton to="/" label="返回首頁"><IconBack size={22} /></IconButton>
+        <IconButton to={pick ? PICK_PATH : '/'} label={pick ? '返回選寶可夢助手' : '返回首頁'}><IconBack size={22} /></IconButton>
         <h1 {...stylex.props(st.title)}>掃描卡片</h1>
         <Unofficial />
         {torch && (
@@ -321,14 +350,14 @@ export default function Scan() {
         {failed && (
           <div role="status" {...stylex.props(st.toast)}>
             <span>稍微傾斜避開反光</span>
-            <Button variant="ghost" to="/cards">改用手動查卡</Button>
+            <Button variant="ghost" to={manual}>改用手動查卡</Button>
           </div>
         )}
       </div>
 
       {found ? (
-        <ResultSheet key={found.text} entry={found} level={foundLevel}
-          onClose={() => { setFound(null); if (demo) setParams({}, { replace: true }); }} />
+        <ResultSheet key={found.text} entry={found} level={foundLevel} pickMode={pick}
+          onClose={() => { setFound(null); if (demo) setParams(pick ? { pick: '1' } : {}, { replace: true }); }} />
       ) : failed ? (
         <Card as="div" sx={st.tip}>
           {guesses.length > 0 ? (
@@ -341,29 +370,29 @@ export default function Scan() {
                   </Button>
                 ))}
               </div>
-              <Button to="/cards" variant="ghost" block>改用手動查卡</Button>
+              <Button to={manual} variant="ghost" block>改用手動查卡</Button>
             </>
           ) : (
             <>
               <p><b>讀不到卡名。</b>換個角度、補點光，或把卡片靠近一點。</p>
-              <Button to="/cards" block>改用手動查卡</Button>
+              <Button to={manual} block>改用手動查卡</Button>
             </>
           )}
         </Card>
       ) : ocrFailed ? (
         <Card as="div" sx={st.tip}>
           <p><b>辨識功能載入失敗。</b>請確認網路連線後重新整理，或先用手動查卡。</p>
-          <Button to="/cards" block>改用手動查卡</Button>
+          <Button to={manual} block>改用手動查卡</Button>
         </Card>
       ) : noCam ? (
         <Card as="div" sx={st.tip}>
           <p><b>{cam === 'unsupported' ? '這個瀏覽器不支援鏡頭。' : '沒有鏡頭權限。'}</b>{cam === 'unsupported' ? '請改用 Safari 或 Chrome 開啟。' : '請在瀏覽器設定允許使用相機，或先用手動查卡。'}</p>
-          <Button to="/cards" block>改用手動查卡</Button>
+          <Button to={manual} block>改用手動查卡</Button>
         </Card>
       ) : (
         <Card as="div" sx={st.tip}>
           <PrivacyNote />
-          <Button to="/cards" variant="secondary" block>改用手動查卡</Button>
+          <Button to={manual} variant="secondary" block>改用手動查卡</Button>
         </Card>
       )}
 

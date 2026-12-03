@@ -7,6 +7,7 @@ import CardDetail from './pages/CardDetail';
 import PlayCards from './pages/PlayCards';
 import PlayDetail from './pages/PlayDetail';
 import Setup from './pages/Setup';
+import PickHelper from './pages/PickHelper';
 import Turn from './pages/Turn';
 import Rules from './pages/Rules';
 import Strategy from './pages/Strategy';
@@ -29,6 +30,7 @@ const router = createHashRouter([
           { path: 'cards/play', element: <PlayCards /> },
           { path: 'cards/play/:id', element: <PlayDetail /> },
           { path: 'setup', element: <Setup /> },
+          { path: 'setup/pick', element: <PickHelper /> },
           { path: 'turn', element: <Turn /> },
           { path: 'rules', element: <Rules /> },
           { path: 'strategy', element: <Strategy /> },
