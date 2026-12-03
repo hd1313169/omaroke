@@ -14,6 +14,7 @@ function Stroke({ size = 22, children, ...rest }: P & { children: ReactNode }) {
   );
 }
 
+export const IconHome = (p: P) => <Stroke {...p}><path d="M4 11l8-7 8 7" /><path d="M6 10v10h12V10" /><path d="M10 20v-5h4v5" /></Stroke>;
 export const IconScan = (p: P) => <Stroke {...p}><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M7 12h10" /></Stroke>;
 export const IconCards = (p: P) => <Stroke {...p}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6" /></Stroke>;
 export const IconFlow = (p: P) => <Stroke {...p}><path d="M4 12h12M12 6l6 6-6 6" /></Stroke>;

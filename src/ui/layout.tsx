@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { IconCards, IconFlow, IconRules, IconScan } from './icons';
+import { IconHome, IconCards, IconFlow, IconRules, IconScan } from './icons';
 import { restoreListScroll, setLastPath } from '../lib/listMemory';
 
 // 捲動位置自己管（回列表時捲到剛才看的卡），不讓瀏覽器在上一頁時另外還原
@@ -87,7 +87,7 @@ const ly = stylex.create({
   footerLink: { color: 'var(--c-yellow)' },
   nav: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(4, 1fr)',
+    gridTemplateColumns: 'repeat(5, 1fr)',
     backgroundColor: 'var(--nav-bg)',
     color: 'var(--nav-text)',
     height: 'var(--nav-h)',
@@ -148,6 +148,7 @@ export function Footer() {
 }
 
 const NAV = [
+  { to: '/', label: '首頁', icon: <IconHome /> },
   { to: '/scan', label: '掃描', icon: <IconScan /> },
   { to: '/cards', label: '查卡', icon: <IconCards /> },
   { to: '/turn', label: '流程', icon: <IconFlow /> },
@@ -158,7 +159,7 @@ export function BottomNav({ sticky = true }: { sticky?: boolean }) {
   return (
     <nav aria-label="主要導覽" {...stylex.props(ly.nav, sticky && ly.sticky)}>
       {NAV.map((n) => (
-        <NavLink key={n.to} to={n.to} viewTransition
+        <NavLink key={n.to} to={n.to} end={n.to === '/'} viewTransition
           className={({ isActive }) => stylex.props(ly.navLink, isActive && ly.navActive).className ?? ''}>
           {n.icon}{n.label}
         </NavLink>
