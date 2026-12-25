@@ -217,11 +217,13 @@ const NAV: Record<Game, NavDef[]> = {
     { to: '/omaroke/turn', label: '流程', icon: <IconFlow /> },
     { to: '/omaroke/rules', label: '規則', icon: <IconRules /> },
   ],
-  // 設置、規則、計分完成後再加進來
+  // 回首頁點頁首的名稱
   goita: [
-    { to: '/goita', label: '首頁', end: true },
-    { to: '/goita/pieces', label: '棋子' },
+    { to: '/goita/setup', label: '設置' },
     { to: '/goita/turn', label: '流程' },
+    { to: '/goita/score', label: '計分' },
+    { to: '/goita/pieces', label: '棋子' },
+    { to: '/goita/rules', label: '規則' },
   ],
 };
 

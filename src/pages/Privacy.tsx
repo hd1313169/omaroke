@@ -18,6 +18,7 @@ export default function Privacy() {
           <Block title="存在手機上的資料">
             <Bullets items={[
               '你選的規則（基本／玄人）存在瀏覽器的 localStorage，下次打開不用再選。',
+              'ごいた計分器的分數紀錄也存在 localStorage，按「重新開始」就會清掉。',
               '第一次掃描時會下載文字辨識用的日文語言檔，由瀏覽器快取起來，之後開啟比較快。',
               '這些資料都只在你的裝置上，清除瀏覽器網站資料就會刪掉。',
             ]} />

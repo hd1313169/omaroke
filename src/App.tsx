@@ -5,6 +5,9 @@ import Games from './pages/Games';
 import GoitaHome from './goita/Home';
 import GoitaPieces from './goita/Pieces';
 import GoitaTurn from './goita/Turn';
+import GoitaSetup from './goita/Setup';
+import GoitaRules from './goita/Rules';
+import GoitaScore from './goita/Score';
 import Home from './pages/Home';
 import Cards from './pages/Cards';
 import CardDetail from './pages/CardDetail';
@@ -63,7 +66,10 @@ const router = createHashRouter([
             element: <PageLayout game="goita" />,
             children: [
               { index: true, element: <GoitaHome /> },
+              { path: 'setup', element: <GoitaSetup /> },
               { path: 'pieces', element: <GoitaPieces /> },
+              { path: 'rules', element: <GoitaRules /> },
+              { path: 'score', element: <GoitaScore /> },
               { path: 'turn', element: <GoitaTurn /> },
               { path: '*', element: <NotFound /> },
             ],

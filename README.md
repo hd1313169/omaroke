@@ -36,7 +36,7 @@
 ## 隱私說明
 
 - **鏡頭**：只在掃描頁使用，離開就關閉。畫面只在你的手機上辨識卡名（瀏覽器內執行的 [Tesseract.js](https://github.com/naptha/tesseract.js)），**不會上傳、錄影或儲存**。
-- **存在手機上的資料**：只有你選的規則（基本／玄人，存在 localStorage）和辨識用的日文語言檔快取，清除瀏覽器網站資料即可刪除。
+- **存在手機上的資料**：只有你選的規則（基本／玄人）、ごいた計分紀錄（都存在 localStorage）和辨識用的日文語言檔快取，清除瀏覽器網站資料即可刪除。
 - **不蒐集個人資料**：沒有會員、登入、廣告、分析或追蹤工具，也不記錄你查了哪些卡。
 - **第三方服務**：網站放在 GitHub Pages，GitHub 可能記錄基本連線資料（例如 IP 位址），請參考 [GitHub 隱私權聲明](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)；字型由 Google Fonts 提供。
 - 網站上的完整說明：[隱私說明](https://hd1313169.github.io/teamRocket/#/privacy)

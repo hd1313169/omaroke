@@ -47,8 +47,11 @@ export default function GoitaHome() {
       <Sub>和隊友面對面坐，不能討論手上的棋子。先累計到 150 分的隊伍獲勝。</Sub>
       <Stack gap={14} as="section" aria-labelledby="gt1">
         <HexTitle as="h2" id="gt1">怎麼玩</HexTitle>
+        <Item to="/goita/setup" title="遊戲設置" desc="分隊、發棋子" />
         <Item to="/goita/turn" title="回合流程" desc="接招、進攻，一步一步看" />
         <Item to="/goita/pieces" title="棋子一覽" desc="分數、枚數、誰接得住" />
+        <Item to="/goita/score" title="計分器" desc="先到 150 分獲勝" />
+        <Item to="/goita/rules" title="規則說明" desc="計分與特殊棋型" />
       </Stack>
     </>
   );
