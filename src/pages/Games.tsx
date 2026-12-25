@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { Link } from 'react-router';
 import { WoodBoard } from '../goita/ui';
+import { IconChevron } from '../ui/icons';
 
 /* 選遊戲。兩張卡只放官方 Logo（2026-12-25 Ryan 指定），底色各用自己那款的。 */
 
@@ -16,7 +17,14 @@ const st = stylex.create({
     position: 'relative', overflow: 'hidden', borderRadius: 'var(--radius-card)',
     backgroundColor: 'var(--c-yellow)',
   },
-  logoArea: { height: 200, padding: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  // 兩張卡都要看得出可以點（2026-12-25 Ryan）：Logo 下方放一顆按鈕樣式的提示
+  cta: {
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, minHeight: 'var(--btn-h)',
+    marginInline: 16, marginBottom: 16, borderRadius: 'var(--radius-pill)', fontWeight: 'var(--fw-bold)', fontSize: 'var(--fs-h3)',
+  },
+  ctaOmk: { backgroundColor: 'var(--c-black)', color: 'var(--c-white)' },
+  ctaGoita: { backgroundColor: 'var(--btn-primary-bg)', color: 'var(--btn-primary-text)' },
+  logoArea: { height: 188, padding: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' },
   logo: { height: '100%', maxWidth: '100%', display: 'block' },
 });
 
@@ -28,6 +36,7 @@ export default function Games() {
         <Link to="/omaroke" viewTransition {...stylex.props(st.link)}>
           <article {...stylex.props(st.omk)}>
             <h2 {...stylex.props(st.logoArea)}><img src={`${import.meta.env.BASE_URL}img/misc/omaroke-logo.svg`} alt="お前、もしかしてロケット団？" {...stylex.props(st.logo)} /></h2>
+            <span {...stylex.props(st.cta, st.ctaOmk)}>進入指引<IconChevron /></span>
           </article>
         </Link>
 
@@ -35,6 +44,7 @@ export default function Games() {
           <article data-game="goita">
             <WoodBoard>
               <h2 {...stylex.props(st.logoArea)}><img src={`${import.meta.env.BASE_URL}img/misc/goita-logo.png`} alt="ポケモンごいた" {...stylex.props(st.logo)} /></h2>
+              <span {...stylex.props(st.cta, st.ctaGoita)}>進入指引<IconChevron /></span>
             </WoodBoard>
           </article>
         </Link>
