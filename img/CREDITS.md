@@ -24,6 +24,9 @@
 
 **粉絲百科不是授權來源。** Bulbagarden Archives 自己的說明是：圖庫裡的圖大多是有版權的作品，以美國的「合理使用」為由使用；Bulbapedia 的 CC BY-NC-SA 授權只涵蓋站方自己寫的原創內容，不包含寶可夢圖片。52poke 的情況相同。從這些網站下載的圖，權利仍屬上面第 1 節的權利人，沒有轉授權給我們。
 
+`public/img/misc/omaroke-logo.svg`：おまロケ官方標題 Logo，取自 https://www.pokemon.co.jp/ex/omaroke/assets/img/omaroke.svg （2026-12-25 Ryan 指定，未修改）。
+`public/img/misc/goita-logo.png`：ごいた官方 Logo，取自 https://www.pokemon.co.jp/ex/pokemon-goita/assets/img/mv_logo.png （同日指定，只縮到 600px）。
+
 ## 3. 命名規則
 
 | 類別 | 規則 | 例子 |

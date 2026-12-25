@@ -57,6 +57,7 @@ Google 試算表（唯一資料來源，使用者自己維護）
 - `reference/` 只供開發參考，**不可提交到公開 repo、不可部署**（已列入 `.gitignore`）。
 - **圖片部署方式（2026-11-29 Ryan 決定先部署）：** 原圖放在根目錄 `img/pokemon/`、`img/items/`、`img/events/`、`img/misc/`，**原圖不提交**（已列入 `.gitignore`）。部署用的是 `python tools/resize_images.py` 縮出來的 `public/img/`（長邊 ≤240px），這份會提交、會部署；換圖後要重跑這個指令。權利人要求時，刪掉 `public/img/` 重新部署，版面會自動退回無圖。來源與命名規則見 `img/CREDITS.md`。
 - 程式一律透過資料裡的 `image`／`images` 欄位取圖，不要寫死檔名；值為 `null` 時顯示文字或類型色塊。
+- 例外：選遊戲首頁的兩張卡片使用官方標題 Logo（`public/img/misc/omaroke-logo.svg`、`goita-logo.png`，2026-12-25 Ryan 決定）。
 - 非商業：不放廣告、不收費。
 - 每頁頁尾放免責聲明：非官方粉絲製作、版權屬株式會社ポケモン、附聯絡方式、接到通知立即下架。
 - 規則用自己的話整理，不逐字翻譯說明書。
