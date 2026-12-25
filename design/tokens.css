@@ -64,6 +64,11 @@
   --btn-primary-text: var(--c-black);
   --btn-primary-border: var(--c-gray-700);
 
+  --btn-secondary-bg: var(--bg-card);
+  --footer-bg: var(--c-black);
+  --footer-text: var(--c-white);
+  --footer-link: var(--c-yellow);
+
   /* 互動狀態 */
   --state-hover: rgba(255, 255, 255, 0.08);    /* 疊在原底色上 */
   --state-pressed: rgba(255, 255, 255, 0.16);
@@ -241,39 +246,51 @@
 }
 
 /* ───────── 6. ポケモンごいた（2026-12-25） ─────────
- * 參考 ごいた 官網的木色、黑色六角標題條與紅色分數圓；同樣只有深色：
- * 深木棕當底，米色只用在棋子盤與重點。所有值直接寫死，放在選遊戲首頁的卡片裡也能用。 */
+ * 參考 ごいた 官網的木色、黑色六角標題條與紅色分數圓。
+ * 2026-12-25 Ryan：背景主色要淺（不用深木頭色），外框線和圖示不要多。
+ * 所以這一區是淺色：米色底、近白卡片，靠底色深淺分區，不畫框線。放在選遊戲首頁的卡片裡也能用。 */
 [data-game="goita"] {
-  --gt-wood: #e6b970;          /* 官網底色；深色主題裡當重點色 */
-  --gt-wood-deep: #d4ab6c;     /* 官網盤面的三角形 */
-  --gt-wood-glyph: #e9c380;    /* 木色上的淡漢字 */
-  --gt-cream: #f1deb7;
+  color-scheme: light;
+  --gt-wood: #e6b970;          /* 官網底色；盤面與重點 */
+  --gt-wood-deep: #ddb06a;     /* 盤面的三角形 */
+  --gt-wood-glyph: #ecc685;    /* 木色上的淡漢字 */
   --gt-red: #c92f19;           /* 白字 5.4:1 */
   --gt-red-dark: #a8230f;
-  --gt-ink: #140c04;
+  --gt-ink: #2a1c0c;
 
-  --bg-page: #1f1409;
-  --bg-card: #2e1f0f;
-  --bg-subtle: #3a2814;
-  --bg-inverse: var(--gt-wood);
-  --text-main: #fff8ea;
-  --text-sub: #dcc7a2;
-  --text-inverse: var(--gt-ink);
-  --text-accent: #ff8f78;
-  --border-strong: #6f5128;
-  --border-subtle: #4a3418;
+  --bg-page: #fbf5e8;
+  --bg-card: #fffdf8;
+  --bg-subtle: #f3e8d1;
+  --bg-inverse: var(--gt-ink);
+  --text-main: var(--gt-ink);
+  --text-sub: #6b5636;         /* 米色底 6:1 */
+  --text-inverse: #fffdf8;
+  --text-accent: var(--gt-red-dark);
+  --border-w: 0px;
+  --border-w-thick: 0px;
+  --border-strong: transparent;
+  --border-subtle: #eadcc0;    /* 只用在卡片內的分隔線 */
   --accent: var(--gt-red);
   --btn-primary-bg: var(--gt-red);
   --btn-primary-text: #ffffff;
-  --btn-primary-border: #fff8ea;
-  --nav-bg: #120b04;
-  --nav-active: var(--gt-wood);
+  --btn-primary-border: transparent;
+  --btn-secondary-bg: var(--bg-subtle);
+  --disabled-bg: #eee8dc;
+  --disabled-text: #a89c86;
+  --state-hover: rgba(60, 34, 6, 0.05);
+  --nav-bg: var(--bg-card);
+  --nav-text: var(--text-sub);
+  --nav-active: var(--gt-red);
+  --footer-bg: transparent;
+  --footer-text: var(--text-sub);
+  --footer-link: var(--gt-red-dark);
   --unofficial-bg: var(--gt-red);
-  --wipe-color: var(--gt-wood);
-  --changed-color: color-mix(in srgb, var(--gt-wood) 28%, transparent);
-  --focus-ring: 0 0 0 2px var(--gt-ink), 0 0 0 5px var(--gt-wood);
-  --shadow-hard: 0 4px 0 #0d0702;
-  --shadow-hard-sm: 0 2px 0 #0d0702;
+  --wipe-color: var(--gt-red);
+  --changed-color: color-mix(in srgb, var(--gt-wood) 40%, transparent);
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 5px var(--gt-ink);
+  --shadow-hard: 0 2px 10px rgba(90, 58, 18, 0.10);
+  --shadow-hard-sm: 0 1px 4px rgba(90, 58, 18, 0.12);
+  color: var(--text-main);
 
   /* 棋子上緣的顏色，依分數（對照實體棋子） */
   --koma-50: #54307f;  --on-koma-50: #ffffff;

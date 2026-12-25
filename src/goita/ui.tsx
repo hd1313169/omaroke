@@ -16,12 +16,10 @@ const kfPlace = stylex.keyframes({
 
 const HEX = 'polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%)';
 const h = stylex.create({
-  // 外層是木色邊，內層是黑底：clip-path 會切掉 border，所以用兩層疊出外框
-  outer: { clipPath: HEX, backgroundColor: 'var(--gt-wood)', padding: 2, display: 'block' },
-  inner: {
+  base: {
     clipPath: HEX,
     display: 'block',
-    backgroundColor: '#000',
+    backgroundColor: 'var(--gt-ink)',
     color: '#fff',
     fontFamily: 'var(--font-heading)',
     fontWeight: 'var(--fw-heading)',
@@ -30,10 +28,10 @@ const h = stylex.create({
     paddingInline: 24,
   },
   h1: { fontSize: 'var(--fs-h1)', paddingBlock: 12 },
-  h2: { fontSize: 'var(--fs-h3)', paddingBlock: 8 },
+  h2: { justifySelf: 'center', fontSize: 'var(--fs-h3)', paddingBlock: 6, paddingInline: 32 },
 });
 export function HexTitle({ children, as: Tag = 'h1', id }: { children: ReactNode; as?: 'h1' | 'h2'; id?: string }) {
-  return <Tag id={id} {...stylex.props(h.outer)}><span {...stylex.props(h.inner, h[Tag])}>{children}</span></Tag>;
+  return <Tag id={id} {...stylex.props(h.base, h[Tag])}>{children}</Tag>;
 }
 
 /* ───────── 棋子 ───────── */
@@ -41,7 +39,7 @@ export function HexTitle({ children, as: Tag = 'h1', id }: { children: ReactNode
 const PENTA = 'polygon(50% 0, 94% 11%, 100% 100%, 0 100%, 6% 11%)';
 const k = stylex.create({
   // 尺寸都用 em 換算，外層給一個寬度就會等比例縮放
-  box: { position: 'relative', display: 'block', flex: 'none', width: '1em', height: '1.645em', filter: 'drop-shadow(0 0.03em 0.03em rgba(0,0,0,.45))' },
+  box: { position: 'relative', display: 'block', flex: 'none', width: '1em', height: '1.645em', filter: 'drop-shadow(0 0.04em 0.05em rgba(60,34,6,.28))' },
   size: (w: number | string) => ({ fontSize: w }),
   img: { width: '100%', height: '100%', objectFit: 'contain', display: 'block' },
   edge: { position: 'absolute', inset: 0, clipPath: PENTA, backgroundColor: '#0b0b0b' },
@@ -115,7 +113,7 @@ const w = stylex.create({
     whiteSpace: 'nowrap',
     userSelect: 'none',
   },
-  page: { position: 'fixed', fontSize: 72, color: 'var(--gt-wood)', opacity: 0.045 },
+  page: { position: 'fixed', fontSize: 72, color: 'var(--gt-wood)', opacity: 0.07 },
   wood: { fontSize: 52, color: 'var(--gt-wood-glyph)', opacity: 0.75 },
   row: { display: 'block' },
 });
@@ -131,9 +129,6 @@ const bd = stylex.create({
     overflow: 'hidden',
     isolation: 'isolate',
     borderRadius: 'var(--radius-card)',
-    borderWidth: 'var(--border-w-thick)',
-    borderStyle: 'solid',
-    borderColor: '#000',
     backgroundColor: 'var(--gt-wood)',
     // 官網盤面的上下兩個三角形
     backgroundImage: 'conic-gradient(from -53deg at 50% 50%, var(--gt-wood-deep) 0 106deg, transparent 0 180deg, var(--gt-wood-deep) 0 286deg, transparent 0)',

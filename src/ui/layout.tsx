@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { IconSetup, IconCards, IconFlow, IconHome, IconKoma, IconRules, IconScan, IconSwap } from './icons';
+import { IconSetup, IconCards, IconFlow, IconRules, IconScan } from './icons';
 import { KanjiPattern } from '../goita/ui';
 import { restoreListScroll, setLastPath } from '../lib/listMemory';
 
@@ -107,8 +107,8 @@ const ly = stylex.create({
     animationTimingFunction: 'steps(2)',
   },
   footer: {
-    backgroundColor: 'var(--c-black)',
-    color: 'var(--c-white)',
+    backgroundColor: 'var(--footer-bg)',
+    color: 'var(--footer-text)',
     borderRadius: 'var(--radius-card)',
     borderWidth: 'var(--border-w)',
     borderStyle: 'solid',
@@ -118,7 +118,7 @@ const ly = stylex.create({
     display: 'grid',
     gap: 4,
   },
-  footerLink: { color: 'var(--c-yellow)' },
+  footerLink: { color: 'var(--footer-link)' },
   nav: {
     display: 'grid',
     backgroundColor: 'var(--nav-bg)',
@@ -147,6 +147,7 @@ const ly = stylex.create({
     minHeight: 'var(--tap-min)',
     borderRadius: 10,
   },
+  navText: { fontSize: 'var(--fs-body)' },
   navActive: { color: 'var(--nav-active)' },
   // 掃描是主要功能：放中間、黃色圓鈕凸出導覽列
   navPrimary: {
@@ -177,7 +178,7 @@ export function Header() {
         {game === 'omaroke' && <span>中文指引</span>}
         <Unofficial glitch={glitch && game === 'omaroke'} />
       </Link>
-      <Link to="/" viewTransition aria-label="換一款遊戲" {...stylex.props(ly.swap)}><IconSwap size={18} />換遊戲</Link>
+      <Link to="/" viewTransition aria-label="換一款遊戲" {...stylex.props(ly.swap)}>換遊戲</Link>
       <RouteWipe />
     </header>
   );
@@ -207,7 +208,7 @@ export function Footer({ game }: { game: Game | null }) {
   );
 }
 
-interface NavDef { to: string; label: string; icon: ReactNode; primary?: boolean; end?: boolean }
+interface NavDef { to: string; label: string; icon?: ReactNode; primary?: boolean; end?: boolean }
 const NAV: Record<Game, NavDef[]> = {
   omaroke: [
     { to: '/omaroke/setup', label: '設置', icon: <IconSetup /> },
@@ -218,9 +219,9 @@ const NAV: Record<Game, NavDef[]> = {
   ],
   // 設置、規則、計分完成後再加進來
   goita: [
-    { to: '/goita', label: '首頁', icon: <IconHome />, end: true },
-    { to: '/goita/pieces', label: '棋子', icon: <IconKoma /> },
-    { to: '/goita/turn', label: '流程', icon: <IconFlow /> },
+    { to: '/goita', label: '首頁', end: true },
+    { to: '/goita/pieces', label: '棋子' },
+    { to: '/goita/turn', label: '流程' },
   ],
 };
 
@@ -230,7 +231,7 @@ export function BottomNav({ sticky = true }: { sticky?: boolean }) {
     <nav aria-label="主要導覽" {...stylex.props(ly.nav, ly.cols(items.length), sticky && ly.sticky)}>
       {items.map((n) => (
         <NavLink key={n.to} to={n.to} end={n.end} viewTransition
-          className={({ isActive }) => stylex.props(ly.navLink, isActive && ly.navActive).className ?? ''}>
+          className={({ isActive }) => stylex.props(ly.navLink, !n.icon && ly.navText, isActive && ly.navActive).className ?? ''}>
           {n.primary ? <span aria-hidden="true" {...stylex.props(ly.navPrimary)}>{n.icon}</span> : n.icon}{n.label}
         </NavLink>
       ))}

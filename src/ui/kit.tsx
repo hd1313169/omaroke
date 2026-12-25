@@ -161,7 +161,7 @@ const b = stylex.create({
     borderColor: 'var(--btn-primary-border)',
     boxShadow: { default: 'var(--shadow-hard-sm)', ':active': 'none' },
   },
-  secondary: { backgroundColor: 'var(--bg-card)', color: 'var(--text-main)' },
+  secondary: { backgroundColor: 'var(--btn-secondary-bg)', color: 'var(--text-main)' },
   ghost: {
     backgroundColor: 'transparent',
     borderColor: 'transparent',

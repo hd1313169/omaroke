@@ -49,7 +49,7 @@ const kfIn = stylex.keyframes({ from: { opacity: 0, transform: 'translateY(8px)'
 
 const st = stylex.create({
   board: { padding: 14, display: 'grid', gap: 10 },
-  who: { justifySelf: 'start', backgroundColor: '#fff', color: 'var(--gt-red)', borderWidth: 2, borderStyle: 'solid', borderColor: 'var(--gt-red)', borderRadius: 6, fontWeight: 'var(--fw-bold)', fontSize: 'var(--fs-small)', lineHeight: 1.4, paddingInline: 8, paddingBlock: 2 },
+  who: { justifySelf: 'start', backgroundColor: 'var(--bg-card)', color: 'var(--gt-red-dark)', borderRadius: 6, fontWeight: 'var(--fw-bold)', fontSize: 'var(--fs-small)', lineHeight: 1.4, paddingInline: 8, paddingBlock: 2 },
   row: { display: 'grid', gridTemplateColumns: '2.5rem repeat(4, 1fr)', alignItems: 'center', gap: 6, justifyItems: 'center' },
   rowLabel: { fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: '0.9375rem', justifySelf: 'start', lineHeight: 1.2 },
   slot: { position: 'relative', width: 54, height: 89, display: 'grid', placeItems: 'center' },
@@ -59,7 +59,7 @@ const st = stylex.create({
   banner: {
     position: 'absolute', insetInline: -14, top: '50%', marginTop: -28, height: 56, zIndex: 2,
     display: 'grid', placeItems: 'center', backgroundColor: '#fff', color: 'var(--gt-red)',
-    borderBlockWidth: 4, borderBlockStyle: 'solid', borderBlockColor: 'var(--gt-red)', borderInlineWidth: 0,
+    boxShadow: 'var(--shadow-toast)',
     fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-h1)',
     animationName: kfPass, animationDuration: 'var(--dur-place)', animationTimingFunction: 'var(--ease-out)',
   },
@@ -68,11 +68,11 @@ const st = stylex.create({
     justifySelf: 'center', backgroundColor: 'var(--gt-red)', color: '#fff', fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', borderRadius: 'var(--radius-pill)', paddingInline: 20, paddingBlock: 6,
     animationName: kfIn, animationDuration: 'var(--dur-place)', animationDelay: 'calc(2.4 * var(--place-gap))', animationFillMode: 'backwards', animationTimingFunction: 'var(--ease-out)',
   },
-  panel: { display: 'grid', gap: 12, backgroundColor: 'var(--bg-card)', borderWidth: 'var(--border-w)', borderStyle: 'solid', borderColor: 'var(--border-strong)', borderRadius: 'var(--radius-card)', padding: 16 },
+  panel: { display: 'grid', gap: 12, backgroundColor: 'var(--bg-card)', boxShadow: 'var(--shadow-hard)', borderRadius: 'var(--radius-card)', padding: 16 },
   text: { display: 'grid', gap: 10, minHeight: '13.5rem', alignContent: 'start', animationName: kfIn, animationDuration: 'var(--dur-page-in)', animationTimingFunction: 'var(--ease-out)' },
   prog: { display: 'flex', gap: 4 },
-  bar: { height: 6, flex: 1, borderRadius: 3, backgroundColor: 'var(--border-strong)', transitionProperty: 'background-color', transitionDuration: 'var(--dur-switch)' },
-  barOn: { backgroundColor: 'var(--gt-wood)' },
+  bar: { height: 6, flex: 1, borderRadius: 3, backgroundColor: 'var(--bg-subtle)', transitionProperty: 'background-color', transitionDuration: 'var(--dur-switch)' },
+  barOn: { backgroundColor: 'var(--gt-red)' },
   name: { fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-tight)' },
   actions: { display: 'flex', gap: 8 },
   act: { flex: 1, paddingInline: 12 },
@@ -86,7 +86,7 @@ function Row({ label, slots }: { label: string; slots: Slot[] }) {
         const s = slots[i];
         return (
           <span key={i} {...stylex.props(st.slot)}>
-            <svg viewBox="0 0 54 89" aria-hidden="true" {...stylex.props(st.empty)}><path d="M27 1.5 50 10.5 53 87.5H1L4 10.5z" fill="rgba(255,248,234,.22)" stroke="#fff8ea" strokeWidth="1.5" /></svg>
+            <svg viewBox="0 0 54 89" aria-hidden="true" {...stylex.props(st.empty)}><path d="M27 1.5 50 10.5 53 87.5H1L4 10.5z" fill="rgba(255,253,248,.45)" /></svg>
             <span aria-hidden="true" {...stylex.props(st.num)}>{i + 1}</span>
             {s && <span {...stylex.props(st.over)}><Koma p={s.id && piece(s.id)} down={s.down} size={54} place={s.order} label={`${label}第 ${i + 1} 格：${s.down ? '蓋著的棋子' : piece(s.id!).nameZh}`} /></span>}
           </span>

@@ -28,12 +28,12 @@ const st = stylex.create({
   back: { backgroundColor: 'var(--c-red)', color: '#fff', fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: '3rem' },
   komas: { display: 'flex', alignItems: 'flex-end' },
   body: { backgroundColor: '#000', color: '#fff', padding: 16, display: 'flex', alignItems: 'center', gap: 12 },
-  woodBody: { backgroundColor: '#140c04' },
+  woodBody: { backgroundColor: 'var(--bg-card)', color: 'var(--text-main)' },
   txt: { display: 'grid', gap: 2, flex: 1, minWidth: 0 },
   ja: { fontFamily: 'var(--font-ja)', fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-h1)', lineHeight: 1.3 },
   desc: { fontWeight: 'var(--fw-bold)' },
   meta: { color: 'var(--c-gray-300)', fontSize: 'var(--fs-small)' },
-  metaWood: { color: 'var(--gt-wood)' },
+  metaWood: { color: 'var(--text-sub)' },
   metaOmk: { color: 'var(--c-yellow)' },
 });
 

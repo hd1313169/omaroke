@@ -3,6 +3,10 @@
 來源：官方中文規則介紹影片 <https://www.youtube.com/watch?v=CMhx0VhC2JY>、官網 <https://www.pokemon.co.jp/ex/pokemon-goita/ja/>。2026-12-25 整理。
 官方繁中規則書 PDF（尚未核對）：台灣 <https://tw.portal-pokemon.com/files/6e737c8eb86da36149066007f11b8d58.pdf>。官網在 2027-01-05 前暫停服務。
 
+## 視覺
+
+淺色底（米色、近白卡片），不畫外框線、少用圖示；深色只用在標題條。token 在 `design/tokens.css` 第 6 節。おまロケ維持只有深色。
+
 ## 用詞（照官方中文影片）
 
 莊家、接招、進攻、「不打」或「PASS」、結束（出完手上的棋子）、特殊棋型。
