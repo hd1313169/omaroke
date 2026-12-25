@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { Acc, Block, Button, Note } from '../ui/kit';
 import { piece, type PieceId } from './data';
-import { HexTitle, Koma, List, WoodBoard } from './ui';
+import { HexTitle, Koma, List, Penta, WoodBoard } from './ui';
 
 /* 一局的流程。棋盤示範沿用同一位訓練家的 8 枚棋子，一步一步放上去。 */
 
@@ -73,7 +73,8 @@ const st = stylex.create({
   prog: { display: 'flex', gap: 4 },
   bar: { height: 6, flex: 1, borderRadius: 3, backgroundColor: 'var(--bg-subtle)', transitionProperty: 'background-color', transitionDuration: 'var(--dur-switch)' },
   barOn: { backgroundColor: 'var(--gt-red)' },
-  name: { fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-tight)' },
+  stepNum: { width: 34, height: 40, flex: 'none', fontSize: '1rem' },
+  name: { display: 'flex', alignItems: 'center', gap: 10, fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-h1)', lineHeight: 'var(--lh-tight)' },
   actions: { display: 'flex', gap: 8 },
   act: { flex: 1, paddingInline: 12 },
 });
@@ -118,7 +119,7 @@ export default function GoitaTurn() {
         <div aria-hidden="true" {...stylex.props(st.prog)}>{STEPS.map((x, i) => <i key={x.name} {...stylex.props(st.bar, i <= n && st.barOn)} />)}</div>
         <div key={n} {...stylex.props(st.text)}>
           <Note>第 {n + 1}／{STEPS.length} 步</Note>
-          <h2 {...stylex.props(st.name)}>{s.name}</h2>
+          <h2 {...stylex.props(st.name)}><Penta n={n + 1} sx={st.stepNum} />{s.name}</h2>
           <List items={s.body} />
         </div>
         <div {...stylex.props(st.actions)}>

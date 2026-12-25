@@ -31,7 +31,8 @@ const st = stylex.create({
   track: { width: '100%', height: 8, borderRadius: 4, backgroundColor: 'var(--bg-subtle)', overflow: 'hidden' },
   fill: (w: string) => ({ display: 'block', height: '100%', width: w, backgroundColor: 'var(--gt-red)', transitionProperty: 'width', transitionDuration: 'var(--dur-slow)', transitionTimingFunction: 'var(--ease-out)' }),
   win: { textAlign: 'center', backgroundColor: 'var(--gt-red)', color: '#fff', borderRadius: 'var(--radius-card)', padding: 16, fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-h2)', animationName: kfPop, animationDuration: 'var(--dur-place)' },
-  panel: { display: 'grid', gap: 14, backgroundColor: 'var(--bg-card)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-hard)', padding: 14 },
+  group: { display: 'grid', gap: 8 },
+  panel: { display: 'grid', gap: 28, backgroundColor: 'var(--bg-card)', borderRadius: 'var(--radius-card)', boxShadow: 'var(--shadow-hard)', padding: 14 },
   label: { fontWeight: 'var(--fw-bold)' },
   komas: { display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', padding: 8, gap: 2 },
   koma: {
@@ -71,25 +72,31 @@ export default function GoitaScore() {
       {winner >= 0 && <div role="status" {...stylex.props(st.win)}>{TEAMS[winner]}獲勝！</div>}
 
       <div {...stylex.props(st.panel)}>
-        <span {...stylex.props(st.label)}>誰最先出完？</span>
-        <Seg label="得分的隊伍" value={team} onChange={setTeam} options={TEAMS.map((label, i) => ({ value: i as Team, label }))} />
-        <span {...stylex.props(st.label)}>有沒有 2 倍？</span>
-        <Seg label="倍數" value={times} onChange={setTimes} options={[{ value: 1, label: '一般' }, { value: 2, label: '2 倍' }]} />
-        <span {...stylex.props(st.label)}>點最後 1 枚進攻棋子，直接加分</span>
-        <WoodBoard pattern={false} sx={st.komas}>
-          {LAST.map((id, i) => {
-            const p = piece(id);
-            return (
-              <button key={id} type="button" disabled={winner >= 0} aria-label={`${LAST_LABEL[i]}，加 ${p.points * times} 分給${TEAMS[team]}`}
-                onClick={() => add(p.points * times, `${LAST_LABEL[i]}${times === 2 ? ' ×2' : ''}`)} {...stylex.props(st.koma)}>
-                <Koma p={p} size={48} />+{p.points * times}
-              </button>
-            );
-          })}
-        </WoodBoard>
-        <div {...stylex.props(st.actions)}>
-          <Button variant="secondary" sx={st.act} disabled={winner >= 0} onClick={() => add(100, '波波 8 枚')}>波波 8 枚 +100</Button>
-          <Button variant="secondary" sx={st.act} disabled={winner >= 0} onClick={() => add(GOAL, '同隊各 5 枚波波')}>兩人各 5 枚 獲勝</Button>
+        <div {...stylex.props(st.group)}>
+          <span {...stylex.props(st.label)}>誰最先出完？</span>
+          <Seg label="得分的隊伍" value={team} onChange={setTeam} options={TEAMS.map((label, i) => ({ value: i as Team, label }))} />
+        </div>
+        <div {...stylex.props(st.group)}>
+          <span {...stylex.props(st.label)}>有沒有 2 倍？</span>
+          <Seg label="倍數" value={times} onChange={setTimes} options={[{ value: 1, label: '一般' }, { value: 2, label: '2 倍' }]} />
+        </div>
+        <div {...stylex.props(st.group)}>
+          <span {...stylex.props(st.label)}>點最後 1 枚進攻棋子，直接加分</span>
+          <WoodBoard pattern={false} sx={st.komas}>
+            {LAST.map((id, i) => {
+              const p = piece(id);
+              return (
+                <button key={id} type="button" disabled={winner >= 0} aria-label={`${LAST_LABEL[i]}，加 ${p.points * times} 分給${TEAMS[team]}`}
+                  onClick={() => add(p.points * times, `${LAST_LABEL[i]}${times === 2 ? ' ×2' : ''}`)} {...stylex.props(st.koma)}>
+                  <Koma p={p} size={48} />+{p.points * times}
+                </button>
+              );
+            })}
+          </WoodBoard>
+          <div {...stylex.props(st.actions)}>
+            <Button variant="secondary" sx={st.act} disabled={winner >= 0} onClick={() => add(100, '波波 8 枚')}>波波 8 枚 +100</Button>
+            <Button variant="secondary" sx={st.act} disabled={winner >= 0} onClick={() => add(GOAL, '同隊各 5 枚波波')}>兩人各 5 枚 獲勝</Button>
+          </div>
         </div>
       </div>
 

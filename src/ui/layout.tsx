@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { IconSetup, IconCards, IconFlow, IconRules, IconScan } from './icons';
+import { IconSetup, IconCards, IconFlow, IconRules, IconScan, IconHome } from './icons';
 import { KanjiPattern } from '../goita/ui';
 import { restoreListScroll, setLastPath } from '../lib/listMemory';
 
@@ -85,6 +85,7 @@ const ly = stylex.create({
     lineHeight: 1.5,
     whiteSpace: 'nowrap',
   },
+  home: { minWidth: 'var(--tap-min)', justifyContent: 'center', color: 'var(--text-main)' },
   swap: {
     display: 'inline-flex',
     alignItems: 'center',
@@ -168,7 +169,9 @@ export function Header() {
         {game === 'omaroke' && <span>中文指引</span>}
         <Unofficial glitch={glitch && game === 'omaroke'} />
       </Link>
-      <Link to="/" viewTransition aria-label="換一款遊戲" {...stylex.props(ly.swap)}>換遊戲</Link>
+      {game === 'goita'
+        ? <Link to="/" viewTransition aria-label="回到首頁" {...stylex.props(ly.swap, ly.home)}><IconHome /></Link>
+        : <Link to="/" viewTransition aria-label="換一款遊戲" {...stylex.props(ly.swap)}>換遊戲</Link>}
       <RouteWipe />
     </header>
   );

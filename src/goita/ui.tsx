@@ -166,8 +166,32 @@ export function PointDot({ n }: { n: number }) {
   return <span {...stylex.props(sc.dot)}>{n}<small {...stylex.props(sc.unit)}>分</small></span>;
 }
 
-/* 條列。不用共用的 Bullets：它會替「波波」等名稱加上おまロケ的小圖示。 */
-const ls = stylex.create({ ul: { margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: 4 } });
-export function List({ items }: { items: string[] }) {
-  return <ul {...stylex.props(ls.ul)}>{items.map((t) => <li key={t}>{t}</li>)}</ul>;
+/* 條列：項目符號用棋子的五角形。有先後順序的步驟傳 numbered，五角形裡放編號。
+ * 不用共用的 Bullets：它會替「波波」等名稱加上おまロケ的小圖示。 */
+const ls = stylex.create({
+  list: { margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 8 },
+  li: { display: 'grid', gridTemplateColumns: '1.5rem minmax(0, 1fr)', columnGap: 6, alignItems: 'start' },
+  mark: { justifySelf: 'center', width: '0.625rem', height: '0.75rem', marginTop: '0.45em' },
+  num: { width: '1.375rem', height: '1.625rem', marginTop: 0, fontSize: '0.8125rem' },
+});
+export function List({ items, numbered }: { items: string[]; numbered?: boolean }) {
+  const Tag = numbered ? 'ol' : 'ul';
+  return (
+    <Tag {...stylex.props(ls.list)}>
+      {items.map((t, i) => (
+        <li key={t} {...stylex.props(ls.li)}>
+          <Penta n={numbered ? i + 1 : undefined} sx={[ls.mark, numbered && ls.num]} />
+          <span>{t}</span>
+        </li>
+      ))}
+    </Tag>
+  );
+}
+
+const pm = stylex.create({
+  base: { display: 'grid', placeItems: 'center', paddingTop: '0.1em', clipPath: PENTA, backgroundColor: 'var(--gt-ink)', color: 'var(--text-inverse)', fontFamily: 'var(--font-display)', lineHeight: 1 },
+});
+/** 棋子形狀的記號（裝飾用；順序由清單本身提供給螢幕報讀） */
+export function Penta({ n, sx }: { n?: ReactNode; sx?: StyleXStyles | StyleXStyles[] }) {
+  return <span aria-hidden="true" {...stylex.props(pm.base, sx)}>{n}</span>;
 }

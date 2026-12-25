@@ -203,7 +203,7 @@ const s = stylex.create({
     display: 'flex',
     borderRadius: 'var(--radius-pill)',
     overflow: 'hidden',
-    backgroundColor: 'var(--bg-control)',
+    backgroundColor: 'var(--seg-bg, var(--bg-control))',
     position: 'relative',
     isolation: 'isolate',
   },

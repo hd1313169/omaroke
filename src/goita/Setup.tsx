@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { useState, type ReactNode } from 'react';
 import { Button, Note } from '../ui/kit';
 import { piece } from './data';
-import { HexTitle, Koma, List, WoodBoard } from './ui';
+import { HexTitle, Koma, List, Penta, WoodBoard } from './ui';
 
 const kfStamp = stylex.keyframes({ from: { transform: 'scale(var(--stamp-scale-from))', opacity: 0 }, to: { transform: 'none', opacity: 1 } });
 
@@ -13,7 +13,7 @@ const st = stylex.create({
     textAlign: 'left', display: 'flex', alignItems: 'center', gap: 12, padding: 16, minHeight: 64, cursor: 'pointer',
     backgroundImage: { default: null, ':hover': 'linear-gradient(var(--state-hover), var(--state-hover))' },
   },
-  num: { width: 36, height: 36, flex: 'none', borderRadius: '50%', display: 'grid', placeItems: 'center', backgroundColor: 'var(--bg-subtle)', fontFamily: 'var(--font-display)' },
+  num: { width: 34, height: 40, flex: 'none', fontSize: '1rem' },
   numDone: { backgroundColor: 'var(--gt-red)', color: '#fff', animationName: kfStamp, animationDuration: 'var(--dur-stamp)', animationTimingFunction: 'var(--ease-bounce)' },
   title: { fontSize: 'var(--fs-h3)', fontWeight: 'var(--fw-heading)', lineHeight: 1.4 },
   done: { color: 'var(--text-sub)' },
@@ -52,7 +52,7 @@ export default function GoitaSetup() {
       {STEPS.map((s, i) => (
         <section key={s.title} {...stylex.props(st.step)}>
           <button type="button" role="checkbox" aria-checked={!!done[i]} onClick={() => setDone({ ...done, [i]: !done[i] })} {...stylex.props(st.head)}>
-            <span aria-hidden="true" {...stylex.props(st.num, done[i] && st.numDone)}>{done[i] ? '✓' : i + 1}</span>
+            <Penta key={done[i] ? 'done' : 'todo'} n={done[i] ? '✓' : i + 1} sx={[st.num, done[i] && st.numDone]} />
             <b {...stylex.props(st.title, done[i] && st.done)}>{s.title}</b>
           </button>
           <div {...stylex.props(st.body)}>{s.art}<List items={s.items} /></div>

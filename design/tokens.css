@@ -263,26 +263,27 @@
   --gt-red-dark: #a8230f;
   --gt-ink: #2a1c0c;
 
-  --bg-page: #fbf5e8;
-  --bg-card: #fffdf8;
-  --bg-subtle: #f3e8d1;
+  --bg-page: #e8d5ae;
+  --bg-card: #f5ead0;
+  --bg-subtle: #e4cfa2;
+  --seg-bg: var(--bg-subtle);    /* 切換鈕的底要和卡片分得開 */
   --bg-control: var(--bg-card);
   --link-decoration: underline;
   --bg-inverse: var(--gt-ink);
   --text-main: var(--gt-ink);
-  --text-sub: #6b5636;         /* 米色底 6:1 */
-  --text-inverse: #fffdf8;
+  --text-sub: #5a4423;         /* 頁面底色上 6:1 以上 */
+  --text-inverse: #f8efda;
   --text-accent: var(--gt-red-dark);
   --border-w: 0px;
   --border-w-thick: 0px;
   --border-strong: transparent;
-  --border-subtle: #eadcc0;    /* 只用在卡片內的分隔線 */
+  --border-subtle: #dcc48f;    /* 只用在卡片內的分隔線 */
   --accent: var(--gt-red);
   --btn-primary-bg: var(--gt-red);
   --btn-primary-text: #ffffff;
   --btn-secondary-bg: var(--bg-subtle);
-  --disabled-bg: #eee8dc;
-  --disabled-text: #a89c86;
+  --disabled-bg: #e6d8b8;
+  --disabled-text: #94825f;
   --state-hover: rgba(60, 34, 6, 0.05);
   --nav-bg: var(--bg-card);
   --nav-text: var(--text-sub);
