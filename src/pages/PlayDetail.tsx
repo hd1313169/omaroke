@@ -18,9 +18,6 @@ const st = stylex.create({
   back: { alignSelf: 'flex-start' },
   pcard: {
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     overflow: 'hidden',
   },

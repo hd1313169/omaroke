@@ -20,8 +20,8 @@ const st = stylex.create({
     paddingBlock: 8,
   },
   diff: { display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 'var(--fs-small)', fontWeight: 'var(--fw-bold)', justifySelf: 'start' },
-  sq: { width: 10, height: 10, borderWidth: 'var(--border-w)', borderStyle: 'solid', borderColor: 'var(--border-strong)', borderRadius: 2, display: 'inline-block' },
-  sqOn: { backgroundColor: 'var(--bg-inverse)', borderColor: 'var(--bg-inverse)' },
+  sq: { width: 10, height: 10, backgroundColor: 'var(--border-strong)', borderRadius: 2, display: 'inline-block' },
+  sqOn: { backgroundColor: 'var(--bg-inverse)' },
   body: { display: 'grid', gap: 12 },
   pick: {
     display: 'grid',
@@ -32,7 +32,7 @@ const st = stylex.create({
     borderTopColor: 'var(--border-subtle)',
   },
   pickFirst: { borderTopWidth: 0, paddingTop: 0 },
-  pickLink: { fontWeight: 'var(--fw-bold)', textDecoration: 'none', minHeight: 'var(--tap-min)', display: 'inline-flex', alignItems: 'center', textDecorationLine: { default: 'none', ':hover': 'underline' } },
+  pickLink: { fontWeight: 'var(--fw-bold)', textDecoration: 'none', minHeight: 'var(--tap-min)', display: 'inline-flex', alignItems: 'center' },
   pickJa: { fontFamily: 'var(--font-ja)', fontWeight: 'var(--fw-bold)', color: 'var(--text-sub)', marginLeft: 6, fontSize: 'var(--fs-small)' },
   reason: { fontSize: '0.9375rem' },
   scroll: { overflowX: 'auto', marginInline: -4 },
@@ -49,10 +49,8 @@ const st = stylex.create({
     cursor: 'pointer',
     minHeight: 'var(--tap-min)',
     paddingInline: 4,
-    textDecoration: 'underline',
-    textDecorationStyle: 'dotted',
   },
-  sortOn: { color: 'var(--text-main)', textDecorationStyle: 'solid' },
+  sortOn: { color: 'var(--c-yellow)' },
   td: {
     paddingBlock: 6,
     paddingInline: 4,
@@ -139,7 +137,7 @@ export default function Strategy() {
                   {ROLE_ORDER.map((r) => (
                     <th key={r} scope="col" aria-sort={sortBy === r ? 'descending' : 'none'} {...stylex.props(st.th)}>
                       <button type="button" onClick={() => setSortBy(sortBy === r ? null : r)} aria-label={`依${ROLE_ZH[r]}排序`}
-                        {...stylex.props(st.sortBtn, sortBy === r && st.sortOn)}>{SHORT[r]}{sortBy === r ? ' ▼' : ''}</button>
+                        {...stylex.props(st.sortBtn, sortBy === r && st.sortOn)}>{SHORT[r]}<span aria-hidden="true">{sortBy === r ? '▼' : '▽'}</span></button>
                     </th>
                   ))}
                 </tr>

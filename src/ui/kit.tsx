@@ -45,22 +45,8 @@ const t = stylex.create({
   sub: { color: 'var(--text-sub)' },
   boxNote: {
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-input)',
     paddingBlock: 4,
-    paddingInline: 12,
-  },
-  groupLabel: {
-    justifySelf: 'start',
-    alignSelf: 'flex-start',
-    backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
-    borderRadius: 'var(--radius-input)',
-    paddingBlock: 2,
     paddingInline: 12,
   },
 });
@@ -74,7 +60,7 @@ export function H3({ children, id, as: Tag = 'h3', sx }: { children: ReactNode; 
   return <Tag id={id} {...stylex.props(t.h3, sx)}>{children}</Tag>;
 }
 export function GroupLabel({ children, id }: { children: ReactNode; id?: string }) {
-  return <h2 id={id} {...stylex.props(t.h3, t.groupLabel)}>{children}</h2>;
+  return <h2 id={id} {...stylex.props(t.h3)}>{children}</h2>;
 }
 export function Note({ children, boxed, sx }: { children: ReactNode; boxed?: boolean; sx?: StyleXStyles }) {
   return <p {...stylex.props(t.note, boxed && t.boxNote, sx)}>{children}</p>;
@@ -106,9 +92,6 @@ export function Typewriter({ text, delay = 150 }: { text: string; delay?: number
 const c = stylex.create({
   card: {
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     padding: 16,
   },
@@ -138,9 +121,7 @@ const b = stylex.create({
     paddingBlock: 0,
     paddingInline: 24,
     borderRadius: 'var(--radius-pill)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
+    borderWidth: 0,
     cursor: 'pointer',
     display: 'inline-flex',
     alignItems: 'center',
@@ -158,14 +139,11 @@ const b = stylex.create({
   primary: {
     backgroundColor: 'var(--btn-primary-bg)',
     color: 'var(--btn-primary-text)',
-    borderColor: 'var(--btn-primary-border)',
     boxShadow: { default: 'var(--shadow-hard-sm)', ':active': 'none' },
   },
   secondary: { backgroundColor: 'var(--btn-secondary-bg)', color: 'var(--text-main)' },
   ghost: {
     backgroundColor: 'transparent',
-    borderColor: 'transparent',
-    textDecoration: 'underline',
     color: 'inherit',
     paddingInline: 8,
     minHeight: 'var(--tap-min)',
@@ -173,7 +151,6 @@ const b = stylex.create({
   disabled: {
     backgroundColor: 'var(--disabled-bg)',
     color: 'var(--disabled-text)',
-    borderColor: 'var(--disabled-bg)',
     boxShadow: 'none',
     cursor: 'not-allowed',
     transform: 'none',
@@ -182,9 +159,7 @@ const b = stylex.create({
   icon: {
     appearance: 'none',
     backgroundColor: 'transparent',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'transparent',
+    borderWidth: 0,
     color: 'var(--text-main)',
     width: 'var(--tap-min)',
     height: 'var(--tap-min)',
@@ -226,12 +201,9 @@ export function IconButton({ label, onClick, to, pressed, children }: {
 const s = stylex.create({
   seg: {
     display: 'flex',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-pill)',
     overflow: 'hidden',
-    backgroundColor: 'var(--bg-card)',
+    backgroundColor: 'var(--bg-control)',
     position: 'relative',
     isolation: 'isolate',
   },
@@ -288,7 +260,6 @@ const s = stylex.create({
     transitionDuration: 'var(--dur-base)',
     backgroundImage: { default: null, ':hover': hover },
   },
-  divider: { borderLeftWidth: 'var(--border-w)', borderLeftStyle: 'solid', borderLeftColor: 'var(--border-strong)' },
   on: { color: 'var(--text-inverse)', backgroundImage: 'none' },
   off: { color: 'var(--disabled-text)', cursor: 'not-allowed', backgroundImage: 'none' },
   chips: { display: 'flex', flexWrap: 'wrap', gap: 8 },
@@ -306,10 +277,8 @@ const s = stylex.create({
     paddingBlock: 0,
     paddingInline: 12,
     borderRadius: 'var(--radius-pill)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
-    backgroundColor: 'var(--bg-card)',
+    borderWidth: 0,
+    backgroundColor: 'var(--bg-control)',
     color: 'var(--text-main)',
     display: 'inline-flex',
     alignItems: 'center',
@@ -326,10 +295,7 @@ const s = stylex.create({
     display: 'flex',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
+    backgroundColor: 'var(--bg-control)',
     borderRadius: 'var(--radius-input)',
     minHeight: 'var(--btn-h)',
     paddingBlock: 0,
@@ -363,10 +329,10 @@ export function Seg<T extends string | number>({ label, options, value, onChange
   return (
     <div role="group" aria-label={label} {...stylex.props(s.seg)}>
       <SegThumb index={options.findIndex((o) => o.value === value)} count={options.length} />
-      {options.map((o, i) => (
+      {options.map((o) => (
         <button key={String(o.value)} type="button" aria-pressed={o.value === value} disabled={o.disabled}
           onClick={() => onChange(o.value)}
-          {...stylex.props(s.item, i > 0 && s.divider, o.value === value && s.on, o.disabled && o.value !== value && s.off)}>
+          {...stylex.props(s.item, o.value === value && s.on, o.disabled && o.value !== value && s.off)}>
           {o.label}
         </button>
       ))}
@@ -377,9 +343,9 @@ export function SegLinks({ label, items }: { label: string; items: { to: string;
   return (
     <nav aria-label={label} {...stylex.props(s.seg)}>
       <SegThumb index={items.findIndex((it) => it.current)} count={items.length} />
-      {items.map((it, i) => (
+      {items.map((it) => (
         <Link key={it.to} to={it.to} replace viewTransition aria-current={it.current ? 'page' : undefined}
-          {...stylex.props(s.item, i > 0 && s.divider, it.current && s.on)}>{it.label}</Link>
+          {...stylex.props(s.item, it.current && s.on)}>{it.label}</Link>
       ))}
     </nav>
   );
@@ -471,10 +437,6 @@ const g = stylex.create({
     color: 'var(--on-cost-kurae)',
     fontFamily: 'var(--font-ja-serif)',
     fontWeight: 700,
-    outlineWidth: 1,
-    outlineStyle: 'solid',
-    outlineColor: 'var(--border-strong)',
-    outlineOffset: -1,
   },
   inverse: { backgroundColor: 'var(--bg-inverse)', color: 'var(--text-inverse)' },
   status: (color: string) => ({
@@ -545,21 +507,17 @@ const l = stylex.create({
     gap: 12,
     minHeight: 56,
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     overflow: 'hidden',
     paddingInline: 12,
     textDecoration: 'none',
     color: 'var(--text-main)',
-    boxShadow: { default: 'var(--shadow-hard)', ':active': 'var(--shadow-hard-sm)' },
     transform: { default: null, ':active': 'translate(2px, 2px)' },
     backgroundImage: { default: null, ':hover': hover },
-    transitionProperty: 'transform, box-shadow',
+    transitionProperty: 'transform',
     transitionDuration: 'var(--dur-fast)',
   },
-  flat: { boxShadow: 'none', transform: 'none' },
+  flat: { transform: 'none' },
   deal: (i: number) => ({
     animationName: kfDeal,
     animationDuration: 'var(--dur-deal)',
@@ -627,30 +585,20 @@ const ok = stylex.create({
     flex: 1,
     minWidth: 0,
     backgroundColor: 'var(--bg-subtle)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     paddingBlock: 10,
     paddingInline: 12,
     fontSize: '0.9375rem',
     lineHeight: 1.6,
     color: 'var(--text-main)',
-    boxShadow: '0 3px 0 var(--border-strong)',
     '::before': {
       content: '""',
       position: 'absolute',
-      left: -6,
+      left: -4,
       top: 16,
-      width: 8,
-      height: 8,
+      width: 10,
+      height: 10,
       backgroundColor: 'var(--bg-subtle)',
-      borderLeftWidth: 'var(--border-w)',
-      borderLeftStyle: 'solid',
-      borderLeftColor: 'var(--border-strong)',
-      borderBottomWidth: 'var(--border-w)',
-      borderBottomStyle: 'solid',
-      borderBottomColor: 'var(--border-strong)',
       transform: 'rotate(45deg)',
     },
   },
@@ -720,36 +668,6 @@ const x = stylex.create({
   labelOfficial: { color: 'var(--text-main)' },
   labelWarn: { color: 'var(--text-accent)' },
   list: { margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: 4 },
-  boxed: {
-    borderTopWidth: 0,
-    borderRadius: 8,
-    gap: 6,
-  },
-  ability: { backgroundColor: 'var(--callout-official-bg)', padding: 14 },
-  move: {
-    backgroundColor: 'var(--bg-card)',
-    padding: 12,
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
-  },
-  kicker: {
-    justifySelf: 'start',
-    fontFamily: 'var(--font-heading)',
-    fontWeight: 'var(--fw-heading)',
-    fontSize: 'var(--fs-small)',
-    lineHeight: 1.4,
-    paddingInline: 8,
-    borderRadius: 'var(--radius-tag)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-  },
-  kickerAbility: {
-    borderColor: 'transparent',
-    color: 'var(--text-main)',
-    backgroundColor: 'color-mix(in srgb, var(--text-main) 18%, var(--bg-card))',
-  },
-  kickerMove: { backgroundColor: 'var(--bg-inverse)', color: 'var(--text-inverse)', borderColor: 'var(--bg-inverse)' },
 });
 
 export function Block({ title, children, first, sx }: { title?: ReactNode; children: ReactNode; first?: boolean; sx?: StyleXStyles }) {
@@ -760,14 +678,33 @@ export function Block({ title, children, first, sx }: { title?: ReactNode; child
     </div>
   );
 }
-/** 卡片上的「特性」「招式」區塊：帶小標籤的框 */
+/* 卡片上的「特性」「招式」：每一項是一塊獨立的面板，上方標題條寫種類和名稱。
+ * 特性＝灰條、招式＝黃條，一眼分得出來；不靠外框線。 */
+const lb = stylex.create({
+  panel: { borderRadius: 'var(--radius-input)', overflow: 'hidden', backgroundColor: 'var(--bg-subtle)' },
+  head: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 10,
+    minHeight: 'var(--tap-min)',
+    paddingBlock: 6,
+    paddingInline: 12,
+  },
+  headAbility: { backgroundColor: 'var(--ability-bar)', color: 'var(--on-ability-bar)' },
+  headMove: { backgroundColor: 'var(--move-bar)', color: 'var(--on-move-bar)' },
+  kind: { flex: 'none', fontSize: 'var(--fs-small)', fontWeight: 'var(--fw-bold)' },
+  title: { flex: 1, minWidth: 0, fontWeight: 'var(--fw-heading)' },
+  body: { display: 'grid', gap: 6, paddingBlock: 12, paddingInline: 12 },
+});
 export function LabeledBlock({ kind, title, children }: { kind: 'ability' | 'move'; title: ReactNode; children: ReactNode }) {
   return (
-    <div {...stylex.props(x.block, x.boxed, x[kind])}>
-      <span {...stylex.props(x.kicker, kind === 'ability' ? x.kickerAbility : x.kickerMove)}>{kind === 'ability' ? '特性' : '招式'}</span>
-      <h3 {...stylex.props(x.blockTitle)}>{title}</h3>
-      {children}
-    </div>
+    <section {...stylex.props(lb.panel)}>
+      <div {...stylex.props(lb.head, kind === 'ability' ? lb.headAbility : lb.headMove)}>
+        <span {...stylex.props(lb.kind)}>{kind === 'ability' ? '特性' : '招式'}</span>
+        <h3 {...stylex.props(x.blockTitle, lb.title)}>{title}</h3>
+      </div>
+      <div {...stylex.props(lb.body)}>{children}</div>
+    </section>
   );
 }
 export function Callout({ kind = 'official', label, children }: { kind?: 'official' | 'house' | 'warn'; label: ReactNode; children: ReactNode }) {
@@ -787,9 +724,6 @@ export function Bullets({ items }: { items: ReactNode[] }) {
 const a = stylex.create({
   acc: {
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     overflow: 'hidden',
   },
@@ -1012,16 +946,12 @@ const pn = stylex.create({
     paddingBlock: 8,
     paddingInline: 12,
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     color: 'var(--text-main)',
     textDecoration: 'none',
-    boxShadow: { default: 'var(--shadow-hard-sm)', ':active': 'none' },
     transform: { default: null, ':active': 'translate(2px, 2px)' },
     backgroundImage: { default: null, ':hover': hover },
-    transitionProperty: 'transform, box-shadow',
+    transitionProperty: 'transform',
     transitionDuration: 'var(--dur-fast)',
   },
   next: { textAlign: 'end' },

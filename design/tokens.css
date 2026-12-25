@@ -36,6 +36,7 @@
   --bg-page: var(--c-black);
   --bg-card: var(--c-gray-900);
   --bg-subtle: var(--c-gray-850);        /* 官方 FAQ 補充、輸入框底 */
+  --bg-control: #333333;                 /* 搜尋框、分段選擇、Chip、次要按鈕：靠底色和卡片分開，不畫外框 */
   --bg-inverse: var(--c-yellow);         /* 標題條、主要按鈕 */
   --text-main: var(--c-white);
   --text-sub: var(--c-gray-300);
@@ -46,7 +47,7 @@
   --border-subtle: #333333;
   --accent: var(--c-red);               /* 紅標籤底色（配白字） */
   --on-accent: var(--c-white);
-  --nav-bg: var(--c-black);
+  --nav-bg: #2b2b2b;                     /* 比卡片亮一階，捲動時看得出浮在內容上 */
   --nav-text: var(--c-white);
   --nav-active: var(--c-yellow);
   --unofficial-bg: var(--c-red);        /* 頁首「非官方」標記 */
@@ -62,17 +63,17 @@
   /* 主要按鈕（兩款遊戲不同色） */
   --btn-primary-bg: var(--c-yellow);
   --btn-primary-text: var(--c-black);
-  --btn-primary-border: var(--c-gray-700);
 
-  --btn-secondary-bg: var(--bg-card);
-  --footer-bg: var(--c-black);
+  --btn-secondary-bg: var(--bg-control);
+  --footer-bg: transparent;
   --footer-text: var(--c-white);
   --footer-link: var(--c-yellow);
+  --link-decoration: none;               /* 連結靠顏色區分，不加底線（2026-12-25 Ryan） */
 
   /* 互動狀態 */
   --state-hover: rgba(255, 255, 255, 0.08);    /* 疊在原底色上 */
   --state-pressed: rgba(255, 255, 255, 0.16);
-  --disabled-bg: #333333;
+  --disabled-bg: #242424;
   --disabled-text: #8a8a8a;
   --focus-ring: 0 0 0 2px var(--c-black), 0 0 0 5px var(--c-yellow);
 
@@ -104,6 +105,10 @@
   /* HP 愛心（對應實體卡：綠 = 基本規則、紅 = 玄人規則） */
   --hp-basic: #3a9a4a;
   --hp-expert: #c0392b;
+
+  /* 特性／招式的標題條 */
+  --ability-bar: var(--c-gray-700);  --on-ability-bar: var(--c-white);  /* 8.86 */
+  --move-bar: var(--c-yellow);       --on-move-bar: var(--c-black);     /* 17.9 */
 
   /* 招式發動方式標記 */
   --cost-kurae-bg: var(--c-black);   --on-cost-kurae: var(--c-yellow);
@@ -151,12 +156,12 @@
   --radius-card: 12px;
   --radius-sheet: 20px;     /* 底部抽屜上緣 */
   --radius-pill: 1024px;
-  --border-w: 2px;
+  --border-w: 2px;           /* 外框線只用在需要特別注意的地方（推薦、警告），一般容器靠底色分區 */
   --border-w-thick: 3px;
 
-  /* ───────── Elevation（官網風格的黑色硬陰影） ───────── */
-  --shadow-hard: 4px 4px 0 var(--c-yellow);
-  --shadow-hard-sm: 2px 2px 0 var(--c-yellow);   /* 按下時：同時 translate(2px, 2px) */
+  /* ───────── Elevation ───────── */
+  --shadow-hard: 4px 4px 0 var(--c-yellow);      /* 一頁最多一塊：回合流程的階段卡 */
+  --shadow-hard-sm: none;                        /* 主要按鈕本身就是黃色實心，不再疊黃邊 */
   --shadow-sheet: 0 -8px 24px rgba(0, 0, 0, 0.25);
   --shadow-toast: 0 4px 16px rgba(0, 0, 0, 0.3);
 
@@ -261,6 +266,8 @@
   --bg-page: #fbf5e8;
   --bg-card: #fffdf8;
   --bg-subtle: #f3e8d1;
+  --bg-control: var(--bg-card);
+  --link-decoration: underline;
   --bg-inverse: var(--gt-ink);
   --text-main: var(--gt-ink);
   --text-sub: #6b5636;         /* 米色底 6:1 */
@@ -273,7 +280,6 @@
   --accent: var(--gt-red);
   --btn-primary-bg: var(--gt-red);
   --btn-primary-text: #ffffff;
-  --btn-primary-border: transparent;
   --btn-secondary-bg: var(--bg-subtle);
   --disabled-bg: #eee8dc;
   --disabled-text: #a89c86;

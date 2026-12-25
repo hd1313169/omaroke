@@ -21,9 +21,6 @@ const st = stylex.create({
   wrap: { perspective: 'var(--flip-perspective)' },
   pcard: {
     backgroundColor: 'var(--bg-card)',
-    borderWidth: 'var(--border-w)',
-    borderStyle: 'solid',
-    borderColor: 'var(--border-strong)',
     borderRadius: 'var(--radius-card)',
     overflow: 'hidden',
   },

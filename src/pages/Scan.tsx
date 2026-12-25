@@ -100,7 +100,7 @@ const st = stylex.create({
   sheetActions: { flex: 'none', display: 'grid', gap: 8, paddingTop: 12 },
   hidden: { display: 'none' },
   privacy: { fontSize: 'var(--fs-small)', color: 'var(--text-sub)', lineHeight: 'var(--lh-body)' },
-  privacyLink: { color: 'var(--nav-active)', fontWeight: 'var(--fw-bold)', marginLeft: 4 },
+  privacyLink: { textDecoration: 'none', color: 'var(--nav-active)', fontWeight: 'var(--fw-bold)', marginLeft: 4 },
   pickNote: { color: 'var(--text-sub)', fontSize: 'var(--fs-small)', marginBottom: 4 },
   tip: { display: 'grid', gap: 12 },
   row: { display: 'flex', gap: 8 },
@@ -350,7 +350,7 @@ export default function Scan() {
         {failed && (
           <div role="status" {...stylex.props(st.toast)}>
             <span>稍微傾斜避開反光</span>
-            <Button variant="ghost" to={manual}>改用手動查卡</Button>
+            <Button variant="secondary" to={manual}>改用手動查卡</Button>
           </div>
         )}
       </div>
@@ -370,7 +370,7 @@ export default function Scan() {
                   </Button>
                 ))}
               </div>
-              <Button to={manual} variant="ghost" block>改用手動查卡</Button>
+              <Button to={manual} variant="secondary" block>改用手動查卡</Button>
             </>
           ) : (
             <>
