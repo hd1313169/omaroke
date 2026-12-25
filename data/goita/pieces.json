@@ -1,13 +1,13 @@
 {
   "pieces": [
-    { "id": "mewtwo", "kanji": "王", "nameZh": "超夢", "nameJa": "ミュウツー", "points": 50, "count": 1, "rank": "king", "image": null },
-    { "id": "mew", "kanji": "玉", "nameZh": "夢幻", "nameJa": "ミュウ", "points": 50, "count": 1, "rank": "king", "image": null },
-    { "id": "charizard", "kanji": "飛", "nameZh": "噴火龍", "nameJa": "リザードン", "points": 40, "count": 2, "rank": "charizard", "image": null },
-    { "id": "dragonite", "kanji": "角", "nameZh": "快龍", "nameJa": "カイリュー", "points": 40, "count": 2, "rank": "dragonite", "image": null },
-    { "id": "raichu", "kanji": "金", "nameZh": "雷丘", "nameJa": "ライチュウ", "points": 30, "count": 4, "rank": "raichu", "image": null },
-    { "id": "pikachu", "kanji": "銀", "nameZh": "皮卡丘", "nameJa": "ピカチュウ", "points": 30, "count": 4, "rank": "pikachu", "image": null },
-    { "id": "ponyta", "kanji": "馬", "nameZh": "小火馬", "nameJa": "ポニータ", "points": 20, "count": 4, "rank": "ponyta", "image": null },
-    { "id": "rattata", "kanji": "香", "nameZh": "小拉達", "nameJa": "コラッタ", "points": 20, "count": 4, "rank": "rattata", "image": null },
-    { "id": "pidgey", "kanji": "し", "nameZh": "波波", "nameJa": "ポッポ", "points": 10, "count": 10, "rank": "pidgey", "image": null }
+    { "id": "mewtwo", "kanji": "王", "nameZh": "超夢", "nameJa": "ミュウツー", "points": 50, "count": 1, "rank": "king", "image": "img/goita/mewtwo.png" },
+    { "id": "mew", "kanji": "玉", "nameZh": "夢幻", "nameJa": "ミュウ", "points": 50, "count": 1, "rank": "king", "image": "img/goita/mew.png" },
+    { "id": "charizard", "kanji": "飛", "nameZh": "噴火龍", "nameJa": "リザードン", "points": 40, "count": 2, "rank": "charizard", "image": "img/goita/charizard.png" },
+    { "id": "dragonite", "kanji": "角", "nameZh": "快龍", "nameJa": "カイリュー", "points": 40, "count": 2, "rank": "dragonite", "image": "img/goita/dragonite.png" },
+    { "id": "raichu", "kanji": "金", "nameZh": "雷丘", "nameJa": "ライチュウ", "points": 30, "count": 4, "rank": "raichu", "image": "img/goita/raichu.png" },
+    { "id": "pikachu", "kanji": "銀", "nameZh": "皮卡丘", "nameJa": "ピカチュウ", "points": 30, "count": 4, "rank": "pikachu", "image": "img/goita/pikachu.png" },
+    { "id": "ponyta", "kanji": "馬", "nameZh": "小火馬", "nameJa": "ポニータ", "points": 20, "count": 4, "rank": "ponyta", "image": "img/goita/ponyta.png" },
+    { "id": "rattata", "kanji": "香", "nameZh": "小拉達", "nameJa": "コラッタ", "points": 20, "count": 4, "rank": "rattata", "image": "img/goita/rattata.png" },
+    { "id": "pidgey", "kanji": "し", "nameZh": "波波", "nameJa": "ポッポ", "points": 10, "count": 10, "rank": "pidgey", "image": "img/goita/pidgey.png" }
   ]
 }

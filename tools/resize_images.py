@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "img"
 OUT = ROOT / "public" / "img"
 MAX = 240  # 卡片上最大顯示 80px，240 足夠 3 倍螢幕
+MAX_BY_DIR = {"goita": 480}  # ごいた棋子圖上有小字，顯示也較大
 
 def main():
     n = 0
@@ -20,9 +21,10 @@ def main():
         dst = OUT / f.parent.name / f.name
         dst.parent.mkdir(parents=True, exist_ok=True)
         im = Image.open(f)
-        if max(im.size) > MAX:
+        limit = MAX_BY_DIR.get(f.parent.name, MAX)
+        if max(im.size) > limit:
             im = im.convert("RGBA")
-            im.thumbnail((MAX, MAX), Image.LANCZOS)
+            im.thumbnail((limit, limit), Image.LANCZOS)
         im.save(dst, optimize=True)
         n += 1
     size = sum(p.stat().st_size for p in OUT.rglob("*.png"))

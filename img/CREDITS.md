@@ -16,6 +16,7 @@
 
 | 資料夾 | 內容 | 張數 | 推測來源 | 原始作品 |
 |---|---|---|---|---|
+| `goita/` | ごいた的棋子圖（英文名小寫命名），網頁版長邊 480px | 9 | 官網 https://www.pokemon.co.jp/ex/pokemon-goita/assets/img/koma/ （2026-12-25 Ryan 指定） | 官方棋子圖 |
 | `pokemon/` | 30 個系列用到的寶可夢 | 61 | Bulbagarden Archives（原檔名格式 `001Bulbasaur.png`） | 官方插圖（杉森建等） |
 | `items/` | 道具、攜帶物 | 19 | 神奇寶貝百科 52poke（原檔名 `Dream_○○_Sprite.png`、`Bag_○○_SV_Sprite.png`） | 官方遊戲圖示（Pokémon Dream World、《朱／紫》道具包） |
 | `events/` | 事件卡插圖：8 隻寶可夢（胖丁、大蔥鴨、魔牆人偶、急凍鳥、閃電鳥、火焰鳥、超夢、夢幻）、勁敵（青綠）像素圖、樹果像素圖 | 10 | 寶可夢同 `pokemon/`；勁敵、樹果不明 | 官方插圖、官方遊戲像素圖 |
