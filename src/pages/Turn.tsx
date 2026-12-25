@@ -1,8 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import { usePrefs } from '../lib/prefs';
-import { Acc, Button, Changed, Chip, Chips, H3, Note, SectionTitle, Tag } from '../ui/kit';
-import { Rich } from '../ui/rich';
+import { Acc, Bullets, Button, Changed, Chip, Chips, H3, Note, SectionTitle, Tag } from '../ui/kit';
+import { Rich, rich } from '../ui/rich';
 import { RuleSeg } from './Cards';
 
 /* 動畫 keyframes（StyleX 需在使用的檔案內定義；時間長度來自 tokens.css） */
@@ -82,7 +82,6 @@ const st = stylex.create({
   dotOn: { backgroundColor: 'var(--bg-inverse)' },
   progress: { fontWeight: 'var(--fw-bold)' },
   name: { fontFamily: 'var(--font-heading)', fontWeight: 'var(--fw-heading)', fontSize: 'var(--fs-display)', lineHeight: 'var(--lh-tight)' },
-  list: { margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: 6 },
   actions: { display: 'flex', gap: 8 },
   act: { flex: 1, paddingInline: 12 },
   mb4: { marginBottom: 4 },
@@ -109,11 +108,9 @@ export default function Turn() {
         </div>
         <Note sx={st.progress}>第 {phase + 1}／{PHASES.length} 階段</Note>
         <h2 {...stylex.props(st.name)}>{p.name}</h2>
-        <ul {...stylex.props(st.list)}>
-          {p.items.filter(([, ex]) => expert || !ex).map(([text, ex]) => (
-            <li key={text}>{ex ? <Changed appear><Tag>玄人</Tag> {text}</Changed> : text}</li>
-          ))}
-        </ul>
+        <Bullets items={p.items.filter(([, ex]) => expert || !ex).map(([text, ex]) => (
+          ex ? <Changed key={text} appear><Tag>玄人</Tag> {rich(text)}</Changed> : text
+        ))} />
         <div {...stylex.props(st.actions)}>
           <Button variant="secondary" disabled={phase === 0} onClick={() => go(Math.max(0, phase - 1))} sx={st.act}>上一步</Button>
           <Button onClick={() => go(last ? 0 : phase + 1)} sx={st.act}>{last ? '換下一位' : '下一步'}</Button>

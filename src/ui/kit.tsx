@@ -667,7 +667,22 @@ const x = stylex.create({
   label: { fontWeight: 'var(--fw-bold)', fontSize: 'var(--fs-small)', color: 'var(--text-sub)' },
   labelOfficial: { color: 'var(--text-main)' },
   labelWarn: { color: 'var(--text-accent)' },
-  list: { margin: 0, paddingLeft: '1.25rem', display: 'grid', gap: 4 },
+  list: { listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 },
+  // 圓點是用漸層畫的小精靈球：上紅下白、中間黑帶與黑色圓形（2026-12-25 Ryan）
+  item: {
+    position: 'relative',
+    paddingLeft: '1.5em',
+    '::before': {
+      content: '""',
+      position: 'absolute',
+      left: 0,
+      top: 'calc((var(--lh-body) * 1em - 0.875em) / 2)', // 對齊第一行文字的中線
+      width: '0.875em',
+      height: '0.875em',
+      borderRadius: '50%',
+      backgroundImage: 'radial-gradient(circle, var(--c-black) 0 24%, transparent 27%), linear-gradient(var(--c-red) 0 43%, var(--c-black) 43% 57%, var(--c-white) 57%)',
+    },
+  },
 });
 
 export function Block({ title, children, first, sx }: { title?: ReactNode; children: ReactNode; first?: boolean; sx?: StyleXStyles }) {
@@ -716,7 +731,8 @@ export function Callout({ kind = 'official', label, children }: { kind?: 'offici
   );
 }
 export function Bullets({ items }: { items: ReactNode[] }) {
-  return <ul {...stylex.props(x.list)}>{items.map((it, i) => <li key={i}>{typeof it === 'string' ? rich(it) : it}</li>)}</ul>;
+  // list-style: none 會讓 Safari 的螢幕報讀不當成清單，所以補 role
+  return <ul role="list" {...stylex.props(x.list)}>{items.map((it, i) => <li key={i} {...stylex.props(x.item)}>{typeof it === 'string' ? rich(it) : it}</li>)}</ul>;
 }
 
 /* ───────── 折疊區 ───────── */
