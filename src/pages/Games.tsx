@@ -36,7 +36,7 @@ export default function Games() {
         <Link to="/omaroke" viewTransition {...stylex.props(st.link)}>
           <article {...stylex.props(st.omk)}>
             <h2 {...stylex.props(st.logoArea)}><img src={`${import.meta.env.BASE_URL}img/misc/omaroke-logo.svg`} alt="お前、もしかしてロケット団？" {...stylex.props(st.logo)} /></h2>
-            <span {...stylex.props(st.cta, st.ctaOmk)}>進入指引<IconChevron /></span>
+            <span {...stylex.props(st.cta, st.ctaOmk)}>遊戲說明<IconChevron /></span>
           </article>
         </Link>
 
@@ -44,7 +44,7 @@ export default function Games() {
           <article data-game="goita">
             <WoodBoard>
               <h2 {...stylex.props(st.logoArea)}><img src={`${import.meta.env.BASE_URL}img/misc/goita-logo.png`} alt="ポケモンごいた" {...stylex.props(st.logo)} /></h2>
-              <span {...stylex.props(st.cta, st.ctaGoita)}>進入指引<IconChevron /></span>
+              <span {...stylex.props(st.cta, st.ctaGoita)}>遊戲說明<IconChevron /></span>
             </WoodBoard>
           </article>
         </Link>
