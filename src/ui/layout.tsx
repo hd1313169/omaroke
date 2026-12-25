@@ -85,18 +85,13 @@ const ly = stylex.create({
     lineHeight: 1.5,
     whiteSpace: 'nowrap',
   },
-  home: { minWidth: 'var(--tap-min)', justifyContent: 'center', color: 'var(--text-main)' },
-  swap: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 4,
+  home: {
+    display: 'grid',
+    placeItems: 'center',
     flex: 'none',
-    minHeight: 'var(--tap-min)',
-    paddingInline: 8,
-    color: 'var(--text-sub)',
-    fontSize: 'var(--fs-small)',
-    fontWeight: 'var(--fw-bold)',
-    textDecoration: 'none',
+    width: 'var(--tap-min)',
+    height: 'var(--tap-min)',
+    color: 'var(--text-main)',
     borderRadius: 8,
   },
   glitch: {
@@ -169,9 +164,7 @@ export function Header() {
         {game === 'omaroke' && <span>中文指引</span>}
         <Unofficial glitch={glitch && game === 'omaroke'} />
       </Link>
-      {game === 'goita'
-        ? <Link to="/" viewTransition aria-label="回到首頁" {...stylex.props(ly.swap, ly.home)}><IconHome /></Link>
-        : <Link to="/" viewTransition aria-label="換一款遊戲" {...stylex.props(ly.swap)}>換遊戲</Link>}
+      <Link to="/" viewTransition aria-label="回到首頁" {...stylex.props(ly.home)}><IconHome /></Link>
       <RouteWipe />
     </header>
   );
