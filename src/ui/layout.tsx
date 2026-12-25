@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { IconSetup, IconCards, IconFlow, IconRules, IconScan, IconHome } from './icons';
+import { IconSetup, IconCards, IconFlow, IconRules, IconScan, IconHome, IconScore, IconPiece } from './icons';
 import { KanjiPattern } from '../goita/ui';
 import { restoreListScroll, setLastPath } from '../lib/listMemory';
 
@@ -134,7 +134,6 @@ const ly = stylex.create({
     minHeight: 'var(--tap-min)',
     borderRadius: 10,
   },
-  navText: { fontSize: 'var(--fs-body)' },
   navActive: { color: 'var(--nav-active)' },
   // 掃描是主要功能：放中間、黃色圓鈕凸出導覽列
   navPrimary: {
@@ -203,13 +202,12 @@ const NAV: Record<Game, NavDef[]> = {
     { to: '/omaroke/turn', label: '流程', icon: <IconFlow /> },
     { to: '/omaroke/rules', label: '規則', icon: <IconRules /> },
   ],
-  // 回首頁點頁首的名稱
   goita: [
-    { to: '/goita/setup', label: '設置' },
-    { to: '/goita/turn', label: '流程' },
-    { to: '/goita/score', label: '計分' },
-    { to: '/goita/pieces', label: '棋子' },
-    { to: '/goita/rules', label: '規則' },
+    { to: '/goita/setup', label: '設置', icon: <IconSetup /> },
+    { to: '/goita/turn', label: '流程', icon: <IconFlow /> },
+    { to: '/goita/score', label: '計分', icon: <IconScore /> },
+    { to: '/goita/pieces', label: '棋子', icon: <IconPiece /> },
+    { to: '/goita/rules', label: '規則', icon: <IconRules /> },
   ],
 };
 
@@ -219,7 +217,7 @@ export function BottomNav({ sticky = true }: { sticky?: boolean }) {
     <nav aria-label="主要導覽" {...stylex.props(ly.nav, ly.cols(items.length), sticky && ly.sticky)}>
       {items.map((n) => (
         <NavLink key={n.to} to={n.to} end={n.end} viewTransition
-          className={({ isActive }) => stylex.props(ly.navLink, !n.icon && ly.navText, isActive && ly.navActive).className ?? ''}>
+          className={({ isActive }) => stylex.props(ly.navLink, isActive && ly.navActive).className ?? ''}>
           {n.primary ? <span aria-hidden="true" {...stylex.props(ly.navPrimary)}>{n.icon}</span> : n.icon}{n.label}
         </NavLink>
       ))}

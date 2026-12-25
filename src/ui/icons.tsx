@@ -20,6 +20,8 @@ export const IconCards = (p: P) => <Stroke {...p}><rect x="5" y="3" width="14" h
 export const IconFlow = (p: P) => <Stroke {...p}><path d="M4 12h12M12 6l6 6-6 6" /></Stroke>;
 export const IconRules = (p: P) => <Stroke {...p}><path d="M5 4h11l3 3v13H5z" /><path d="M9 10h6M9 14h6" /></Stroke>;
 export const IconSetup = (p: P) => <Stroke {...p}><path d="M5 12l4 4 10-10" /><path d="M4 4h16v16H4z" opacity=".35" /></Stroke>;
+export const IconScore = (p: P) => <Stroke {...p}><path d="M5 20v-7M12 20V4M19 20v-11" /></Stroke>;
+export const IconPiece = (p: P) => <Stroke {...p}><path d="M12 3l6 3 1.5 15h-15L6 6z" /></Stroke>;
 export const IconTarget = (p: P) => <Stroke {...p}><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></Stroke>;
 export const IconLock = (p: P) => <Stroke {...p}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Stroke>;
 export const IconSearch = (p: P) => <Stroke {...p}><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></Stroke>;
