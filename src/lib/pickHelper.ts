@@ -25,8 +25,8 @@ export function clearPick() {
 }
 
 /** 助手 → 掃描 → 助手 之間不清除，其他離開方式都清除 */
-export const PICK_PATH = '/setup/pick';
-export const PICK_SCAN = '/scan?pick=1';
+export const PICK_PATH = '/omaroke/setup/pick';
+export const PICK_SCAN = '/omaroke/scan?pick=1';
 export function stillInPickFlow(): boolean {
   const h = window.location.hash;
   return h.startsWith('#' + PICK_PATH) || h.startsWith('#' + PICK_SCAN);

@@ -186,7 +186,7 @@ export default function PickHelper() {
         {state.role && sorted.length > keep && !sorted.some(isBest) && <Note>這幾張的契合度一樣，選你比較會用的就好。</Note>}
       </Stack>
 
-      <Button onClick={() => navigate('/setup', { viewTransition: true })} block variant="secondary">選好了，回到設置</Button>
+      <Button onClick={() => navigate('/omaroke/setup', { viewTransition: true })} block variant="secondary">選好了，回到設置</Button>
       <Note>契合度是本站依卡片效果自行分析的建議，不是官方資料。</Note>
     </>
     </Rich>

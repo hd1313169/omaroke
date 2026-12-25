@@ -98,7 +98,7 @@ function RoleFile({ role }: { role: RoleId }) {
               const top = seriesTop(s);
               return (
                 <div key={s.id} {...stylex.props(st.pick, i === 0 && st.pickFirst)}>
-                  <Link to={`/cards/pokemon/${top.id}`} viewTransition {...stylex.props(st.pickLink)}>
+                  <Link to={`/omaroke/cards/pokemon/${top.id}`} viewTransition {...stylex.props(st.pickLink)}>
                     {top.nameZh}<small lang="ja" {...stylex.props(st.pickJa)}>{top.nameJa}</small>
                   </Link>
                   <Note sx={st.reason}>{STRATEGY[s.id].fit[role].reason}</Note>
@@ -149,7 +149,7 @@ export default function Strategy() {
                   const top = seriesTop(s);
                   return (
                     <tr key={s.id}>
-                      <td {...stylex.props(st.td, st.tdName)}><Link to={`/cards/pokemon/${top.id}`} viewTransition {...stylex.props(st.tdLink)}>{top.nameZh}</Link></td>
+                      <td {...stylex.props(st.td, st.tdName)}><Link to={`/omaroke/cards/pokemon/${top.id}`} viewTransition {...stylex.props(st.tdLink)}>{top.nameZh}</Link></td>
                       {ROLE_ORDER.map((r) => {
                         const n = STRATEGY[s.id].fit[r].stars;
                         return <td key={r} aria-label={`${n}／3`} {...stylex.props(st.td)}>{stars(n)}</td>;

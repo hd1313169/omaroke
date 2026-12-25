@@ -25,6 +25,8 @@ export const IconLock = (p: P) => <Stroke {...p}><rect x="5" y="11" width="14" h
 export const IconSearch = (p: P) => <Stroke {...p}><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4" /></Stroke>;
 export const IconChevron = (p: P) => <Stroke size={20} {...p}><path d="M9 5l7 7-7 7" /></Stroke>;
 export const IconBack = (p: P) => <Stroke size={16} {...p}><path d="M15 5l-7 7 7 7" /></Stroke>;
+export const IconSwap = (p: P) => <Stroke {...p}><path d="M4 9h14M14 5l4 4-4 4M20 16H6M10 12l-4 4 4 4" /></Stroke>;
+export const IconKoma = (p: P) => <Stroke {...p}><path d="M12 3l6 3 1.5 15h-15L6 6z" /><path d="M9.5 11h5M12 11v5" /></Stroke>;
 export const IconTorch = (p: P) => <Stroke {...p}><path d="M8 3h8l-1 6H9zM9 9l-1 12h8l-1-12" /></Stroke>;
 
 export function Heart({ fill, size = 22 }: { fill: string; size?: number }) {

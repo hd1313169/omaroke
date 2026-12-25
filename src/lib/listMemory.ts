@@ -10,8 +10,8 @@ import { KIND_ORDER, PLAY, SERIES, matches, seriesLabel } from './data';
 
 export type ListKind = 'pokemon' | 'play';
 
-export const LIST_PATH: Record<ListKind, string> = { pokemon: '/cards', play: '/cards/play' };
-const DETAIL_RE: Record<ListKind, RegExp> = { pokemon: /^\/cards\/pokemon\/([^/]+)$/, play: /^\/cards\/play\/([^/]+)$/ };
+export const LIST_PATH: Record<ListKind, string> = { pokemon: '/omaroke/cards', play: '/omaroke/cards/play' };
+const DETAIL_RE: Record<ListKind, RegExp> = { pokemon: /^\/omaroke\/cards\/pokemon\/([^/]+)$/, play: /^\/omaroke\/cards\/play\/([^/]+)$/ };
 
 const detailId = (kind: ListKind, path: string) => DETAIL_RE[kind].exec(path)?.[1] ?? null;
 

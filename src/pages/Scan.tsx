@@ -271,7 +271,7 @@ function ResultSheet({ entry, level, onClose, pickMode }: { entry: OcrEntry; lev
     return sheet(<>
       <CardHead as="h2" ja={c.nameJa.join('｜')} zh={c.nameZh.join('｜')} badge={<KindBadge kind={c.type} />} />
       <Block>{effectParas(c.effect).map((t) => <p key={t}>{rich(t)}</p>)}</Block>
-    </>, `/cards/play/${c.id}`);
+    </>, `/omaroke/cards/play/${c.id}`);
   }
 
   const card = pick ? getPokemon(pick) : undefined;
@@ -296,7 +296,7 @@ function ResultSheet({ entry, level, onClose, pickMode }: { entry: OcrEntry; lev
       </div>
     )}
     <PokemonBody card={card} expert={expert} headingAs="h2" />
-  </>, `/cards/pokemon/${card.id}`);
+  </>, `/omaroke/cards/pokemon/${card.id}`);
 }
 
 export default function Scan() {
@@ -308,7 +308,7 @@ export default function Scan() {
   const demo = params.get('demo');
   // 從選寶可夢助手來的：辨識到寶可夢就加回助手的手牌
   const pick = params.get('pick') === '1';
-  const manual = pick ? PICK_PATH : '/cards';
+  const manual = pick ? PICK_PATH : '/omaroke/cards';
   useEffect(() => () => { if (pick && !stillInPickFlow()) clearPick(); }, [pick]);
   const demoText = params.get('text') ?? 'ギャラドス';
   const [found, setFound] = useState<OcrEntry | null>(null);
@@ -335,7 +335,7 @@ export default function Scan() {
   return (
     <div data-surface="scan" {...stylex.props(st.root)}>
       <div {...stylex.props(st.bar)}>
-        <IconButton to={pick ? PICK_PATH : '/'} label={pick ? '返回選寶可夢助手' : '返回首頁'}><IconBack size={22} /></IconButton>
+        <IconButton to={pick ? PICK_PATH : '/omaroke'} label={pick ? '返回選寶可夢助手' : '返回首頁'}><IconBack size={22} /></IconButton>
         <h1 {...stylex.props(st.title)}>掃描卡片</h1>
         <Unofficial />
         {torch && (

@@ -68,7 +68,7 @@ export default function CardDetail() {
   const card = series.cards.find((c) => c.level === shown) ?? series.cards[series.cards.length - 1];
   const strategy = STRATEGY[series.id];
   const nb = pokemonNeighbors(initial, shown);
-  const nbTo = (n: typeof nb.prev) => n && { to: `/cards/pokemon/${n.id}`, name: n.name };
+  const nbTo = (n: typeof nb.prev) => n && { to: `/omaroke/cards/pokemon/${n.id}`, name: n.name };
 
   const changeLevel = (to: number) => {
     if (to === level || flip.phase !== 'idle') return;
@@ -85,7 +85,7 @@ export default function CardDetail() {
   return (
     <Rich>
     <>
-      <Button variant="ghost" to="/cards" sx={st.back} viewTransition><IconBack />卡片查詢</Button>
+      <Button variant="ghost" to="/omaroke/cards" sx={st.back} viewTransition><IconBack />卡片查詢</Button>
       <RuleSeg />
       <Seg label="等級" value={shown} onChange={changeLevel}
         options={series.cards.map((c) => ({ value: c.level, label: `Lv${c.level}`, disabled: !expert }))} />

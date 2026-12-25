@@ -156,8 +156,9 @@ const b = stylex.create({
   },
   block: { width: '100%' },
   primary: {
-    backgroundColor: 'var(--bg-inverse)',
-    color: 'var(--text-inverse)',
+    backgroundColor: 'var(--btn-primary-bg)',
+    color: 'var(--btn-primary-text)',
+    borderColor: 'var(--btn-primary-border)',
     boxShadow: { default: 'var(--shadow-hard-sm)', ':active': 'none' },
   },
   secondary: { backgroundColor: 'var(--bg-card)', color: 'var(--text-main)' },
@@ -849,7 +850,7 @@ const a = stylex.create({
   innerOpen: { opacity: 1, transform: 'none' },
 });
 
-function Collapse({ id, open, children, sx }: { id: string; open: boolean; children: ReactNode; sx: StyleXStyles }) {
+export function Collapse({ id, open, children, sx }: { id: string; open: boolean; children: ReactNode; sx?: StyleXStyles }) {
   return (
     <div id={id} role="region" inert={!open} {...stylex.props(a.collapse, open && a.collapseOpen)}>
       <div {...stylex.props(a.clip)}>

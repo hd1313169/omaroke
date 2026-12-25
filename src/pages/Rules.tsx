@@ -77,7 +77,7 @@ export default function Rules() {
     {
       id: 'turn', title: '回合流程與攻擊', body: <>
         <p>每個回合依序是準備、抽牌、行動、棄牌、結束五個階段。行動階段可以使用玩家卡、特性與招式，順序和內容自由，但有次數限制。</p>
-        <Button to="/turn" variant="secondary" viewTransition>看回合流程</Button>
+        <Button to="/omaroke/turn" variant="secondary" viewTransition>看回合流程</Button>
       </>,
     },
     {

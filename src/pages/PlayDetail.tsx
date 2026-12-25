@@ -51,12 +51,12 @@ export default function PlayDetail() {
     : [];
 
   const nb = playNeighbors(card);
-  const nbTo = (n: typeof nb.prev) => n && { to: `/cards/play/${n.id}`, name: n.name };
+  const nbTo = (n: typeof nb.prev) => n && { to: `/omaroke/cards/play/${n.id}`, name: n.name };
 
   return (
     <Rich>
     <>
-      <Button variant="ghost" to="/cards/play" sx={st.back} viewTransition><IconBack />玩家卡</Button>
+      <Button variant="ghost" to="/omaroke/cards/play" sx={st.back} viewTransition><IconBack />玩家卡</Button>
       <RuleSeg />
       <article aria-labelledby="pn" style={{ viewTransitionName: `card-${card.id}` }} {...stylex.props(st.pcard)}>
         <div {...stylex.props(st.stripe)} />

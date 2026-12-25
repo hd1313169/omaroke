@@ -93,7 +93,7 @@ export default function Home() {
             <Viewfinder text="ギャラドス" still compact />
           </div>
           <h2 id="scan-title" {...stylex.props(st.h2)}>把卡名對準鏡頭，馬上看中文</h2>
-          <Button to="/scan" block viewTransition><IconScan />開始掃描</Button>
+          <Button to="/omaroke/scan" block viewTransition><IconScan />開始掃描</Button>
           <Note>鏡頭畫面只在你的手機上處理，不會上傳。</Note>
         </Stack>
       </Card>
@@ -101,17 +101,17 @@ export default function Home() {
       <Stack gap={16} as="section" aria-labelledby="g1">
         <SectionTitle as="h2" size="h2" id="g1">開一局</SectionTitle>
         <div {...stylex.props(st.list)}>
-          <NavItem to="/setup" icon={<IconSetup />} title="遊戲設置" desc="跟著步驟開局" />
-          <NavItem to="/turn" icon={<IconFlow />} title="回合流程" desc="每個階段做什麼" />
+          <NavItem to="/omaroke/setup" icon={<IconSetup />} title="遊戲設置" desc="跟著步驟開局" />
+          <NavItem to="/omaroke/turn" icon={<IconFlow />} title="回合流程" desc="每個階段做什麼" />
         </div>
       </Stack>
 
       <Stack gap={16} as="section" aria-labelledby="g2">
         <SectionTitle as="h2" size="h2" id="g2">查東西</SectionTitle>
         <div {...stylex.props(st.list)}>
-          <NavItem to="/cards" icon={<IconCards />} title="卡片查詢" desc="中日文都能搜" />
-          <NavItem to="/rules" icon={<IconRules />} title="規則說明" desc="規則與 FAQ" />
-          <NavItem to="/strategy" icon={<IconTarget />} title="建議玩法" desc="四種角色怎麼玩" />
+          <NavItem to="/omaroke/cards" icon={<IconCards />} title="卡片查詢" desc="中日文都能搜" />
+          <NavItem to="/omaroke/rules" icon={<IconRules />} title="規則說明" desc="規則與 FAQ" />
+          <NavItem to="/omaroke/strategy" icon={<IconTarget />} title="建議玩法" desc="四種角色怎麼玩" />
         </div>
       </Stack>
     </>

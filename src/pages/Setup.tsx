@@ -155,13 +155,13 @@ export default function Setup() {
                 <span {...stylex.props(st.detail)}>{s.expert ? <Changed on={expert}>{s.detail}</Changed> : s.detail}</span>
               </span>
             </button>
-            {i === 2 && <Button to="/setup/pick" variant="secondary" block viewTransition>不知道選哪隻？打開選寶可夢助手</Button>}
+            {i === 2 && <Button to="/omaroke/setup/pick" variant="secondary" block viewTransition>不知道選哪隻？打開選寶可夢助手</Button>}
             </Fragment>
           );
         })}
       </Stack>
 
-      <Button to="/turn" block viewTransition>設置完成，看回合流程</Button>
+      <Button to="/omaroke/turn" block viewTransition>設置完成，看回合流程</Button>
     </>
     </Rich>
   );

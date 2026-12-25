@@ -12,8 +12,8 @@ const DEAL_MAX = 8; // tokens.css --deal-max：只對前 8 張做發牌
 
 export function CardKindTabs({ current }: { current: 'pokemon' | 'play' }) {
   return <SegLinks label="卡種" items={[
-    { to: '/cards', label: '寶可夢', current: current === 'pokemon' },
-    { to: '/cards/play', label: '玩家卡', current: current === 'play' },
+    { to: '/omaroke/cards', label: '寶可夢', current: current === 'pokemon' },
+    { to: '/omaroke/cards/play', label: '玩家卡', current: current === 'play' },
   ]} />;
 }
 
@@ -66,7 +66,7 @@ export default function Cards() {
             {cards.map((c) => {
               const i = idx++;
               return (
-                <ListItem key={c.id} to={`/cards/pokemon/${c.id}`} vtName={`card-${c.id}`}
+                <ListItem key={c.id} to={`/omaroke/cards/pokemon/${c.id}`} vtName={`card-${c.id}`}
                   cardId={c.id} onOpen={(el) => rememberAnchor('pokemon', el)}
                   art={<ArtGroup arts={[pokemonArt(c.id)].filter((a) => a != null)} single={44} pair={44} />}
                   ja={c.nameJa} zh={c.nameZh}

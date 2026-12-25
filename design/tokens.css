@@ -7,6 +7,7 @@
  *   3. Game        — 類型、天氣、異常狀態、HP（每個底色都有對應的 --on-* 文字色）
  *   4. Type / Space / Shape / Elevation / Motion / Layer
  *   5. 主題：只有夜間（2026-11-29 Ryan 決定移除亮色與切換按鈕）
+ *   6. ポケモンごいた 區塊：[data-game="goita"] 覆寫第 2 節的語意 token
  *
  * 對比基準：WCAG 2.2 AA。內文 ≥ 4.5:1；圖示、框線等非文字元素 ≥ 3:1。
  */
@@ -57,6 +58,11 @@
   --callout-house-bg: #2a2418;
   --callout-house-border: var(--c-orange);   /* 虛線框 */
   --callout-house-label: var(--c-red-light);
+
+  /* 主要按鈕（兩款遊戲不同色） */
+  --btn-primary-bg: var(--c-yellow);
+  --btn-primary-text: var(--c-black);
+  --btn-primary-border: var(--c-gray-700);
 
   /* 互動狀態 */
   --state-hover: rgba(255, 255, 255, 0.08);    /* 疊在原底色上 */
@@ -231,5 +237,61 @@
     --dur-scanline: 0ms;
     --dur-glitch: 0ms;
     --dur-classified: 120ms;
+  }
+}
+
+/* ───────── 6. ポケモンごいた（2026-12-25） ─────────
+ * 參考 ごいた 官網的木色、黑色六角標題條與紅色分數圓；同樣只有深色：
+ * 深木棕當底，米色只用在棋子盤與重點。所有值直接寫死，放在選遊戲首頁的卡片裡也能用。 */
+[data-game="goita"] {
+  --gt-wood: #e6b970;          /* 官網底色；深色主題裡當重點色 */
+  --gt-wood-deep: #d4ab6c;     /* 官網盤面的三角形 */
+  --gt-wood-glyph: #e9c380;    /* 木色上的淡漢字 */
+  --gt-cream: #f1deb7;
+  --gt-red: #c92f19;           /* 白字 5.4:1 */
+  --gt-red-dark: #a8230f;
+  --gt-ink: #140c04;
+
+  --bg-page: #1f1409;
+  --bg-card: #2e1f0f;
+  --bg-subtle: #3a2814;
+  --bg-inverse: var(--gt-wood);
+  --text-main: #fff8ea;
+  --text-sub: #dcc7a2;
+  --text-inverse: var(--gt-ink);
+  --text-accent: #ff8f78;
+  --border-strong: #6f5128;
+  --border-subtle: #4a3418;
+  --accent: var(--gt-red);
+  --btn-primary-bg: var(--gt-red);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #fff8ea;
+  --nav-bg: #120b04;
+  --nav-active: var(--gt-wood);
+  --unofficial-bg: var(--gt-red);
+  --wipe-color: var(--gt-wood);
+  --changed-color: color-mix(in srgb, var(--gt-wood) 28%, transparent);
+  --focus-ring: 0 0 0 2px var(--gt-ink), 0 0 0 5px var(--gt-wood);
+  --shadow-hard: 0 4px 0 #0d0702;
+  --shadow-hard-sm: 0 2px 0 #0d0702;
+
+  /* 棋子上緣的顏色，依分數（對照實體棋子） */
+  --koma-50: #54307f;  --on-koma-50: #ffffff;
+  --koma-40: #3b2417;  --on-koma-40: #ffffff;
+  --koma-30: #0a6fae;  --on-koma-30: #ffffff;
+  --koma-20: #cf3a30;  --on-koma-20: #ffffff;
+  --koma-10: #f4f1ea;  --on-koma-10: #4a4a4a;
+
+  /* 棋子「啪」地放上棋盤 */
+  --dur-place: 420ms;
+  --place-scale: 1.35;
+  --place-gap: 380ms;       /* 同一步驟裡，前後兩枚棋子的間隔 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-game="goita"] {
+    --dur-place: 120ms;
+    --place-scale: 1;
+    --place-gap: 0ms;
   }
 }

@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <Card>
       <Sub>找不到這個頁面。</Sub>
-      <p style={{ marginTop: 12 }}><Button to="/" variant="secondary">回首頁</Button></p>
+      <p style={{ marginTop: 12 }}><Button to="/" variant="secondary">回到選遊戲</Button></p>
     </Card>
   );
 }
